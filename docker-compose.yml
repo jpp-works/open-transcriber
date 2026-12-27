@@ -1,0 +1,24 @@
+# Local PostgreSQL for development, on port 5433 so it does not clash with another one on 5432.
+name: open-transcriber
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: open-transcriber-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: transcriber
+      POSTGRES_PASSWORD: transcriber
+      POSTGRES_DB: transcriber
+      TZ: Europe/Lisbon
+    ports:
+      - "5433:5432"
+    volumes:
+      - transcriber-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U transcriber -d transcriber"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  transcriber-db:

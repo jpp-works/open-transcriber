@@ -1,0 +1,1773 @@
+{
+  "App": {
+    "name": "transcriber"
+  },
+  "GlobalError": {
+    "title": "Ocorreu um erro inesperado.",
+    "description": "O erro ficou registado. Tente outra vez.",
+    "retry": "Tentar outra vez"
+  },
+  "Auth": {
+    "signIn": {
+      "title": "Entrar",
+      "email": "Email",
+      "emailPlaceholder": "nome@empresa.example",
+      "password": "Password",
+      "showPassword": "Mostrar password",
+      "hidePassword": "Esconder password",
+      "submit": "Entrar",
+      "submitting": "A entrar…",
+      "forgot": "Esqueceu-se da password?",
+      "demoQuestion": "Ainda não usa o transcriber?",
+      "demo": "Ver demonstração",
+      "demoNote": "Abre sem registo, com dados de exemplo."
+    },
+    "errors": {
+      "invalidInput": "Verifique os campos assinalados.",
+      "emailInvalid": "Indique um email válido.",
+      "passwordRequired": "Indique a password.",
+      "invalidCredentials": "Email ou password incorretos.",
+      "loginLocked": "Demasiadas tentativas falhadas. Tente outra vez daqui a 15 minutos.",
+      "accountDisabled": "Esta conta está desativada. Fale com o administrador da sua empresa.",
+      "companySuspended": "O acesso a esta empresa está suspenso. Fale com o suporte.",
+      "tooManyRequests": "Demasiadas tentativas seguidas. Aguarde um pouco e tente outra vez.",
+      "resetLimit": "Já pediu vários links. Use o último email que recebeu ou tente daqui a 1 hora.",
+      "invalidCode": "Código incorreto. Verifique e tente outra vez.",
+      "codeExpired": "Este código já não é válido. Peça um código novo.",
+      "invalidLink": "Este link já não é válido. Peça um link novo.",
+      "generic": "Não foi possível concluir. Tente outra vez.",
+      "codeFormat": "O código tem 6 algarismos.",
+      "passwordTooShort": "A password tem de ter pelo menos 12 caracteres.",
+      "passwordLeaked": "Esta password já apareceu numa fuga de dados noutro site. Escolha outra.",
+      "passwordsDontMatch": "As duas passwords não coincidem.",
+      "currentRequired": "Indique a password atual.",
+      "currentPasswordWrong": "A password atual não está correta.",
+      "demoDisabled": "Na demonstração não é possível alterar passwords."
+    },
+    "code": {
+      "title": "Introduza o código",
+      "description": "Enviámos um código de 6 dígitos para {email}. É válido durante 10 minutos.",
+      "label": "Código",
+      "trust": "Confiar neste computador durante 30 dias",
+      "submit": "Verificar",
+      "submitting": "A verificar…",
+      "back": "Voltar",
+      "resend": "Reenviar código",
+      "resending": "A reenviar…",
+      "resent": "Código reenviado"
+    },
+    "newPassword": {
+      "title": "Defina a sua password",
+      "description": "É o seu primeiro acesso. Escolha uma password nova para substituir a temporária.",
+      "descriptionShort": "As passwords passam a ter pelo menos 12 caracteres. Escolha uma password nova.",
+      "password": "Nova password",
+      "confirm": "Confirmar password",
+      "ruleLength": "Pelo menos 12 caracteres",
+      "ruleMatch": "As duas passwords coincidem",
+      "ruleMet": "cumprido",
+      "ruleNotMet": "por cumprir",
+      "submit": "Guardar e entrar",
+      "submitting": "A guardar…"
+    },
+    "recover": {
+      "title": "Recuperar password",
+      "description": "Indique o email da sua conta. Enviamos um link para definir uma password nova.",
+      "email": "Email",
+      "emailPlaceholder": "nome@empresa.example",
+      "submit": "Enviar link",
+      "submitting": "A enviar…",
+      "back": "Voltar ao login",
+      "sentTitle": "Verifique o seu email",
+      "sentDescription": "Se existir uma conta com esse email, vai receber um link para definir uma password nova. O link é válido durante 1 hora.",
+      "again": "Não recebeu? Enviar de novo"
+    },
+    "reset": {
+      "title": "Definir password nova",
+      "submit": "Guardar password",
+      "doneTitle": "Password definida",
+      "doneDescription": "Já pode entrar com a password nova.",
+      "doneCta": "Entrar",
+      "invalidTitle": "Link inválido",
+      "invalidDescription": "Este link já não é válido: expirou ou já foi usado. Peça um link novo.",
+      "invalidCta": "Pedir um link novo"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Idioma",
+    "pt": "PT",
+    "en": "EN"
+  },
+  "Emails": {
+    "footer": "transcriber · email automático, não responda.",
+    "linkFallback": "Se o botão não funcionar, copie este endereço:",
+    "verificationCode": {
+      "subject": "{code} é o seu código do transcriber",
+      "preview": "O seu código de verificação é {code}.",
+      "heading": "Código de verificação",
+      "intro": "Use este código para entrar no transcriber:",
+      "validity": "É válido durante 10 minutos.",
+      "ignore": "Se não tentou entrar no transcriber, ignore este email."
+    },
+    "resetPassword": {
+      "subject": "Definir uma password nova no transcriber",
+      "preview": "Abra o link para escolher uma password nova.",
+      "heading": "Definir uma password nova",
+      "intro": "Recebemos um pedido para definir uma password nova na sua conta do transcriber.",
+      "button": "Definir password nova",
+      "validity": "O link é válido durante 1 hora e só pode ser usado uma vez.",
+      "ignore": "Se não fez este pedido, ignore este email. A sua password não muda."
+    },
+    "actionCode": {
+      "subject": "{code} é o código para {action, select, suspend {suspender} reactivate {reativar} other {encerrar}} {company}",
+      "preview": "Código para confirmar no painel do developer: {code}.",
+      "heading": "Confirmar no painel do developer",
+      "intro": "Use este código para {action, select, suspend {suspender} reactivate {reativar} other {encerrar}} a empresa {company}:",
+      "validity": "É válido durante 10 minutos e só para esta ação.",
+      "ignore": "Se não foi você a pedir, mude já a password da conta de developer."
+    },
+    "companyAdmin": {
+      "subject": "A sua empresa no transcriber · {company}",
+      "preview": "A conta da sua empresa está criada. Entre com a password temporária.",
+      "heading": "Boas-vindas ao transcriber",
+      "intro": "A empresa {company} já tem conta no transcriber e o primeiro admin é você.",
+      "credentials": "Entre com o seu email ({email}) e esta password temporária:",
+      "button": "Entrar",
+      "next": "No primeiro acesso vai escolher a sua própria password. Depois, crie os colegas e os projetos, ligue os calendários e configure o assistente."
+    },
+    "invitation": {
+      "subject": "Convite para o transcriber · {company}",
+      "preview": "A sua conta está criada. Entre com a password temporária.",
+      "heading": "Boas-vindas ao transcriber",
+      "intro": "Na empresa {company}, {inviter} criou a sua conta no transcriber.",
+      "credentials": "Entre com o seu email ({email}) e esta password temporária:",
+      "button": "Entrar",
+      "next": "No primeiro acesso vai escolher a sua própria password e receber um código de verificação por email."
+    },
+    "notifications": {
+      "subject": "Tem notificações novas no transcriber",
+      "preview": "{count, plural, =0 {# notificações por ler} one {# notificação por ler} other {# notificações por ler}}",
+      "heading": "Notificações novas",
+      "intro": "Tem {count, plural, =0 {# notificações por ler} one {# notificação por ler} other {# notificações por ler}} no transcriber.",
+      "button": "Abrir o transcriber",
+      "turnOff": "Pode desligar estes emails no menu do seu perfil, em «Emails de notificação»."
+    },
+    "meetingSummary": {
+      "subject": "Resumo da reunião «{meeting}»",
+      "preview": "{name} partilhou consigo o resumo desta reunião.",
+      "intro": "{name} partilhou consigo o resumo da reunião «{meeting}».",
+      "meta": "{date} · {platform}",
+      "summary": "Resumo",
+      "decisions": "Decisões",
+      "tasks": "Tarefas",
+      "noDecisions": "Nenhuma decisão registada.",
+      "noTasks": "Sem tarefas.",
+      "taskDetail": "{owner} · {due}",
+      "noDue": "Sem prazo",
+      "transcript": "A transcrição completa vai em anexo ({file}).",
+      "reply": "Pode responder a este email para falar com {name}.",
+      "transcriptFile": "transcricao",
+      "mentioned": "Mencionado: {name}",
+      "credit": "Resumo criado com {brand}"
+    },
+    "demoRequest": {
+      "subject": "Novo pedido de demonstração",
+      "preview": "Pedido de demonstração feito na página inicial",
+      "heading": "Pedido de demonstração",
+      "intro": "Alguém pediu uma demonstração na página inicial do transcriber.",
+      "name": "Nome",
+      "email": "Email",
+      "company": "Empresa",
+      "when": "Data e hora",
+      "language": "Idioma da página",
+      "languages": {
+        "pt": "Português",
+        "en": "Inglês"
+      },
+      "reply": "Responda a este email para responder diretamente a quem pediu."
+    }
+  },
+  "Shell": {
+    "navLabel": "Navegação principal",
+    "profileMenu": "Perfil",
+    "developerBadge": "Developer",
+    "nav": {
+      "agenda": "Agenda",
+      "history": "Histórico",
+      "tasks": "Tarefas",
+      "management": "Gestão"
+    },
+    "menu": {
+      "language": "Idioma",
+      "emails": "Emails de notificação",
+      "instructions": "As minhas instruções do resumo",
+      "changePassword": "Alterar password",
+      "signOut": "Sair",
+      "signingOut": "A sair…",
+      "tutorial": "Ver tutorial"
+    },
+    "notifications": {
+      "bell": "Notificações{count, plural, =0 {} one {, # por ler} other {, # por ler}}",
+      "title": "Notificações",
+      "markAll": "Marcar todas como lidas",
+      "empty": "Sem notificações.",
+      "someone": "Utilizador removido",
+      "quote": "«{text}»",
+      "types": {
+        "SUMMARY_READY": "Resumo pronto: {meeting}",
+        "MEETING_SHARED": "{name} partilhou «{meeting}» contigo",
+        "TASK_ASSIGNED": "{name} atribuiu-te uma tarefa",
+        "BOT_FAILED": "O assistente não entrou em «{meeting}»",
+        "SUMMARY_UPDATED": "{name} atualizou o resumo de «{meeting}»"
+      },
+      "reasons": {
+        "removed": "Foi retirado antes de começar a gravar.",
+        "waitingRoom": "Ninguém o aceitou na sala de espera durante {minutes} minutos.",
+        "rejected": "Foi recusado na sala de espera.",
+        "invalidLink": "O link da reunião não é válido ou expirou.",
+        "notStarted": "A reunião ainda não tinha começado.",
+        "ended": "A reunião já tinha terminado.",
+        "blocked": "A reunião não deixa entrar convidados como o assistente.",
+        "recordingDenied": "O anfitrião não autorizou a gravação.",
+        "noRecording": "Não chegou a haver gravação.",
+        "transcriptFailed": "Não foi possível transcrever a gravação.",
+        "other": "Não conseguiu entrar na reunião."
+      }
+    },
+    "instructions": {
+      "title": "As minhas instruções do resumo",
+      "help": "Usadas quando geras o resumo «Para mim» numa reunião. O resumo geral usa só as instruções da empresa.",
+      "label": "Em que queres que o resumo se foque?",
+      "placeholder": "Ex.: dá mais atenção a assuntos de geotecnia: ensaios, fundações, prazos de obra e riscos.",
+      "note": "Ficam guardadas no teu perfil.",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "saving": "A guardar…",
+      "close": "Fechar"
+    },
+    "changePassword": {
+      "title": "Alterar password",
+      "description": "Usada para entrar no transcriber.",
+      "current": "Password atual",
+      "password": "Nova password",
+      "confirm": "Confirmar nova password",
+      "ruleLength": "Pelo menos 12 caracteres",
+      "ruleMatch": "As duas passwords coincidem",
+      "currentWrong": "A password atual não está certa.",
+      "save": "Guardar",
+      "saving": "A guardar…",
+      "cancel": "Cancelar",
+      "close": "Fechar"
+    },
+    "calendar": {
+      "item": "O meu calendário",
+      "title": "O meu calendário",
+      "help": "Com o calendário ligado, o assistente entra sozinho nas reuniões marcadas.",
+      "connected": "Ligado · {email}",
+      "notConnected": "Não ligado",
+      "connect": "Ligar {provider}",
+      "connecting": "A ligar…",
+      "disconnect": "Desligar",
+      "disconnecting": "A desligar…",
+      "none": "O admin ainda não ativou nenhum calendário para a empresa.",
+      "note": "Usa a integração de calendário da Recall.ai. Podes desligar quando quiseres; as reuniões já gravadas ficam guardadas.",
+      "close": "Fechar",
+      "providers": {
+        "MICROSOFT": "Microsoft 365 · Outlook",
+        "GOOGLE": "Google Calendar"
+      },
+      "toasts": {
+        "on": "Calendário ligado",
+        "off": "Calendário desligado",
+        "failed": {
+          "title": "Não foi possível ligar o calendário",
+          "description": "Tenta de novo dentro de momentos."
+        }
+      }
+    },
+    "zone": {
+      "agenda": "Agenda",
+      "history": "Histórico",
+      "tasks": "Tarefas",
+      "meeting": "Reunião",
+      "management": "Gestão"
+    }
+  },
+  "Toasts": {
+    "region": "Avisos",
+    "close": "Fechar aviso",
+    "signedIn": {
+      "title": "Sessão iniciada",
+      "description": "Olá, {name}."
+    },
+    "signedOut": "Sessão terminada",
+    "localeChanged": "Idioma alterado para português",
+    "emailsOn": "Emails de notificação ligados",
+    "emailsOff": {
+      "title": "Emails de notificação desligados",
+      "description": "Continua a receber as notificações na app."
+    },
+    "saveFailed": {
+      "title": "Não foi possível guardar",
+      "description": "Tente outra vez."
+    },
+    "passwordChanged": {
+      "title": "Password alterada",
+      "description": "Na próxima entrada usas a nova password."
+    },
+    "instructionsSaved": {
+      "title": "Instruções guardadas",
+      "description": "Aplicam-se ao teu próximo resumo «Para mim»."
+    }
+  },
+  "Developer": {
+    "title": "Empresas",
+    "subtitle": "Contas da plataforma. Daqui não se veem reuniões, transcrições nem resumos de nenhuma empresa.",
+    "kpi": {
+      "active": "Empresas ativas",
+      "total": "{count} no total",
+      "users": "Utilizadores ativos",
+      "usersNote": "Nas empresas ativas",
+      "blocked": "Suspensas ou a encerrar",
+      "blockedNote": "Sem acesso",
+      "hours": "Horas gravadas no mês",
+      "hoursNote": "Base do custo da Recall.ai"
+    },
+    "listLabel": "Lista de empresas",
+    "search": "Procurar empresa ou admin",
+    "searchLabel": "Procurar empresa ou admin",
+    "statusFilter": "Estado",
+    "statusAll": "Todos os estados",
+    "statusFilterOptions": {
+      "ACTIVE": "Ativas",
+      "SETUP": "Em configuração",
+      "SUSPENDED": "Suspensas",
+      "CLOSING": "A encerrar"
+    },
+    "status": {
+      "ACTIVE": "Ativa",
+      "SETUP": "Em configuração",
+      "SUSPENDED": "Suspensa",
+      "CLOSING": "A encerrar"
+    },
+    "columns": {
+      "company": "Empresa",
+      "status": "Estado",
+      "users": "Utilizadores ativos",
+      "created": "Criada a",
+      "last": "Última atividade",
+      "actions": "Ações",
+      "hours": "Horas gravadas"
+    },
+    "admin": "Admin: {name} · {email}",
+    "noAdmin": "Sem admin",
+    "notes": {
+      "notEntered": "O admin ainda não entrou",
+      "suspendedSince": "Desde {date}",
+      "deletion": "Os dados são apagados a {date}"
+    },
+    "invites": "{count, plural, =0 {# convites pendentes} one {# convite pendente} other {# convites pendentes}}",
+    "never": "—",
+    "noCompanies": "Nenhuma empresa corresponde à pesquisa.",
+    "noCompaniesYet": "Ainda não há empresas.",
+    "footnote": "Suspender bloqueia a entrada de todos na empresa e guarda os dados. Encerrar apaga os dados ao fim de 30 dias, e até lá a empresa pode ser reativada. As cópias de segurança guardam-nos até cerca de 60 dias depois do encerramento.",
+    "newCompany": "Nova empresa",
+    "create": {
+      "title": "Nova empresa",
+      "close": "Fechar",
+      "companyName": "Nome da empresa",
+      "companyPlaceholder": "Ex.: Estruturas do Norte, Lda.",
+      "firstAdmin": "Primeiro admin",
+      "firstAdminHelp": "Recebe um email com uma password temporária. Depois cria os colegas e os projetos, liga os calendários e configura o assistente.",
+      "adminName": "Nome",
+      "adminEmail": "Email",
+      "cancel": "Cancelar",
+      "submit": "Criar e enviar convite",
+      "creating": "A criar…",
+      "created": {
+        "title": "Empresa criada",
+        "description": "{name} recebe um email com uma password temporária."
+      },
+      "errors": {
+        "companyNameRequired": "Indique o nome da empresa (até 80 caracteres).",
+        "adminNameRequired": "Indique o nome do admin.",
+        "emailInvalid": "Indique um email válido.",
+        "emailTaken": "Este email já tem conta na plataforma.",
+        "forbidden": "Só o developer pode criar empresas.",
+        "invalidInput": "Verifique os valores indicados.",
+        "generic": "Não foi possível criar a empresa. Tente outra vez."
+      },
+      "language": "Idioma predefinido",
+      "languageNote": "O idioma de quem entra pela primeira vez, incluindo o convite ao admin."
+    },
+    "actions": {
+      "menu": "Ações para {name}",
+      "resend": "Reenviar convite ao admin",
+      "resent": {
+        "title": "Convite reenviado",
+        "description": "{name} recebe uma password temporária nova."
+      },
+      "errorTitle": "Não foi possível concluir",
+      "errors": {
+        "notSetup": "A empresa já não está em configuração.",
+        "noAdmin": "A empresa não tem admin em convite.",
+        "notFound": "Esta empresa já não está disponível.",
+        "forbidden": "Só o developer pode fazer isto.",
+        "generic": "Não foi possível concluir. Tente outra vez.",
+        "invalidState": "O estado da empresa mudou. Atualize a página.",
+        "confirmMismatch": "O nome não corresponde ao da empresa.",
+        "invalidInput": "Verifique os valores indicados.",
+        "wrongCode": "Código incorreto. Verifique e tente outra vez.",
+        "noCode": "Peça um código novo: este já não vale ou era para outra ação.",
+        "tooManyAttempts": "Demasiadas tentativas erradas. Peça um código novo."
+      },
+      "suspend": "Suspender",
+      "reactivate": "Reativar",
+      "close": "Encerrar empresa",
+      "suspended": {
+        "title": "{name} suspensa",
+        "description": "Ninguém da empresa consegue entrar. Os dados ficam guardados."
+      },
+      "reactivated": {
+        "title": "{name} reativada",
+        "description": "Todos voltam a poder entrar."
+      },
+      "closed": {
+        "title": "{name} encerrada",
+        "description": "Os dados são apagados a {date}. Até lá pode reativá-la."
+      },
+      "confirmSuspend": {
+        "title": "Suspender {name}?",
+        "description": "Ninguém da empresa consegue entrar até a reativar, e as sessões abertas terminam já. Os dados ficam guardados.",
+        "cancel": "Cancelar",
+        "submit": "Suspender"
+      },
+      "confirm": {
+        "title": "Encerrar {name}?",
+        "description": "Ninguém da empresa volta a entrar. Os dados são apagados a {date}; até lá pode reativá-la. As cópias de segurança guardam-nos até cerca de 60 dias depois do encerramento.",
+        "label": "Escreva o nome da empresa para confirmar",
+        "cancel": "Cancelar",
+        "submit": "Encerrar empresa"
+      },
+      "code": {
+        "label": "Código do email",
+        "help": "Enviámos um código de 6 dígitos para o seu email. É válido durante 10 minutos.",
+        "resend": "Reenviar código",
+        "send": "Enviar código",
+        "sending": "A enviar…",
+        "sentTitle": "Código enviado",
+        "sentDescription": "Veja o seu email e escreva o código aqui."
+      },
+      "confirmReactivate": {
+        "title": "Reativar {name}?",
+        "description": "Todos voltam a poder entrar.",
+        "cancel": "Cancelar",
+        "submit": "Reativar"
+      }
+    },
+    "defaults": {
+      "adminRole": "Administrador"
+    }
+  },
+  "Management": {
+    "title": "Gestão",
+    "subtitle": "Pessoas, projetos e regras da empresa. Só o admin vê este ecrã.",
+    "tabsLabel": "Área de gestão",
+    "tabs": {
+      "users": "Utilizadores",
+      "projects": "Projetos",
+      "rules": "Partilha automática",
+      "assistant": "Assistente e integrações",
+      "settings": "Definições"
+    },
+    "access": {
+      "USER": "Utilizador",
+      "PM": "PM",
+      "ADMIN": "Admin"
+    },
+    "accessHint": {
+      "USER": "Envia o assistente e vê as reuniões partilhadas com ele.",
+      "PM": "Vê todas as reuniões dos projetos onde é PM.",
+      "ADMIN": "Vê e gere tudo, incluindo este ecrã."
+    },
+    "users": {
+      "search": "Procurar por nome ou email",
+      "accessFilter": "Acesso",
+      "allAccess": "Todos os acessos",
+      "statusFilter": "Estado",
+      "statusFilterOptions": {
+        "current": "Ativos e convites",
+        "inactive": "Inativos",
+        "all": "Todos"
+      },
+      "count": "{count, plural, =0 {0 utilizadores} one {# utilizador} other {# utilizadores}}",
+      "newUser": "Novo utilizador",
+      "columns": {
+        "name": "Nome",
+        "access": "Acesso",
+        "meetings": "Reuniões este mês",
+        "status": "Estado",
+        "actions": "Ações"
+      },
+      "status": {
+        "ACTIVE": "Ativo",
+        "INVITED": "Convite enviado",
+        "INACTIVE": "Inativo"
+      },
+      "edit": "Editar",
+      "editLabel": "Editar {name}",
+      "empty": "Nenhum utilizador corresponde à pesquisa.",
+      "accessHelp": "Utilizador envia o assistente e vê as reuniões partilhadas com ele. PM vê todas as reuniões dos projetos onde é indicado como PM, no separador Projetos. Admin vê e gere tudo.",
+      "sheet": {
+        "newTitle": "Novo utilizador",
+        "editTitle": "Editar utilizador",
+        "close": "Fechar",
+        "newNote": "A pessoa recebe um email com uma password temporária e escolhe a sua no primeiro acesso.",
+        "name": "Nome",
+        "email": "Email",
+        "jobTitle": "Função",
+        "jobTitlePlaceholder": "Ex.: Engenheira de estruturas",
+        "access": "Acesso",
+        "projects": "Projetos com acesso",
+        "pmTag": "PM",
+        "pmHint": "PM deste projeto: altera-se no separador Projetos.",
+        "noProjects": "Ainda não há projetos.",
+        "active": "Acesso ativo",
+        "activeHelp": "Desligado, a pessoa deixa de entrar. As reuniões ficam guardadas.",
+        "resend": "Reenviar convite",
+        "resending": "A reenviar…",
+        "cancel": "Cancelar",
+        "sendInvite": "Enviar convite",
+        "save": "Guardar",
+        "saving": "A guardar…",
+        "aliases": {
+          "title": "Nomes nas reuniões",
+          "help": "Participantes sem email que a app associa a esta pessoa. Tirar um nome tira-lhe o acesso às reuniões onde esse nome a ligou; as associações feitas à mão numa reunião ficam.",
+          "empty": "Nenhum nome associado.",
+          "remove": "Tirar",
+          "removeLabel": "Tirar o nome {name}",
+          "removed": "Nome {name} tirado",
+          "confirm": {
+            "title": "Tirar o nome {name}?",
+            "description": "A pessoa deixa de contar como presente nas reuniões onde este nome a ligou, e o nome deixa de a reconhecer nas reuniões seguintes. As associações feitas à mão numa reunião ficam.",
+            "cancel": "Cancelar",
+            "confirm": "Tirar"
+          },
+          "rejectedTitle": "Nomes que não são esta pessoa",
+          "rejectedHelp": "Alguém desassociou esta pessoa destes nomes numa reunião, por isso a app deixou de a reconhecer por eles. Tirar volta a deixá-la ser reconhecida pelo nome."
+        }
+      },
+      "deactivate": {
+        "title": "Desativar {name}?",
+        "description": "A pessoa deixa de conseguir entrar. As reuniões, resumos e tarefas dela ficam guardados e pode voltar a ser ativada.",
+        "cancel": "Cancelar",
+        "confirm": "Desativar"
+      },
+      "toasts": {
+        "invited": {
+          "title": "Convite enviado",
+          "description": "O novo utilizador recebe um email para definir a password."
+        },
+        "updated": "Utilizador atualizado",
+        "resent": {
+          "title": "Convite reenviado",
+          "description": "{name} recebe uma password temporária nova."
+        }
+      },
+      "errors": {
+        "nameRequired": "Indique o nome.",
+        "emailInvalid": "Indique um email válido.",
+        "jobTitleTooLong": "A função tem no máximo 120 caracteres.",
+        "emailTaken": "Já existe um utilizador com este email.",
+        "stillPm": "Esta pessoa ainda é PM de projetos. Indique outro PM nesses projetos antes de lhe retirar o acesso de PM.",
+        "lastAdmin": "Tem de haver sempre pelo menos um admin ativo.",
+        "self": "Não pode desativar a sua própria conta.",
+        "notFound": "Esta pessoa já não pode ser editada.",
+        "notInvited": "Esta pessoa já entrou; não há convite para reenviar.",
+        "invalidInput": "Verifique os campos assinalados.",
+        "generic": "Não foi possível guardar. Tente outra vez.",
+        "demoDisabled": "Na demonstração não é possível criar contas nem enviar emails."
+      }
+    },
+    "projects": {
+      "search": "Procurar projeto",
+      "newProject": "Novo projeto",
+      "listLabel": "Projetos",
+      "meta": "{client}{count, plural, =0 {0 reuniões} one {# reunião} other {# reuniões}}",
+      "noClient": "Sem cliente",
+      "empty": "Ainda não há projetos.",
+      "noMatch": "Nenhum projeto corresponde à pesquisa.",
+      "details": "Dados do projeto",
+      "meetings": "Reuniões no projeto",
+      "context": "Contexto do projeto",
+      "edit": "Editar",
+      "pms": "PM",
+      "noPm": "Indique pelo menos um PM para alguém ver todas as reuniões do projeto.",
+      "addPm": "Adicionar PM",
+      "removeLabel": "Remover {name}",
+      "team": "Equipa com acesso",
+      "teamHelp": "Vê as reuniões do projeto e recebe as partilhas automáticas.",
+      "addPerson": "Adicionar pessoa",
+      "noMembers": "Ninguém com acesso. Adicione pessoas para verem as reuniões do projeto.",
+      "unsaved": "Há alterações por guardar",
+      "discard": "Descartar",
+      "save": "Guardar alterações",
+      "saving": "A guardar…",
+      "form": {
+        "newTitle": "Novo projeto",
+        "editTitle": "Editar projeto",
+        "close": "Fechar",
+        "code": "Código",
+        "name": "Nome",
+        "client": "Cliente",
+        "clientHint": "Opcional.",
+        "cancel": "Cancelar",
+        "create": "Criar",
+        "save": "Guardar",
+        "saving": "A guardar…"
+      },
+      "toasts": {
+        "created": "Projeto criado",
+        "updated": "Projeto atualizado",
+        "saved": "Alterações guardadas"
+      },
+      "errors": {
+        "codeRequired": "Indique o código do projeto (até 30 caracteres).",
+        "nameRequired": "Indique o nome do projeto.",
+        "clientTooLong": "O cliente tem no máximo 120 caracteres.",
+        "codeTaken": "Já existe um projeto com este código.",
+        "pmNotAllowed": "Só pessoas com acesso PM ou admin podem ser PM.",
+        "pmAndMember": "A mesma pessoa não pode ser PM e da equipa do projeto.",
+        "notFound": "Este projeto já não está disponível.",
+        "invalidInput": "Verifique os valores indicados.",
+        "generic": "Não foi possível guardar. Tente outra vez.",
+        "title": "Não foi possível guardar"
+      }
+    },
+    "assistant": {
+      "bot": {
+        "title": "Assistente nas reuniões",
+        "help": "Como o assistente aparece aos participantes.",
+        "name": "Nome do assistente",
+        "message": "Mensagem ao entrar",
+        "messageHelp": "Aparece no chat da reunião quando o assistente começa a gravar.",
+        "wait": "Tempo máximo na sala de espera",
+        "waitOption": "{minutes} min",
+        "waitHelp": "Depois disso o assistente desiste e a reunião fica como Falhou.",
+        "autoJoin": "Entrar automaticamente nas reuniões agendadas",
+        "autoJoinHelp": "Para quem tiver o calendário ligado.",
+        "save": "Guardar alterações",
+        "saving": "A guardar…",
+        "saved": "Definições do assistente guardadas"
+      },
+      "summary": {
+        "title": "Instruções para os resumos",
+        "help": "Aplicam-se a todos os resumos da empresa.",
+        "instructions": "Instruções gerais",
+        "instructionsPlaceholder": "Usa frases curtas e um tom profissional. Destaca prazos, valores e responsáveis. Separa o que foi decidido do que ficou em aberto. Não incluas conversa informal.",
+        "instructionsNote": "O resumo de cada reunião usa só estas instruções e é igual para todos. Cada pessoa pode gerar também um resumo «Para mim» com as suas próprias instruções (menu do perfil).",
+        "sections": "O resumo inclui sempre",
+        "sectionSummary": "Resumo",
+        "sectionDecisions": "Decisões",
+        "sectionTasks": "Tarefas com responsável e prazo",
+        "sectionOpenPoints": "Pontos em aberto",
+        "language": "Idioma do resumo",
+        "languageSame": "O mesmo da reunião",
+        "languagePt": "Português",
+        "languageEn": "English",
+        "save": "Guardar alterações",
+        "saving": "A guardar…",
+        "saved": {
+          "title": "Instruções guardadas",
+          "description": "Aplicam-se aos próximos resumos."
+        }
+      },
+      "calendars": {
+        "title": "Calendários",
+        "microsoft": "Microsoft 365 · Outlook",
+        "google": "Google Calendar",
+        "connected": "{count, plural, =0 {Ligado · 0 pessoas} one {Ligado · # pessoa} other {Ligado · # pessoas}}",
+        "notConnected": "Não ligado",
+        "connect": "Ligar",
+        "disconnect": "Desligar",
+        "help": "Ligar o calendário pessoal é opcional e usa a integração de calendário da Recall.ai. Algumas empresas pedem aprovação da TI; sem ele, o assistente entra por link ou por convite.",
+        "on": "Calendário ligado",
+        "off": "Calendário desligado",
+        "confirm": {
+          "title": "Desligar {provider}?",
+          "description": "Os calendários {provider} de todas as pessoas da empresa deixam de estar ligados e os assistentes agendados a partir deles são cancelados. As reuniões já gravadas ficam guardadas.",
+          "cancel": "Cancelar",
+          "confirm": "Desligar"
+        }
+      },
+      "invite": {
+        "title": "Convidar o assistente por email",
+        "help": "O assistente tem uma conta própria de Google Workspace ou Microsoft 365, ligada à integração de calendário da Recall.ai. Quem adicionar este endereço como convidado de uma reunião envia o assistente sem abrir o transcriber.",
+        "account": "Conta do assistente",
+        "linked": "Ligada",
+        "notConnected": "Não ligada",
+        "connect": "Ligar conta",
+        "change": "Alterar conta",
+        "copy": "Copiar",
+        "copied": "Endereço copiado",
+        "connectedToast": "Conta do assistente ligada",
+        "connectFailed": "Não foi possível ligar a conta do assistente",
+        "address": "Endereço do assistente",
+        "chooseTitle": "Alterar a conta do assistente",
+        "chooseHelp": "Escolhe o fornecedor da conta do assistente. Abre o início de sessão do fornecedor (OAuth) numa janela nova.",
+        "chooseNote": "Depois de ligada, a conta passa a receber os convites por email e a Recall.ai envia o assistente às reuniões.",
+        "current": "Atual",
+        "close": "Fechar"
+      }
+    },
+    "rules": {
+      "help": "Quando uma reunião fica pronta, o transcriber partilha-a automaticamente segundo estas regras. Cada pessoa pode sempre partilhar à mão a partir da reunião.",
+      "new": "Nova regra",
+      "when": "Quando",
+      "shareWith": "partilhar com",
+      "includes": "Inclui: {parts}",
+      "edit": "Editar",
+      "toggle": "Ativar ou desativar regra",
+      "whenPROJECT": "Reuniões de {project}",
+      "whenEXTERNAL": "Reuniões com participantes externos",
+      "whenALL": "Todas as reuniões",
+      "team": "Equipa do projeto",
+      "externals": "Participantes externos, por email",
+      "parts": {
+        "summary": "resumo e decisões",
+        "tasks": "tarefas",
+        "transcript": "transcrição"
+      },
+      "form": {
+        "newTitle": "Nova regra",
+        "editTitle": "Editar regra",
+        "close": "Fechar",
+        "kind": "Quando a reunião",
+        "kindPROJECT": "é de um projeto",
+        "kindEXTERNAL": "tem participantes externos",
+        "kindALL": "é qualquer reunião da empresa",
+        "project": "Projeto",
+        "to": "Partilhar com",
+        "include": "Incluir",
+        "includeSummary": "Resumo e decisões",
+        "includeTasks": "Tarefas",
+        "includeTranscript": "Transcrição completa",
+        "note": "A regra corre quando o resumo fica pronto. Quem já tem acesso não recebe nada a mais.",
+        "noRecipients": "Escolhe pelo menos um destinatário.",
+        "delete": "Eliminar regra",
+        "cancel": "Cancelar",
+        "save": "Guardar regra",
+        "saving": "A guardar…"
+      },
+      "confirm": {
+        "title": "Eliminar esta regra?",
+        "description": "As reuniões já partilhadas continuam partilhadas. As próximas deixam de ser partilhadas por esta regra.",
+        "cancel": "Cancelar",
+        "confirm": "Eliminar regra"
+      },
+      "toasts": {
+        "created": "Regra criada",
+        "updated": "Regra atualizada",
+        "deleted": "Regra eliminada",
+        "on": "Regra ativada",
+        "off": "Regra desativada"
+      }
+    },
+    "settings": {
+      "company": "Empresa",
+      "name": "Nome da empresa",
+      "showLogo": "Mostrar o logótipo da empresa",
+      "showLogoHint": "Desligado, a barra de topo mostra só «transcriber».",
+      "logo": "Logótipo",
+      "noLogo": "Sem logótipo",
+      "upload": "Carregar imagem",
+      "replace": "Trocar imagem",
+      "remove": "Remover",
+      "logoHint": "Aparece na barra de topo, ao lado do nome da app. PNG ou SVG, até 1 MB.",
+      "region": "Idioma e fuso horário",
+      "language": "Idioma predefinido",
+      "languageHint": "Para quem entra pela primeira vez. Cada pessoa pode mudar no seu perfil.",
+      "locales": {
+        "pt": "Português (Portugal)",
+        "en": "English"
+      },
+      "timeZone": "Fuso horário",
+      "timeZoneHint": "Usado na Agenda, nos resumos e nos emails.",
+      "timeZones": {
+        "lisbon": "Lisboa",
+        "azores": "Açores",
+        "luanda": "Luanda",
+        "saoPaulo": "São Paulo"
+      },
+      "unsaved": "Há alterações por guardar",
+      "discard": "Descartar",
+      "save": "Guardar definições",
+      "saving": "A guardar…",
+      "saved": "Guardado",
+      "toast": {
+        "title": "Definições guardadas",
+        "description": "Aplicam-se a toda a empresa."
+      },
+      "errors": {
+        "logoType": "O ficheiro tem de ser PNG ou SVG.",
+        "logoSize": "O ficheiro tem mais de 1 MB.",
+        "demoDisabled": "Na demonstração não se carregam ficheiros."
+      }
+    }
+  },
+  "Agenda": {
+    "title": "Agenda",
+    "meetingOf": "Reunião ",
+    "send": {
+      "label": "Enviar assistente para uma reunião agora",
+      "placeholder": "https://teams.microsoft.com/l/meetup-join/…",
+      "submit": "Enviar assistente",
+      "sending": "A enviar…"
+    },
+    "project": {
+      "label": "Projeto",
+      "none": "Sem projeto",
+      "help": "Sem projeto, o resumo não usa o contexto do projeto.",
+      "manager": "Quem é PM deste projeto pode ver, editar e partilhar a reunião.",
+      "sharing": "Quando o resumo ficar pronto, a partilha automática deste projeto pode enviar a reunião {to, select, colleagues {a colegas} externals {por email a participantes de fora da empresa} other {a colegas e, por email, a participantes de fora da empresa}}.",
+      "transcript": "Pode incluir a transcrição completa."
+    },
+    "active": {
+      "title": "Assistentes ativos",
+      "empty": "Nenhum assistente numa reunião",
+      "emptyHint": "Cola o link de uma reunião acima, ou envia o assistente a partir da agenda.",
+      "byLink": "{platform} · Enviado por link",
+      "remove": "Retirar assistente",
+      "retry": "Tentar de novo",
+      "retrying": "A enviar…",
+      "hint": {
+        "WAITING_ROOM": "Aceita o assistente na reunião para começar a gravar.",
+        "RECORDING": "A gravar. A transcrição fica pronta no fim da reunião."
+      },
+      "timer": "Tempo de gravação",
+      "byCalendar": "{platform} · Agenda · {time}"
+    },
+    "status": {
+      "SCHEDULED": "Agendado",
+      "WAITING_ROOM": "Em sala de espera",
+      "RECORDING": "A gravar",
+      "PROCESSING": "A processar",
+      "READY": "Pronto",
+      "FAILED": "Falhou"
+    },
+    "confirm": {
+      "title": "Retirar o assistente de «{meeting}»?",
+      "recording": "O assistente sai da reunião e deixa de gravar. O que já foi gravado é transcrito e resumido na mesma.",
+      "waiting": "O assistente sai da sala de espera e esta reunião não é gravada.",
+      "cancel": "Cancelar",
+      "confirm": "Retirar assistente"
+    },
+    "toasts": {
+      "missing": {
+        "title": "Falta o link da reunião",
+        "description": "Cola o link no campo e carrega em Enviar assistente."
+      },
+      "invalid": {
+        "title": "Link inválido",
+        "description": "Usa o link de uma reunião Teams, Google Meet ou Zoom."
+      },
+      "sent": {
+        "title": "Assistente enviado",
+        "description": "Está em sala de espera na reunião {platform}. Aceita-o para começar a gravar."
+      },
+      "recording": {
+        "title": "A gravar",
+        "description": "O assistente entrou na reunião {platform} e começou a gravar."
+      },
+      "removed": {
+        "title": "Assistente retirado",
+        "recording": "A gravação até aqui vai ser processada.",
+        "waiting": "O assistente saiu da reunião."
+      },
+      "alreadyActive": {
+        "title": "Já há um assistente nesta reunião",
+        "description": "Vê o estado em Assistentes ativos."
+      },
+      "busy": {
+        "title": "Não há assistentes livres de momento",
+        "description": "Tenta outra vez daqui a um minuto."
+      },
+      "failed": {
+        "title": "Não foi possível enviar o assistente",
+        "description": "Tenta outra vez."
+      },
+      "invalidProject": {
+        "title": "Não podes escolher esse projeto",
+        "description": "Escolhe outro projeto da lista."
+      },
+      "generic": {
+        "title": "Não foi possível concluir",
+        "description": "Tenta outra vez."
+      }
+    },
+    "grid": {
+      "today": "Hoje",
+      "prevWeek": "Semana anterior",
+      "nextWeek": "Semana seguinte",
+      "pickDate": "Escolher data",
+      "prevMonth": "Mês anterior",
+      "nextMonth": "Mês seguinte",
+      "pickHint": "Escolhe um dia para ir para essa semana.",
+      "timeZone": "Fuso horário: {zone}",
+      "legend": {
+        "scheduled": "Assistente agendado",
+        "recording": "A gravar",
+        "processing": "A processar",
+        "ready": "Pronto",
+        "failed": "Falhou",
+        "none": "Sem assistente"
+      },
+      "states": {
+        "scheduled": "Agendado",
+        "waiting": "Em sala de espera",
+        "recording": "A gravar",
+        "processing": "A processar",
+        "ready": "Pronto",
+        "failed": "Falhou",
+        "none": "sem assistente"
+      },
+      "send": "Enviar assistente",
+      "sending": "A enviar…",
+      "open": "Abrir a reunião",
+      "cancel": "Cancelar assistente",
+      "noLink": "Sem link de reunião",
+      "confirm": {
+        "title": "Cancelar o assistente de «{meeting}»?",
+        "description": "O assistente não entra nesta reunião. Podes voltar a enviá-lo a partir da Agenda.",
+        "back": "Voltar",
+        "confirm": "Cancelar assistente"
+      },
+      "toasts": {
+        "projectSaved": {
+          "title": "Projeto atualizado"
+        },
+        "scheduled": {
+          "title": "Assistente agendado",
+          "description": "«{meeting}»: o assistente entra às {time}."
+        },
+        "cancelled": {
+          "title": "Assistente cancelado",
+          "description": "«{meeting}» fica sem assistente."
+        },
+        "failed": {
+          "title": "Não foi possível concluir",
+          "description": "Tenta outra vez."
+        }
+      }
+    }
+  },
+  "Meeting": {
+    "recorded": "{minutes, plural, =0 {# min gravados} one {# min gravado} other {# min gravados}}",
+    "participantsCount": "{count, plural, =0 {# participantes} one {# participante} other {# participantes}}",
+    "contentLabel": "Conteúdo da reunião",
+    "tabs": {
+      "summary": "Resumo",
+      "transcript": "Transcrição",
+      "personal": "Para mim"
+    },
+    "generated": "Gerado com as instruções da empresa",
+    "decisions": "Decisões",
+    "goTs": "Ver na transcrição, {ts}",
+    "noDecisions": "Nenhuma decisão registada.",
+    "summaryEmpty": "Sem conversa para resumir.",
+    "summaryPending": {
+      "title": "A preparar o resumo",
+      "description": "A transcrição já está guardada. O resumo fica pronto dentro de momentos e recebes uma notificação."
+    },
+    "summaryFailed": {
+      "title": "Não foi possível gerar o resumo",
+      "canRetry": "A transcrição está guardada. Tenta gerar o resumo de novo.",
+      "cannotRetry": "A transcrição está guardada. Quem esteve na reunião, o PM do projeto ou um admin pode gerar o resumo de novo.",
+      "retry": "Gerar de novo",
+      "retrying": "A gerar…"
+    },
+    "notReady": {
+      "description": "A transcrição e o resumo aparecem aqui no fim da reunião.",
+      "failed": "Esta reunião não foi gravada."
+    },
+    "regenToast": {
+      "title": "A gerar o resumo de novo",
+      "description": "Recebes uma notificação quando estiver pronto."
+    },
+    "transcript": {
+      "locked": "Registo original · não editável",
+      "search": "Pesquisar na transcrição",
+      "noMatch": "Nada encontrado na transcrição.",
+      "empty": "A transcrição está vazia."
+    },
+    "people": "Participantes",
+    "participantMatch": {
+      "associate": "Associar a um colega",
+      "associateLabel": "Associar {name} a um colega",
+      "hint": "Quem associares passa a ver esta reunião. A associação fica guardada para as reuniões seguintes se o nome ainda não estiver associado a ninguém, não for o nome de outro colega e não te associares a ti próprio (o Admin pode).",
+      "dissociate": "Desassociar",
+      "dissociateLabel": "Desassociar {name}",
+      "original": "Na reunião: {name}",
+      "saving": "A guardar…",
+      "associated": {
+        "title": "Participante associado",
+        "description": "{name} passa a ver esta reunião."
+      },
+      "dissociated": {
+        "title": "Associação desfeita",
+        "description": "{name} deixa de ver esta reunião, se não tiver outro acesso."
+      }
+    },
+    "sentBot": "Enviou o assistente",
+    "tasks": {
+      "title": "Tarefas",
+      "create": "Criar tarefa",
+      "empty": "Ainda não há tarefas.",
+      "today": "Hoje",
+      "tomorrow": "Amanhã",
+      "overdue": "Atrasada · {date}",
+      "done": "Feito",
+      "noDue": "Sem prazo",
+      "notes": "Observações",
+      "markDone": "Marcar como feita: {task}",
+      "mentioned": "Mencionado: {name}"
+    },
+    "task": {
+      "newTitle": "Nova tarefa",
+      "editTitle": "Editar tarefa",
+      "text": "Tarefa",
+      "textPlaceholder": "Ex.: enviar a proposta revista ao cliente",
+      "owner": "Responsável",
+      "me": "{name} (tu)",
+      "due": "Prazo",
+      "notes": "Observações",
+      "notesPlaceholder": "Contexto, links ou o que for preciso para fazer a tarefa.",
+      "ownerHint": "O responsável recebe uma notificação. Só colegas da plataforma.",
+      "selfHint": "Como Utilizador, só podes criar tarefas para ti. Um PM ou um admin pode atribuí-las a outras pessoas.",
+      "locked": "Só o responsável, o PM do projeto ou um admin pode alterar esta tarefa.",
+      "create": "Criar tarefa",
+      "save": "Guardar",
+      "saving": "A guardar…",
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "errors": {
+        "textRequired": "Descreve a tarefa.",
+        "textTooLong": "O texto da tarefa é demasiado longo.",
+        "ownerRequired": "Escolhe o responsável.",
+        "invalidDue": "Data inválida.",
+        "notesTooLong": "As observações são demasiado longas."
+      },
+      "toasts": {
+        "created": "Tarefa criada",
+        "updated": "Tarefa atualizada",
+        "assigned": "Atribuída a {name}. Recebeu uma notificação.",
+        "self": "Atribuída a ti."
+      },
+      "mentioned": "Mencionado: {name}"
+    },
+    "share": "Partilhar",
+    "sharedBy": "Partilhada contigo por {name}",
+    "summaryHeader": {
+      "editedBy": "Editado por {name} · {when}",
+      "versions": "Versões ({count})",
+      "edit": "Editar",
+      "editing": "A editar o resumo",
+      "cancel": "Cancelar",
+      "save": "Guardar alterações",
+      "saving": "A guardar…"
+    },
+    "editor": {
+      "label": "Resumo",
+      "decisionLabel": "Decisão {n}",
+      "decisionPlaceholder": "Escreve a decisão",
+      "removeDecision": "Remover decisão {n}",
+      "addDecision": "Adicionar decisão",
+      "note": "Separa os parágrafos com uma linha em branco. Ao guardar, cria-se uma versão nova para todos os que têm acesso à reunião, e são notificados. A transcrição não muda."
+    },
+    "decision": {
+      "editedBy": "editada por {name}",
+      "addedBy": "Adicionada por {name}"
+    },
+    "notes": {
+      "title": "Notas",
+      "add": "Adicionar nota",
+      "placeholder": "Ex.: o cliente confirmou por telefone que aceita a data.",
+      "save": "Guardar nota",
+      "saving": "A guardar…",
+      "cancel": "Cancelar",
+      "edit": "Editar",
+      "remove": "Remover",
+      "edited": "editada",
+      "confirmRemove": {
+        "title": "Remover esta nota?",
+        "description": "Sai do resumo atual, mas fica nas versões anteriores.",
+        "cancel": "Cancelar",
+        "confirm": "Remover"
+      }
+    },
+    "versions": {
+      "title": "Versões do resumo",
+      "subtitle": "Cada alteração fica guardada. Nenhuma versão se perde.",
+      "number": "Versão {n}",
+      "byAI": "Gerado pela IA",
+      "byUser": "Editado por {name}",
+      "current": "Atual",
+      "viewing": "Em vista",
+      "view": "Ver",
+      "viewCurrent": "Ver atual",
+      "restore": "Restaurar",
+      "restoreThis": "Restaurar esta versão",
+      "backCurrent": "Voltar à versão atual",
+      "viewingBanner": "Estás a ver a versão {n} · {who} · {when}.",
+      "footer": "Restaurar cria uma versão nova. Quem tem acesso à reunião é notificado de cada alteração.",
+      "close": "Fechar",
+      "confirm": {
+        "title": "Restaurar a versão {n}?",
+        "description": "Cria a versão {next} com este conteúdo. A versão atual fica guardada no histórico e quem tem acesso à reunião é notificado.",
+        "cancel": "Cancelar",
+        "confirm": "Restaurar"
+      }
+    },
+    "sharing": {
+      "title": "Partilhado com",
+      "manage": "Gerir",
+      "onPlatform": "Na plataforma",
+      "byEmail": "Resumo por email",
+      "empty": "Ainda não foi partilhada.",
+      "outsiderNote": "Só quem esteve na reunião, o PM do projeto ou um admin pode partilhar e editar."
+    },
+    "shareDialog": {
+      "title": "Partilhar reunião",
+      "close": "Fechar",
+      "addPeople": "Adicionar pessoas ou emails",
+      "placeholder": "nome ou email@cliente.example",
+      "add": "Adicionar",
+      "hint": "Colegas da plataforma recebem a reunião na conta. Emails externos recebem o resumo por email.",
+      "empty": "Ainda não adicionaste ninguém.",
+      "include": "Incluir",
+      "includeSummary": "Resumo e decisões",
+      "includeTasks": "Tarefas",
+      "includeTranscript": "Transcrição completa",
+      "onPlatform": "Na plataforma",
+      "byEmail": "Resumo por email",
+      "remove": "Remover {name}",
+      "cancel": "Cancelar",
+      "submit": "Partilhar",
+      "submitting": "A enviar…"
+    },
+    "project": {
+      "none": "Sem projeto",
+      "choose": "Escolher",
+      "change": "Mudar o projeto",
+      "remove": "Sem projeto",
+      "manager": "O PM do projeto que escolheres pode ver, editar e partilhar a reunião.",
+      "sharing": "Quando o resumo ficar pronto, a partilha automática desse projeto pode enviar a reunião a colegas e para fora da empresa, e pode incluir a transcrição."
+    },
+    "summaryToasts": {
+      "saved": {
+        "title": "Resumo atualizado",
+        "description": "Versão {n} guardada. Quem tem acesso à reunião foi notificado."
+      },
+      "noChange": {
+        "title": "Sem alterações",
+        "description": "Não mudaste nada no resumo."
+      },
+      "note": {
+        "title": "Nota adicionada",
+        "description": "Versão {n} guardada. Quem tem acesso à reunião foi notificado."
+      },
+      "noteEdited": {
+        "title": "Nota editada",
+        "description": "Versão {n} guardada. Quem tem acesso à reunião foi notificado."
+      },
+      "noteRemoved": {
+        "title": "Nota removida",
+        "description": "Versão {n} guardada. Quem tem acesso à reunião foi notificado."
+      },
+      "noteEmpty": {
+        "title": "A nota está vazia",
+        "description": "Escreve alguma coisa antes de guardar."
+      },
+      "restored": {
+        "title": "Versão restaurada",
+        "description": "Versão {n} guardada. Quem tem acesso à reunião foi notificado."
+      },
+      "conflict": {
+        "title": "Alguém atualizou o resumo entretanto",
+        "description": "Mostramos a versão atual. Volta a fazer a tua alteração sobre ela."
+      },
+      "projectSaved": {
+        "title": "Projeto atualizado"
+      }
+    },
+    "shareToasts": {
+      "who": {
+        "title": "Pessoa não encontrada",
+        "description": "Escreve o nome de um colega da plataforma ou um email válido."
+      },
+      "none": {
+        "title": "Ninguém para partilhar",
+        "description": "Adiciona pelo menos uma pessoa ou email."
+      },
+      "nothing": {
+        "title": "Nada para partilhar",
+        "description": "Escolhe pelo menos uma parte a incluir."
+      },
+      "shared": {
+        "title": "Reunião partilhada",
+        "description": "{people, plural, =0 {Com # pessoas} one {Com # pessoa} other {Com # pessoas}}{emails, plural, =0 {} other { · # por email}}."
+      },
+      "emailFailed": {
+        "title": "O email não saiu",
+        "description": "O email para os endereços de fora não saiu. Tenta enviar de novo dentro de momentos."
+      }
+    },
+    "personal": {
+      "tab": "Para mim",
+      "onlyYou": "Só tu vês",
+      "title": "Um resumo só para ti",
+      "intro": "A IA lê a transcrição à procura do que foi dito sobre ti e sobre o teu trabalho: menções ao teu nome, compromissos, pedidos e prazos. Não usa as instruções da empresa.",
+      "uses": "Usa o teu perfil e as tuas instruções",
+      "change": "Alterar instruções",
+      "noInstructions": "Ainda não tens instruções pessoais. Sem elas, a IA procura só pelo teu nome e função.",
+      "generate": "Gerar o meu resumo",
+      "footer": "Só tu o vês. Não é partilhado nem editável.",
+      "loading": "A ler a transcrição…",
+      "regenerate": "Gerar de novo",
+      "meta": "Gerado {when} com o teu perfil e as tuas instruções",
+      "yours": "O que te cabe",
+      "mentions": "Onde és mencionado",
+      "quote": "«{text}»",
+      "relevant": "Relevante para o teu trabalho",
+      "note": "Feito só a partir da transcrição, com o teu perfil e as tuas instruções. Não substitui o resumo da reunião.",
+      "failed": {
+        "title": "Não foi possível gerar o teu resumo",
+        "description": "Tenta de novo dentro de momentos."
+      }
+    },
+    "export": {
+      "button": "Exportar",
+      "pdf": "PDF",
+      "docx": "Word",
+      "md": "Markdown",
+      "ata": "Word (modelo da ata)",
+      "transcript": "Incluir a transcrição completa",
+      "note": "Exporta a versão {number} do resumo, as decisões e as tarefas.",
+      "busy": "A preparar o {format}…",
+      "done": "Ficheiro descarregado",
+      "failed": {
+        "title": "Não foi possível exportar",
+        "description": "Tenta outra vez.",
+        "noTemplate": "O projeto desta reunião já não tem modelo de ata. Atualiza a página.",
+        "templateFailed": "Não foi possível preencher o modelo de ata. Exporta em Word e avisa quem gere o projeto."
+      }
+    },
+    "exportDoc": {
+      "summary": "Resumo · versão {number}",
+      "decisions": "Decisões",
+      "noDecisions": "Nenhuma decisão registada.",
+      "notes": "Notas",
+      "tasks": "Tarefas",
+      "noTasks": "Sem tarefas.",
+      "done": "Feito",
+      "noDue": "Sem prazo",
+      "transcript": "Transcrição",
+      "project": "Projeto {code} · {name}",
+      "noProject": "Sem projeto",
+      "participants": "Participantes: {names}",
+      "mentioned": "Mencionado: {name}"
+    },
+    "projectQuestions": {
+      "no": "Agora não",
+      "working": "A guardar…",
+      "regenerate": {
+        "title": "Gerar o resumo de novo com o contexto do projeto?",
+        "body": "O resumo é escrito de novo com a cábula do projeto, para acertar nomes e termos. Fica como versão nova; as anteriores ficam no histórico. As decisões passam a ser as da versão nova; as tarefas e o título ficam como estão.",
+        "editedByHand": "A versão atual foi editada à mão: essas alterações não passam para a versão nova, mas podes restaurá-la no histórico.",
+        "yes": "Gerar de novo",
+        "done": "A gerar o resumo de novo…"
+      },
+      "sharing": {
+        "title": "Aplicar a partilha automática deste projeto?",
+        "body": "As regras de partilha deste projeto enviam a reunião a {colleagues, plural, =0 {nenhum colega} one {# colega} other {# colegas}} e, por email, a {emails, plural, =0 {nenhum participante de fora da empresa} one {# participante de fora da empresa} other {# participantes de fora da empresa}}. Conforme as regras, pode seguir também a transcrição. Fica a constar que foste tu a partilhar.",
+        "yes": "Partilhar",
+        "done": "Partilhada com {colleagues, plural, =0 {nenhum colega} one {# colega} other {# colegas}} e {emails, plural, =0 {nenhum email} one {# email} other {# emails}}.",
+        "waiting": "Espera pelo resumo novo: é esse que segue por email.",
+        "failed": "O resumo novo não se conseguiu gerar, por isso a partilha fica por fazer. Podes partilhar à mão."
+      }
+    },
+    "summaryRewriting": "A escrever o resumo de novo com o contexto do projeto. Até acabar, o resumo não se edita."
+  },
+  "SummaryChanges": {
+    "aiGenerated": "resumo gerado",
+    "text": "alterou o texto",
+    "decisionsChanged": "{count, plural, =0 {alterou # decisões} one {alterou 1 decisão} other {alterou # decisões}}",
+    "decisionsAdded": "{count, plural, =0 {adicionou # decisões} one {adicionou 1 decisão} other {adicionou # decisões}}",
+    "decisionsRemoved": "{count, plural, =0 {removeu # decisões} one {removeu 1 decisão} other {removeu # decisões}}",
+    "note": "adicionou uma nota",
+    "noteEdited": "editou uma nota",
+    "noteRemoved": "removeu uma nota",
+    "restored": "restaurou a versão {number}"
+  },
+  "History": {
+    "title": "Histórico",
+    "subtitle": "Todas as reuniões gravadas pelo assistente.",
+    "searchLabel": "Pesquisar",
+    "searchPlaceholder": "Procurar uma palavra nas transcrições e resumos (ex.: auditoria)",
+    "clearSearch": "Limpar pesquisa",
+    "allProjects": "Todos os projetos",
+    "noProject": "Sem projeto",
+    "projectContext": "Contexto do projeto",
+    "period": "Período",
+    "p7": "Últimos 7 dias",
+    "p30": "Últimos 30 dias",
+    "pAll": "Desde sempre",
+    "whose": "De quem",
+    "all": "Todas",
+    "mine": "Minhas",
+    "shared": "Partilhadas comigo",
+    "meetings": "{count, plural, =0 {Nenhuma reunião} one {# reunião} other {# reuniões}}",
+    "results": "{hits, plural, =0 {0 resultados} one {# resultado} other {# resultados}} em {meetings, plural, =0 {0 reuniões} one {# reunião} other {# reuniões}}",
+    "participants": "{count, plural, =0 {Sem participantes} one {# participante} other {# participantes}}",
+    "tasksOpen": "{open, plural, =0 {Tarefas feitas} other {# de {total} por fazer}}",
+    "sharedBy": "Partilhada por {name}",
+    "states": {
+      "READY": "Pronto",
+      "RECORDING": "A gravar",
+      "PROCESSING": "A processar",
+      "FAILED": "Sem gravação"
+    },
+    "recordingFor": "{minutes} min até agora",
+    "more": "+ {count} na mesma reunião",
+    "sourceSummary": "Resumo",
+    "sourceTitle": "Título",
+    "today": "Hoje",
+    "yesterday": "Ontem",
+    "emptyList": "Nenhuma reunião com estes filtros",
+    "emptySearch": "Nenhum resultado para «{query}»",
+    "emptyBody": "Experimenta outra palavra, outro projeto ou um período maior.",
+    "reset": "Limpar filtros",
+    "footNote": "A pesquisa procura a palavra exata nas transcrições e nos resumos, sem ligar a acentos nem a maiúsculas."
+  },
+  "Tasks": {
+    "title": "Tarefas",
+    "subtitle": "As tarefas que saem das reuniões e as que crias aqui.",
+    "newTask": "Nova tarefa",
+    "views": {
+      "label": "Ver",
+      "mine": "As minhas",
+      "byMe": "Atribuídas por mim",
+      "team": "Equipa"
+    },
+    "search": "Procurar tarefa",
+    "project": "Projeto",
+    "allProjects": "Todos os projetos",
+    "noProject": "Sem projeto",
+    "allPeople": "Todas as pessoas",
+    "columns": {
+      "TODO": "Por fazer",
+      "DOING": "Em curso",
+      "DONE": "Feito"
+    },
+    "empty": "Nada aqui.",
+    "emptyDrop": "Larga aqui a tarefa.",
+    "more": "Ver mais {count}",
+    "noMeeting": "Sem reunião",
+    "noMeetingLong": "Criada fora de uma reunião",
+    "noDue": "Sem prazo",
+    "overdue": "Atrasada · {date}",
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "hintEdit": "Arrasta um cartão para mudar o estado, ou abre a tarefa e muda o Estado.",
+    "hintUser": "Só podes mover e alterar as tuas tarefas.",
+    "panel": {
+      "newTitle": "Nova tarefa",
+      "editTitle": "Tarefa",
+      "text": "Tarefa",
+      "textPlaceholder": "Ex.: ligar ao fornecedor a remarcar a chamada",
+      "owner": "Responsável",
+      "me": "{name} (tu)",
+      "status": "Estado",
+      "due": "Prazo",
+      "notes": "Observações",
+      "notesPlaceholder": "Contexto, links ou o que for preciso para fazer a tarefa.",
+      "project": "Projeto",
+      "noProject": "Sem projeto",
+      "ownerHint": "O responsável recebe uma notificação. Só colegas da plataforma.",
+      "selfHint": "Como Utilizador, só podes criar tarefas para ti.",
+      "readOnly": "Só o responsável, o PM do projeto ou um admin pode alterar esta tarefa.",
+      "byLine": "Criada por {name} · {date}",
+      "byAI": "Sugerida pelo resumo · {date}",
+      "create": "Criar tarefa",
+      "save": "Guardar",
+      "saving": "A guardar…",
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "errors": {
+        "textRequired": "Descreve a tarefa.",
+        "textTooLong": "O texto da tarefa é demasiado longo.",
+        "ownerRequired": "Escolhe o responsável.",
+        "invalidDue": "Data inválida.",
+        "notesTooLong": "As observações são demasiado longas."
+      }
+    },
+    "toasts": {
+      "created": "Tarefa criada",
+      "updated": "Tarefa atualizada",
+      "assigned": "Atribuída a {name}. Recebeu uma notificação.",
+      "self": "Atribuída a ti.",
+      "moved": "Movida para {column}",
+      "locked": {
+        "title": "Não podes mover esta tarefa",
+        "description": "Só o responsável, o PM do projeto ou um admin a pode mover."
+      }
+    },
+    "mentioned": "Mencionado: {name}"
+  },
+  "Demo": {
+    "banner": {
+      "label": "Demonstração",
+      "tag": "Demonstração",
+      "text": "Dados de exemplo. Nada do que fazes é guardado nem enviado.",
+      "viewAs": "Ver como",
+      "roles": {
+        "USER": "Utilizador",
+        "PM": "PM",
+        "ADMIN": "Admin"
+      },
+      "exit": "Sair da demonstração",
+      "signIn": "Entrar",
+      "switchFailed": "Não foi possível trocar de papel. Tenta outra vez.",
+      "tutorial": "Ver tutorial"
+    },
+    "start": {
+      "title": "A preparar a demonstração",
+      "full": "A demonstração está cheia. Tenta daqui a pouco.",
+      "tooMany": "Demasiadas demonstrações abertas a partir daqui. Tenta daqui a pouco.",
+      "generic": "Não foi possível abrir a demonstração.",
+      "retry": "Tentar outra vez"
+    }
+  },
+  "Tutorial": {
+    "next": "Seguinte",
+    "previous": "Anterior",
+    "done": "Concluir",
+    "skip": "Saltar",
+    "progress": "{current} de {total}",
+    "steps": {
+      "agenda-send": {
+        "title": "Enviar o assistente",
+        "description": "Cola o link de uma reunião Teams, Google Meet ou Zoom e carrega em Enviar assistente. Ele pede para entrar como qualquer convidado."
+      },
+      "agenda-active": {
+        "title": "Assistentes ativos",
+        "description": "Aqui vês em que reuniões está o assistente: em sala de espera, a gravar ou a processar. Aceita-o na reunião para começar a gravar."
+      },
+      "agenda-grid": {
+        "title": "A tua semana",
+        "description": "As reuniões do teu calendário aparecem aqui. Escolhe uma para lhe enviar o assistente antes de começar, ou para abrir a que já foi gravada."
+      },
+      "meeting-summary": {
+        "title": "Resumo e versões",
+        "description": "No fim da reunião, a IA faz o resumo com as instruções da empresa. Pode ser editado, e cada alteração fica guardada em Versões."
+      },
+      "meeting-decisions": {
+        "title": "Decisões",
+        "description": "As decisões da reunião, cada uma com o minuto em que foi dita. Carrega no minuto para ir à transcrição."
+      },
+      "meeting-personal": {
+        "title": "Para mim",
+        "description": "Um resumo só para ti, com o que foi dito sobre ti e o teu trabalho. Só tu o vês."
+      },
+      "meeting-share": {
+        "title": "Partilhar e exportar",
+        "description": "Partilha a reunião com colegas ou envia o resumo por email a quem é de fora. Exporta-a em PDF, Word ou Markdown."
+      },
+      "history-search": {
+        "title": "Pesquisar no histórico",
+        "description": "Todas as reuniões gravadas que podes ver. Procura uma palavra nas transcrições e nos resumos, ou filtra por projeto e período."
+      },
+      "tasks-board": {
+        "title": "Quadro de tarefas",
+        "description": "As tarefas que saem das reuniões, com responsável e prazo. Arrasta os cartões para mudar o estado."
+      },
+      "bell": {
+        "title": "Notificações",
+        "description": "Aqui chegam os resumos prontos, as reuniões partilhadas contigo e as tarefas que te atribuem."
+      },
+      "management": {
+        "title": "Gestão",
+        "description": "Aqui geres os utilizadores, os projetos, a partilha automática, as instruções do assistente e as definições da empresa."
+      },
+      "profile": {
+        "title": "O teu perfil",
+        "description": "Liga o teu calendário para o assistente entrar sozinho nas reuniões marcadas. Aqui mudas também o idioma e as tuas instruções, e voltas a ver este tutorial."
+      },
+      "view-as": {
+        "title": "Ver como",
+        "description": "Vê a app como Utilizador, PM ou Admin. Cada um vê reuniões e separadores diferentes."
+      }
+    }
+  },
+  "ProjectContext": {
+    "title": "Contexto do projeto",
+    "subtitle": "Documentos e cábula",
+    "close": "Fechar",
+    "loading": "A carregar…",
+    "loadError": "Não foi possível abrir o contexto do projeto.",
+    "open": "Contexto do projeto",
+    "documents": {
+      "title": "Documentos",
+      "help": "PDF com texto ou Word (.docx), até 10 MB, ou um texto escrito aqui. A IA lê-os para escrever a cábula. Até 20 documentos ativos.",
+      "upload": "Carregar documento",
+      "write": "Escrever texto",
+      "working": "A enviar…",
+      "empty": "Ainda não há documentos.",
+      "archive": "Arquivar",
+      "restore": "Repor",
+      "showArchived": "Ver arquivados ({count})",
+      "hideArchived": "Esconder arquivados",
+      "by": "{name}, {date}",
+      "download": "Descarregar {name}",
+      "kind": {
+        "PDF": "PDF",
+        "DOCX": "Word",
+        "TEXT": "Texto escrito"
+      },
+      "truncated": "texto cortado nos 150 000 caracteres"
+    },
+    "write": {
+      "titleLabel": "Título",
+      "titlePlaceholder": "Ex.: Equipa e siglas",
+      "textLabel": "Texto",
+      "textPlaceholder": "Quem é quem, equipamentos, termos e siglas do projeto…",
+      "count": "{count} / {max} caracteres",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "saving": "A guardar…"
+    },
+    "brief": {
+      "title": "Cábula",
+      "help": "O que é o projeto, quem é quem, equipamentos, termos e siglas. A IA escreve-a de novo sempre que entra, sai ou volta um documento.",
+      "edit": "Editar",
+      "save": "Guardar versão",
+      "preparing": "A preparar a cábula…",
+      "failed": "A IA não conseguiu escrever a cábula.",
+      "retry": "Tentar de novo",
+      "overtaken": "A cábula foi atualizada pela IA enquanto editavas. Ao guardar, vais ver a versão nova primeiro.",
+      "byAi": "Versão {number} · pela IA · {date}",
+      "byPerson": "Versão {number} · editada por {name} · {date}",
+      "sources": "Feita a partir de: {names}",
+      "leftOut": "Ficaram de fora (passam o limite de texto): {names}",
+      "none": "Ainda não há cábula. Carrega ou escreve um documento.",
+      "emptyNoDocs": "Sem documentos ativos, a cábula fica vazia.",
+      "showVersions": "Versões anteriores ({count})",
+      "hideVersions": "Esconder versões anteriores",
+      "replacedByAi": "A cábula foi atualizada pela IA depois da tua edição. A tua edição está nas versões anteriores."
+    },
+    "confirm": {
+      "archiveTitle": "Arquivar «{name}»?",
+      "archiveBody": "Sai da cábula, mas fica guardado em «Ver arquivados» e pode ser reposto.",
+      "rewriteTitle": "A IA vai escrever a cábula de novo",
+      "editedByHand": "A cábula atual foi editada à mão: a versão nova não inclui essa edição, que fica nas versões anteriores.",
+      "cancel": "Cancelar",
+      "archive": "Arquivar",
+      "continue": "Continuar"
+    },
+    "toasts": {
+      "uploaded": "Documento carregado. A IA está a preparar a cábula.",
+      "written": "Texto guardado. A IA está a preparar a cábula.",
+      "archived": "Documento arquivado",
+      "restored": "Documento reposto",
+      "briefSaved": "Cábula guardada"
+    },
+    "errors": {
+      "title": "Não foi possível",
+      "generic": "Tenta de novo daqui a pouco.",
+      "forbidden": "Não tens acesso ao contexto deste projeto.",
+      "demoDisabled": "Na demonstração não se guardam documentos.",
+      "tooMany": "Já há 20 documentos ativos. Arquiva um para carregar outro.",
+      "invalidInput": "Confirma o título e o texto.",
+      "conflict": "Alguém alterou a cábula entretanto. Vê a versão nova e edita de novo.",
+      "type": "Só PDF ou Word (.docx). Os Word antigos (.doc) não são aceites.",
+      "tooBig": "O ficheiro passa os 10 MB.",
+      "noText": "Este PDF não tem texto (parece digitalizado).",
+      "password": "Este PDF tem password.",
+      "tooManyPages": "O PDF passa as 200 páginas.",
+      "unreadable": "Não foi possível ler o ficheiro."
+    },
+    "template": {
+      "title": "Modelo de ata",
+      "help": "Carrega a ata da tua equipa em Word, com campos como {example}. Ao exportar uma reunião deste projeto, a app preenche-a.",
+      "upload": "Carregar modelo (.docx)",
+      "replace": "Substituir",
+      "remove": "Remover",
+      "working": "A enviar…",
+      "example": "Descarregar modelo de exemplo",
+      "empty": "Ainda não há modelo de ata.",
+      "by": "{name}, {date}",
+      "download": "Descarregar {name}",
+      "missing": "O modelo não tem {fields}: essas partes não aparecem na ata.",
+      "confirm": {
+        "title": "Remover o modelo?",
+        "body": "As atas deste projeto voltam ao Word normal. O modelo fica arquivado.",
+        "cancel": "Cancelar",
+        "remove": "Remover"
+      },
+      "toasts": {
+        "uploaded": "Modelo carregado",
+        "replaced": "Modelo substituído",
+        "removed": "Modelo removido"
+      },
+      "errors": {
+        "title": "Não foi possível",
+        "generic": "Tenta de novo daqui a pouco.",
+        "forbidden": "Não tens acesso a este projeto.",
+        "demoDisabled": "Na demonstração não se guardam modelos.",
+        "invalidInput": "Escolhe um ficheiro Word.",
+        "type": "Só Word (.docx ou .dotx). Os Word antigos (.doc) não são aceites.",
+        "tooBig": "O ficheiro passa os 10 MB.",
+        "unreadable": "Não foi possível ler o ficheiro.",
+        "macros": "Word com macros não é aceite. Guarda-o como .docx.",
+        "embedded": "O modelo tem objetos embutidos. Tira-os e carrega de novo.",
+        "external": "O modelo liga a ficheiros de fora (imagens remotas ou outro modelo). Tira essas ligações e carrega de novo.",
+        "noFields": "Este modelo não tem nenhum campo, como {example}. Usa o modelo de exemplo como ponto de partida.",
+        "special": "O campo «{field}» não é aceite: só campos simples, como {example}.",
+        "malformed": "Há um campo mal fechado no modelo{field, select, none {} other {, perto de «{field}»}}. Confirma que cada campo abre com {open} e fecha com {close}.",
+        "fields": "O modelo tem campos do Word que vão buscar conteúdo a fora ou correm programas (como INCLUDEPICTURE ou DDE). Tira-os e carrega de novo."
+      }
+    }
+  },
+  "TemplateExample": {
+    "title": "Ata de reunião",
+    "date": "Data",
+    "time": "Hora",
+    "project": "Projeto",
+    "client": "Cliente",
+    "participants": "Participantes",
+    "summary": "Resumo",
+    "decisions": "Decisões",
+    "tasks": "Tarefas",
+    "notes": "Notas",
+    "fileName": "modelo-ata"
+  },
+  "Landing": {
+    "metaTitle": "transcriber · As suas reuniões, resumidas",
+    "metaDescription": "Um assistente entra na reunião online (Teams, Google Meet, Zoom), grava-a e, no fim, entrega o resumo com as decisões e as tarefas a quem precisa.",
+    "signIn": "Entrar",
+    "requestDemo": "Pedir demonstração",
+    "tryNow": "Experimentar agora",
+    "tryNote": "Abre sem registo, com dados de exemplo.",
+    "platforms": "Teams · Google Meet · Zoom",
+    "nav": {
+      "how": "Como funciona",
+      "features": "Funcionalidades",
+      "security": "Segurança",
+      "label": "Secções da página"
+    },
+    "recording": "A gravar",
+    "title": "Saia de cada reunião com tudo <decided>decidido</decided> e <assigned>atribuído</assigned>.",
+    "lead": "Um assistente entra na reunião e grava-a. No fim, recebe o resumo, as decisões e as tarefas de cada pessoa. Sem tomar notas.",
+    "hero": {
+      "shotAlt": "Uma reunião no transcriber, com dados fictícios: o resumo, as decisões com quem decidiu e em que minuto, e as tarefas.",
+      "cardsLabel": "Exemplo, com dados fictícios: o assistente está na reunião, uma tarefa foi atribuída e uma decisão ficou registada.",
+      "live": "Assistente na reunião",
+      "taskLabel": "✓ TAREFA ATRIBUÍDA",
+      "task": "Levar o orçamento à direção",
+      "taskMeta": "Tiago Moreira · sex, 18 dez",
+      "decisionLabel": "DECISÃO",
+      "decision": "Portal de clientes avança primeiro"
+    },
+    "howLabel": "COMO FUNCIONA",
+    "howTitle": "Três passos. <soft>Nenhum é tomar notas.</soft>",
+    "steps": {
+      "send": {
+        "title": "Envie o assistente",
+        "text": "Cole o link da reunião ou escolha-a na agenda.",
+        "button": "Enviar",
+        "link": "https://teams.microsoft.com/l/meetup…"
+      },
+      "receive": {
+        "title": "Receba o resumo",
+        "text": "Com as decisões e as tarefas de cada um, pronto minutos depois.",
+        "ready": "Pronto",
+        "meeting": "Planeamento do trimestre"
+      },
+      "share": {
+        "title": "Partilhe",
+        "text": "Com colegas ou por email. Ou exporte em PDF, Word ou Markdown.",
+        "chips": {
+          "pdf": "PDF",
+          "word": "Word",
+          "markdown": "Markdown",
+          "email": "Email"
+        }
+      }
+    },
+    "features": {
+      "agenda": {
+        "label": "AGENDA",
+        "title": "A semana inteira, com o assistente onde é preciso.",
+        "text": "Ligue o calendário e veja de relance em que reuniões o assistente vai estar, e em que ponto está cada gravação.",
+        "alt": "A agenda semanal do transcriber, com dados fictícios: as reuniões da semana e o estado do assistente em cada uma."
+      },
+      "tasks": {
+        "label": "TAREFAS",
+        "title": "O que se combinou passa a tarefa. Com dono e prazo.",
+        "text": "Cada pessoa vê as suas. Quem gere vê a equipa. Nada fica esquecido num caderno.",
+        "boardLabel": "Exemplo de um quadro de tarefas, com dados fictícios.",
+        "todo": "Por fazer",
+        "doing": "Em curso",
+        "done": "Feito",
+        "card1": "Levar o orçamento da formação à direção",
+        "card1Due": "Atrasada · 14 dez",
+        "card2": "Contratar o fornecedor do ERP",
+        "card3": "Rever a proposta antes do envio",
+        "card4": "Fechar as prioridades do trimestre"
+      },
+      "forMe": {
+        "label": "PARA MIM",
+        "title": "Não pôde ir? Veja só o que lhe cabe.",
+        "text": "Um resumo pessoal, só seu: as suas tarefas e onde foi mencionado.",
+        "cardLabel": "Exemplo do resumo «Para mim», com dados fictícios.",
+        "cardTitle": "Para mim · Planeamento do trimestre",
+        "task": "Tem 1 tarefa: levar o orçamento da formação à direção até sex, 18 dez.",
+        "mentions": "Foi mencionado 2 vezes, aos minutos 00:14:05 e 00:31:20."
+      }
+    },
+    "trust": {
+      "label": "Segurança",
+      "data": {
+        "title": "Os dados são da sua empresa",
+        "text": "Cada empresa só vê as suas reuniões."
+      },
+      "versions": {
+        "title": "Nada se perde",
+        "text": "O resumo é editável e todas as versões ficam guardadas."
+      },
+      "languages": {
+        "title": "Português e inglês",
+        "text": "Reuniões, resumos e app nas duas línguas."
+      }
+    },
+    "demoTitle": "Veja o transcriber com as reuniões da sua equipa.",
+    "demoReply": "Respondemos em 1 a 2 dias úteis.",
+    "footer": "© 2026 transcriber",
+    "form": {
+      "name": "Nome",
+      "email": "Email",
+      "company": "Empresa",
+      "submit": "Enviar pedido",
+      "submitting": "A enviar…",
+      "success": "Obrigado. Recebemos o seu pedido e respondemos em breve.",
+      "privacy": "Usamos estes dados só para responder ao seu pedido.",
+      "errors": {
+        "required": "Preencha este campo.",
+        "emailInvalid": "Escreva um email válido.",
+        "tooLong": "Este campo é demasiado longo.",
+        "generic": "Não foi possível enviar. Tente de novo dentro de momentos.",
+        "tooMany": "Recebemos vários pedidos deste endereço. Tente de novo mais tarde."
+      },
+      "hidden": "Deixe este campo vazio"
+    }
+  }
+}

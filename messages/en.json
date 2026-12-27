@@ -1,0 +1,1773 @@
+{
+  "App": {
+    "name": "transcriber"
+  },
+  "GlobalError": {
+    "title": "Something went wrong.",
+    "description": "The error has been logged. Please try again.",
+    "retry": "Try again"
+  },
+  "Auth": {
+    "signIn": {
+      "title": "Sign in",
+      "email": "Email",
+      "emailPlaceholder": "name@company.example",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot your password?",
+      "demoQuestion": "Not using transcriber yet?",
+      "demo": "View demo",
+      "demoNote": "Opens without signing up, with sample data."
+    },
+    "errors": {
+      "invalidInput": "Check the highlighted fields.",
+      "emailInvalid": "Enter a valid email.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "Incorrect email or password.",
+      "loginLocked": "Too many failed attempts. Try again in 15 minutes.",
+      "accountDisabled": "This account is deactivated. Contact your company administrator.",
+      "companySuspended": "Access to this company is suspended. Please contact support.",
+      "tooManyRequests": "Too many attempts in a row. Wait a moment and try again.",
+      "resetLimit": "You've already requested several links. Use the last email you received or try again in 1 hour.",
+      "invalidCode": "Incorrect code. Check it and try again.",
+      "codeExpired": "This code is no longer valid. Request a new one.",
+      "invalidLink": "This link is no longer valid. Request a new one.",
+      "generic": "Something went wrong. Try again.",
+      "codeFormat": "The code has 6 digits.",
+      "passwordTooShort": "The password must have at least 12 characters.",
+      "passwordLeaked": "This password has appeared in a data breach on another site. Choose another one.",
+      "passwordsDontMatch": "The two passwords do not match.",
+      "currentRequired": "Enter your current password.",
+      "currentPasswordWrong": "Your current password is incorrect.",
+      "demoDisabled": "Passwords can't be changed in the demo."
+    },
+    "code": {
+      "title": "Enter the code",
+      "description": "We sent a 6-digit code to {email}. It is valid for 10 minutes.",
+      "label": "Code",
+      "trust": "Trust this computer for 30 days",
+      "submit": "Verify",
+      "submitting": "Verifying…",
+      "back": "Back",
+      "resend": "Resend code",
+      "resending": "Resending…",
+      "resent": "Code resent"
+    },
+    "newPassword": {
+      "title": "Set your password",
+      "description": "This is your first sign-in. Choose a new password to replace the temporary one.",
+      "descriptionShort": "Passwords now need at least 12 characters. Choose a new password.",
+      "password": "New password",
+      "confirm": "Confirm password",
+      "ruleLength": "At least 12 characters",
+      "ruleMatch": "Both passwords match",
+      "ruleMet": "met",
+      "ruleNotMet": "not met",
+      "submit": "Save and continue",
+      "submitting": "Saving…"
+    },
+    "recover": {
+      "title": "Reset password",
+      "description": "Enter your account email. We will send you a link to set a new password.",
+      "email": "Email",
+      "emailPlaceholder": "name@company.example",
+      "submit": "Send link",
+      "submitting": "Sending…",
+      "back": "Back to sign in",
+      "sentTitle": "Check your email",
+      "sentDescription": "If an account exists for that email, you will receive a link to set a new password. The link is valid for 1 hour.",
+      "again": "Didn’t get it? Send again"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "submit": "Save password",
+      "doneTitle": "Password set",
+      "doneDescription": "You can now sign in with your new password.",
+      "doneCta": "Sign in",
+      "invalidTitle": "Invalid link",
+      "invalidDescription": "This link is no longer valid: it has expired or was already used. Request a new one.",
+      "invalidCta": "Request a new link"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "pt": "PT",
+    "en": "EN"
+  },
+  "Emails": {
+    "footer": "transcriber · automated email, please do not reply.",
+    "linkFallback": "If the button does not work, copy this address:",
+    "verificationCode": {
+      "subject": "{code} is your transcriber code",
+      "preview": "Your verification code is {code}.",
+      "heading": "Verification code",
+      "intro": "Use this code to sign in to transcriber:",
+      "validity": "It is valid for 10 minutes.",
+      "ignore": "If you did not try to sign in to transcriber, ignore this email."
+    },
+    "resetPassword": {
+      "subject": "Set a new transcriber password",
+      "preview": "Open the link to choose a new password.",
+      "heading": "Set a new password",
+      "intro": "We received a request to set a new password for your transcriber account.",
+      "button": "Set new password",
+      "validity": "The link is valid for 1 hour and can only be used once.",
+      "ignore": "If you did not make this request, ignore this email. Your password will not change."
+    },
+    "actionCode": {
+      "subject": "{code} is the code to {action, select, suspend {suspend} reactivate {reactivate} other {close}} {company}",
+      "preview": "Code to confirm in the developer panel: {code}.",
+      "heading": "Confirm in the developer panel",
+      "intro": "Use this code to {action, select, suspend {suspend} reactivate {reactivate} other {close}} the company {company}:",
+      "validity": "It is valid for 10 minutes and only for this action.",
+      "ignore": "If you didn't ask for it, change the developer account password now."
+    },
+    "companyAdmin": {
+      "subject": "Your company on transcriber · {company}",
+      "preview": "Your company account is ready. Sign in with the temporary password.",
+      "heading": "Welcome to transcriber",
+      "intro": "{company} now has a transcriber account and you are its first admin.",
+      "credentials": "Sign in with your email ({email}) and this temporary password:",
+      "button": "Sign in",
+      "next": "When you first sign in you will choose your own password. Then add colleagues and projects, connect calendars and set up the assistant."
+    },
+    "invitation": {
+      "subject": "transcriber invitation · {company}",
+      "preview": "Your account is ready. Sign in with the temporary password.",
+      "heading": "Welcome to transcriber",
+      "intro": "At {company}, {inviter} created your transcriber account.",
+      "credentials": "Sign in with your email ({email}) and this temporary password:",
+      "button": "Sign in",
+      "next": "On your first sign-in you will choose your own password and receive a verification code by email."
+    },
+    "notifications": {
+      "subject": "You have new notifications on transcriber",
+      "preview": "{count, plural, one {# unread notification} other {# unread notifications}}",
+      "heading": "New notifications",
+      "intro": "You have {count, plural, one {# unread notification} other {# unread notifications}} on transcriber.",
+      "button": "Open transcriber",
+      "turnOff": "You can turn these emails off in your profile menu, under “Notification emails”."
+    },
+    "meetingSummary": {
+      "subject": "Summary of “{meeting}”",
+      "preview": "{name} shared the summary of this meeting with you.",
+      "intro": "{name} shared the summary of the meeting “{meeting}” with you.",
+      "meta": "{date} · {platform}",
+      "summary": "Summary",
+      "decisions": "Decisions",
+      "tasks": "Tasks",
+      "noDecisions": "No decisions recorded.",
+      "noTasks": "No tasks.",
+      "taskDetail": "{owner} · {due}",
+      "noDue": "No due date",
+      "transcript": "The full transcript is attached ({file}).",
+      "reply": "You can reply to this email to reach {name}.",
+      "transcriptFile": "transcript",
+      "mentioned": "Mentioned: {name}",
+      "credit": "Summary created with {brand}"
+    },
+    "demoRequest": {
+      "subject": "New demo request",
+      "preview": "Demo request from the home page",
+      "heading": "Demo request",
+      "intro": "Someone requested a demo on the transcriber home page.",
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "when": "Date and time",
+      "language": "Page language",
+      "languages": {
+        "pt": "Portuguese",
+        "en": "English"
+      },
+      "reply": "Reply to this email to answer the person who asked directly."
+    }
+  },
+  "Shell": {
+    "navLabel": "Main navigation",
+    "profileMenu": "Profile",
+    "developerBadge": "Developer",
+    "nav": {
+      "agenda": "Calendar",
+      "history": "History",
+      "tasks": "Tasks",
+      "management": "Admin"
+    },
+    "menu": {
+      "language": "Language",
+      "emails": "Notification emails",
+      "instructions": "My summary instructions",
+      "changePassword": "Change password",
+      "signOut": "Sign out",
+      "signingOut": "Signing out…",
+      "tutorial": "View tutorial"
+    },
+    "notifications": {
+      "bell": "Notifications{count, plural, =0 {} other {, # unread}}",
+      "title": "Notifications",
+      "markAll": "Mark all as read",
+      "empty": "No notifications.",
+      "someone": "Removed user",
+      "quote": "“{text}”",
+      "types": {
+        "SUMMARY_READY": "Summary ready: {meeting}",
+        "MEETING_SHARED": "{name} shared “{meeting}” with you",
+        "TASK_ASSIGNED": "{name} assigned you a task",
+        "BOT_FAILED": "The assistant did not join “{meeting}”",
+        "SUMMARY_UPDATED": "{name} updated the summary of “{meeting}”"
+      },
+      "reasons": {
+        "removed": "It was removed before it started recording.",
+        "waitingRoom": "Nobody admitted it from the waiting room for {minutes} minutes.",
+        "rejected": "It was turned away from the waiting room.",
+        "invalidLink": "The meeting link is invalid or has expired.",
+        "notStarted": "The meeting had not started yet.",
+        "ended": "The meeting had already ended.",
+        "blocked": "The meeting doesn't let guests like the assistant join.",
+        "recordingDenied": "The host didn't allow recording.",
+        "noRecording": "Nothing was recorded.",
+        "transcriptFailed": "The recording couldn't be transcribed.",
+        "other": "It couldn't join the meeting."
+      }
+    },
+    "instructions": {
+      "title": "My summary instructions",
+      "help": "Used when you generate the “For me” summary in a meeting. The general summary only uses the company instructions.",
+      "label": "What should your summaries focus on?",
+      "placeholder": "E.g. pay more attention to geotechnical topics: tests, foundations, site deadlines and risks.",
+      "note": "Saved to your profile.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…",
+      "close": "Close"
+    },
+    "changePassword": {
+      "title": "Change password",
+      "description": "Used to sign in to transcriber.",
+      "current": "Current password",
+      "password": "New password",
+      "confirm": "Confirm new password",
+      "ruleLength": "At least 12 characters",
+      "ruleMatch": "Both passwords match",
+      "currentWrong": "The current password is not right.",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close"
+    },
+    "calendar": {
+      "item": "My calendar",
+      "title": "My calendar",
+      "help": "With your calendar connected, the assistant joins scheduled meetings on its own.",
+      "connected": "Connected · {email}",
+      "notConnected": "Not connected",
+      "connect": "Connect {provider}",
+      "connecting": "Connecting…",
+      "disconnect": "Disconnect",
+      "disconnecting": "Disconnecting…",
+      "none": "The admin has not enabled any calendar for the company yet.",
+      "note": "Uses the Recall.ai calendar integration. You can disconnect at any time; meetings already recorded stay saved.",
+      "close": "Close",
+      "providers": {
+        "MICROSOFT": "Microsoft 365 · Outlook",
+        "GOOGLE": "Google Calendar"
+      },
+      "toasts": {
+        "on": "Calendar connected",
+        "off": "Calendar disconnected",
+        "failed": {
+          "title": "Couldn't connect the calendar",
+          "description": "Try again in a moment."
+        }
+      }
+    },
+    "zone": {
+      "agenda": "Calendar",
+      "history": "History",
+      "tasks": "Tasks",
+      "meeting": "Meeting",
+      "management": "Admin"
+    }
+  },
+  "Toasts": {
+    "region": "Alerts",
+    "close": "Dismiss",
+    "signedIn": {
+      "title": "Signed in",
+      "description": "Hello, {name}."
+    },
+    "signedOut": "Signed out",
+    "localeChanged": "Language changed to English",
+    "emailsOn": "Notification emails turned on",
+    "emailsOff": {
+      "title": "Notification emails turned off",
+      "description": "You will still see notifications in the app."
+    },
+    "saveFailed": {
+      "title": "Couldn't save",
+      "description": "Please try again."
+    },
+    "passwordChanged": {
+      "title": "Password changed",
+      "description": "Use the new password next time you sign in."
+    },
+    "instructionsSaved": {
+      "title": "Instructions saved",
+      "description": "They apply to your next “For me” summary."
+    }
+  },
+  "Developer": {
+    "title": "Companies",
+    "subtitle": "Platform accounts. No meetings, transcripts or summaries of any company are visible here.",
+    "kpi": {
+      "active": "Active companies",
+      "total": "{count} in total",
+      "users": "Active users",
+      "usersNote": "In active companies",
+      "blocked": "Suspended or closing",
+      "blockedNote": "No access",
+      "hours": "Hours recorded this month",
+      "hoursNote": "Basis for the Recall.ai cost"
+    },
+    "listLabel": "Company list",
+    "search": "Search company or admin",
+    "searchLabel": "Search company or admin",
+    "statusFilter": "Status",
+    "statusAll": "All statuses",
+    "statusFilterOptions": {
+      "ACTIVE": "Active",
+      "SETUP": "Setting up",
+      "SUSPENDED": "Suspended",
+      "CLOSING": "Closing"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "SETUP": "Setting up",
+      "SUSPENDED": "Suspended",
+      "CLOSING": "Closing"
+    },
+    "columns": {
+      "company": "Company",
+      "status": "Status",
+      "users": "Active users",
+      "created": "Created",
+      "last": "Last activity",
+      "actions": "Actions",
+      "hours": "Hours recorded"
+    },
+    "admin": "Admin: {name} · {email}",
+    "noAdmin": "No admin",
+    "notes": {
+      "notEntered": "The admin hasn't signed in yet",
+      "suspendedSince": "Since {date}",
+      "deletion": "Data will be deleted on {date}"
+    },
+    "invites": "{count, plural, one {# pending invitation} other {# pending invitations}}",
+    "never": "—",
+    "noCompanies": "No company matches your search.",
+    "noCompaniesYet": "There are no companies yet.",
+    "footnote": "Suspending blocks everyone in the company from signing in and keeps the data. Closing deletes the data after 30 days, and until then the company can be reactivated. Backups keep it for up to about 60 days after the closure.",
+    "newCompany": "New company",
+    "create": {
+      "title": "New company",
+      "close": "Close",
+      "companyName": "Company name",
+      "companyPlaceholder": "E.g. Northern Structures Ltd.",
+      "firstAdmin": "First admin",
+      "firstAdminHelp": "Receives an email with a temporary password. Then adds colleagues and projects, connects calendars and sets up the assistant.",
+      "adminName": "Name",
+      "adminEmail": "Email",
+      "cancel": "Cancel",
+      "submit": "Create and send invitation",
+      "creating": "Creating…",
+      "created": {
+        "title": "Company created",
+        "description": "{name} receives an email with a temporary password."
+      },
+      "errors": {
+        "companyNameRequired": "Enter the company name (up to 80 characters).",
+        "adminNameRequired": "Enter the admin's name.",
+        "emailInvalid": "Enter a valid email.",
+        "emailTaken": "This email already has an account on the platform.",
+        "forbidden": "Only the developer can create companies.",
+        "invalidInput": "Check the values entered.",
+        "generic": "Couldn't create the company. Please try again."
+      },
+      "language": "Default language",
+      "languageNote": "The language for people signing in for the first time, including the admin's invitation."
+    },
+    "actions": {
+      "menu": "Actions for {name}",
+      "resend": "Resend invitation to admin",
+      "resent": {
+        "title": "Invitation resent",
+        "description": "{name} receives a new temporary password."
+      },
+      "errorTitle": "Couldn't complete",
+      "errors": {
+        "notSetup": "The company is no longer being set up.",
+        "noAdmin": "The company has no admin with a pending invitation.",
+        "notFound": "This company is no longer available.",
+        "forbidden": "Only the developer can do this.",
+        "generic": "Couldn't complete. Please try again.",
+        "invalidState": "The company's status has changed. Refresh the page.",
+        "confirmMismatch": "The name doesn't match the company's.",
+        "invalidInput": "Check the values entered.",
+        "wrongCode": "Wrong code. Check it and try again.",
+        "noCode": "Ask for a new code: this one is no longer valid or was for another action.",
+        "tooManyAttempts": "Too many wrong attempts. Ask for a new code."
+      },
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "close": "Close company",
+      "suspended": {
+        "title": "{name} suspended",
+        "description": "No one in the company can sign in. The data is kept."
+      },
+      "reactivated": {
+        "title": "{name} reactivated",
+        "description": "Everyone can sign in again."
+      },
+      "closed": {
+        "title": "{name} closed",
+        "description": "The data will be deleted on {date}. Until then you can reactivate it."
+      },
+      "confirmSuspend": {
+        "title": "Suspend {name}?",
+        "description": "Nobody in the company can sign in until you reactivate it, and open sessions end now. The data is kept.",
+        "cancel": "Cancel",
+        "submit": "Suspend"
+      },
+      "confirm": {
+        "title": "Close {name}?",
+        "description": "No one in the company will be able to sign in again. The data will be deleted on {date}; until then you can reactivate it. Backups keep it for up to about 60 days after the closure.",
+        "label": "Type the company name to confirm",
+        "cancel": "Cancel",
+        "submit": "Close company"
+      },
+      "code": {
+        "label": "Code from the email",
+        "help": "We sent a 6-digit code to your email. It is valid for 10 minutes.",
+        "resend": "Resend code",
+        "send": "Send code",
+        "sending": "Sending…",
+        "sentTitle": "Code sent",
+        "sentDescription": "Check your email and enter the code here."
+      },
+      "confirmReactivate": {
+        "title": "Reactivate {name}?",
+        "description": "Everyone can sign in again.",
+        "cancel": "Cancel",
+        "submit": "Reactivate"
+      }
+    },
+    "defaults": {
+      "adminRole": "Administrator"
+    }
+  },
+  "Management": {
+    "title": "Admin",
+    "subtitle": "People, projects and company rules. Only admins see this screen.",
+    "tabsLabel": "Admin area",
+    "tabs": {
+      "users": "Users",
+      "projects": "Projects",
+      "rules": "Auto-sharing",
+      "assistant": "Assistant and integrations",
+      "settings": "Settings"
+    },
+    "access": {
+      "USER": "User",
+      "PM": "PM",
+      "ADMIN": "Admin"
+    },
+    "accessHint": {
+      "USER": "Sends the assistant and sees meetings shared with them.",
+      "PM": "Sees every meeting in the projects where they are PM.",
+      "ADMIN": "Sees and manages everything, including this screen."
+    },
+    "users": {
+      "search": "Search by name or email",
+      "accessFilter": "Access",
+      "allAccess": "All access levels",
+      "statusFilter": "Status",
+      "statusFilterOptions": {
+        "current": "Active and invited",
+        "inactive": "Inactive",
+        "all": "All"
+      },
+      "count": "{count, plural, =0 {0 users} one {# user} other {# users}}",
+      "newUser": "New user",
+      "columns": {
+        "name": "Name",
+        "access": "Access",
+        "meetings": "Meetings this month",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "ACTIVE": "Active",
+        "INVITED": "Invite sent",
+        "INACTIVE": "Inactive"
+      },
+      "edit": "Edit",
+      "editLabel": "Edit {name}",
+      "empty": "No users match your search.",
+      "accessHelp": "Users send the assistant and see meetings shared with them. PMs see every meeting in the projects where they are PM, in the Projects tab. Admins see and manage everything.",
+      "sheet": {
+        "newTitle": "New user",
+        "editTitle": "Edit user",
+        "close": "Close",
+        "newNote": "The person gets an email with a temporary password and chooses their own on first sign-in.",
+        "name": "Name",
+        "email": "Email",
+        "jobTitle": "Role",
+        "jobTitlePlaceholder": "E.g. Structural engineer",
+        "access": "Access",
+        "projects": "Projects with access",
+        "pmTag": "PM",
+        "pmHint": "PM of this project: change it in the Projects tab.",
+        "noProjects": "No projects yet.",
+        "active": "Access active",
+        "activeHelp": "When off, the person can no longer sign in. Meetings are kept.",
+        "resend": "Resend invite",
+        "resending": "Resending…",
+        "cancel": "Cancel",
+        "sendInvite": "Send invite",
+        "save": "Save",
+        "saving": "Saving…",
+        "aliases": {
+          "title": "Names in meetings",
+          "help": "Participants without an email that the app links to this person. Removing a name removes their access to the meetings where that name linked them; links made by hand in a meeting stay.",
+          "empty": "No linked names.",
+          "remove": "Remove",
+          "removeLabel": "Remove the name {name}",
+          "removed": "Name {name} removed",
+          "confirm": {
+            "title": "Remove the name {name}?",
+            "description": "The person no longer counts as present in the meetings where this name linked them, and the name no longer recognises them in future meetings. Links made by hand in a meeting stay.",
+            "cancel": "Cancel",
+            "confirm": "Remove"
+          },
+          "rejectedTitle": "Names that are not this person",
+          "rejectedHelp": "Someone unlinked this person from these names in a meeting, so the app no longer recognises them by these names. Removing lets them be recognised by name again."
+        }
+      },
+      "deactivate": {
+        "title": "Deactivate {name}?",
+        "description": "They can no longer sign in. Their meetings, summaries and tasks are kept and they can be reactivated.",
+        "cancel": "Cancel",
+        "confirm": "Deactivate"
+      },
+      "toasts": {
+        "invited": {
+          "title": "Invite sent",
+          "description": "The new user gets an email to set a password."
+        },
+        "updated": "User updated",
+        "resent": {
+          "title": "Invite resent",
+          "description": "{name} receives a new temporary password."
+        }
+      },
+      "errors": {
+        "nameRequired": "Enter a name.",
+        "emailInvalid": "Enter a valid email.",
+        "jobTitleTooLong": "The role can have up to 120 characters.",
+        "emailTaken": "A user with this email already exists.",
+        "stillPm": "This person is still PM of projects. Assign another PM to those projects before removing their PM access.",
+        "lastAdmin": "There must always be at least one active admin.",
+        "self": "You can't deactivate your own account.",
+        "notFound": "This person can no longer be edited.",
+        "notInvited": "This person has already signed in; there is no invite to resend.",
+        "invalidInput": "Check the highlighted fields.",
+        "generic": "Couldn't save. Please try again.",
+        "demoDisabled": "Accounts can't be created and emails aren't sent in the demo."
+      }
+    },
+    "projects": {
+      "search": "Search projects",
+      "newProject": "New project",
+      "listLabel": "Projects",
+      "meta": "{client}{count, plural, =0 {0 meetings} one {# meeting} other {# meetings}}",
+      "noClient": "No client",
+      "empty": "No projects yet.",
+      "noMatch": "No projects match your search.",
+      "details": "Project details",
+      "meetings": "Meetings in this project",
+      "context": "Project context",
+      "edit": "Edit",
+      "pms": "Project managers",
+      "noPm": "Add at least one PM so someone sees all the project meetings.",
+      "addPm": "Add PM",
+      "removeLabel": "Remove {name}",
+      "team": "Team with access",
+      "teamHelp": "Sees the project meetings and gets auto-shares.",
+      "addPerson": "Add person",
+      "noMembers": "Nobody has access. Add people so they can see the project meetings.",
+      "unsaved": "You have unsaved changes",
+      "discard": "Discard",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "form": {
+        "newTitle": "New project",
+        "editTitle": "Edit project",
+        "close": "Close",
+        "code": "Code",
+        "name": "Name",
+        "client": "Client",
+        "clientHint": "Optional.",
+        "cancel": "Cancel",
+        "create": "Create",
+        "save": "Save",
+        "saving": "Saving…"
+      },
+      "toasts": {
+        "created": "Project created",
+        "updated": "Project updated",
+        "saved": "Changes saved"
+      },
+      "errors": {
+        "codeRequired": "Enter the project code (up to 30 characters).",
+        "nameRequired": "Enter the project name.",
+        "clientTooLong": "The client can have up to 120 characters.",
+        "codeTaken": "There is already a project with this code.",
+        "pmNotAllowed": "Only people with PM or admin access can be PM.",
+        "pmAndMember": "The same person can't be both PM and team member of the project.",
+        "notFound": "This project is no longer available.",
+        "invalidInput": "Check the values entered.",
+        "generic": "Couldn't save. Please try again.",
+        "title": "Couldn't save"
+      }
+    },
+    "assistant": {
+      "bot": {
+        "title": "Assistant in meetings",
+        "help": "How the assistant appears to participants.",
+        "name": "Assistant name",
+        "message": "Message on joining",
+        "messageHelp": "Shown in the meeting chat when the assistant starts recording.",
+        "wait": "Maximum time in the waiting room",
+        "waitOption": "{minutes} min",
+        "waitHelp": "After that the assistant gives up and the meeting is marked Failed.",
+        "autoJoin": "Join scheduled meetings automatically",
+        "autoJoinHelp": "For people with a connected calendar.",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "saved": "Assistant settings saved"
+      },
+      "summary": {
+        "title": "Summary instructions",
+        "help": "Apply to every summary in the company.",
+        "instructions": "General instructions",
+        "instructionsPlaceholder": "Use short sentences and a professional tone. Highlight deadlines, amounts and owners. Separate what was decided from what is still open. Leave out small talk.",
+        "instructionsNote": "Each meeting summary uses only these instructions and is the same for everyone. Each person can also generate a “For me” summary with their own instructions (profile menu).",
+        "sections": "Every summary includes",
+        "sectionSummary": "Summary",
+        "sectionDecisions": "Decisions",
+        "sectionTasks": "Tasks with owner and due date",
+        "sectionOpenPoints": "Open points",
+        "language": "Summary language",
+        "languageSame": "Same as the meeting",
+        "languagePt": "Português",
+        "languageEn": "English",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "saved": {
+          "title": "Instructions saved",
+          "description": "They apply to the next summaries."
+        }
+      },
+      "calendars": {
+        "title": "Calendars",
+        "microsoft": "Microsoft 365 · Outlook",
+        "google": "Google Calendar",
+        "connected": "{count, plural, =0 {Connected · 0 people} one {Connected · # person} other {Connected · # people}}",
+        "notConnected": "Not connected",
+        "connect": "Connect",
+        "disconnect": "Disconnect",
+        "help": "Connecting a personal calendar is optional and uses the Recall.ai calendar integration. Some companies need IT approval; without it, the assistant joins by link or by invite.",
+        "on": "Calendar connected",
+        "off": "Calendar disconnected",
+        "confirm": {
+          "title": "Disconnect {provider}?",
+          "description": "Everyone's {provider} calendars in the company are disconnected and the assistants scheduled from them are cancelled. Meetings already recorded stay saved.",
+          "cancel": "Cancel",
+          "confirm": "Disconnect"
+        }
+      },
+      "invite": {
+        "title": "Invite the assistant by email",
+        "help": "The assistant has its own Google Workspace or Microsoft 365 account, connected to the Recall.ai calendar integration. Anyone who adds this address as a meeting guest sends the assistant without opening transcriber.",
+        "account": "Assistant account",
+        "linked": "Connected",
+        "notConnected": "Not connected",
+        "connect": "Connect account",
+        "change": "Change account",
+        "copy": "Copy",
+        "copied": "Address copied",
+        "connectedToast": "Assistant account connected",
+        "connectFailed": "Couldn't connect the assistant account",
+        "address": "Assistant address",
+        "chooseTitle": "Change the assistant account",
+        "chooseHelp": "Choose the provider for the assistant account. The provider sign-in (OAuth) opens in a new window.",
+        "chooseNote": "Once connected, the account receives email invites and Recall.ai sends the assistant to the meetings.",
+        "current": "Current",
+        "close": "Close"
+      }
+    },
+    "rules": {
+      "help": "When a meeting is ready, transcriber shares it automatically following these rules. Anyone can still share by hand from the meeting.",
+      "new": "New rule",
+      "when": "When",
+      "shareWith": "share with",
+      "includes": "Includes: {parts}",
+      "edit": "Edit",
+      "toggle": "Turn rule on or off",
+      "whenPROJECT": "{project} meetings",
+      "whenEXTERNAL": "Meetings with external participants",
+      "whenALL": "All meetings",
+      "team": "Project team",
+      "externals": "External participants, by email",
+      "parts": {
+        "summary": "summary and decisions",
+        "tasks": "tasks",
+        "transcript": "transcript"
+      },
+      "form": {
+        "newTitle": "New rule",
+        "editTitle": "Edit rule",
+        "close": "Close",
+        "kind": "When the meeting",
+        "kindPROJECT": "belongs to a project",
+        "kindEXTERNAL": "has external participants",
+        "kindALL": "is any company meeting",
+        "project": "Project",
+        "to": "Share with",
+        "include": "Include",
+        "includeSummary": "Summary and decisions",
+        "includeTasks": "Tasks",
+        "includeTranscript": "Full transcript",
+        "note": "The rule runs when the summary is ready. People who already have access get nothing extra.",
+        "noRecipients": "Choose at least one recipient.",
+        "delete": "Delete rule",
+        "cancel": "Cancel",
+        "save": "Save rule",
+        "saving": "Saving…"
+      },
+      "confirm": {
+        "title": "Delete this rule?",
+        "description": "Meetings already shared stay shared. Upcoming ones stop being shared by this rule.",
+        "cancel": "Cancel",
+        "confirm": "Delete rule"
+      },
+      "toasts": {
+        "created": "Rule created",
+        "updated": "Rule updated",
+        "deleted": "Rule deleted",
+        "on": "Rule turned on",
+        "off": "Rule turned off"
+      }
+    },
+    "settings": {
+      "company": "Company",
+      "name": "Company name",
+      "showLogo": "Show the company logo",
+      "showLogoHint": "When off, the top bar only shows “transcriber”.",
+      "logo": "Logo",
+      "noLogo": "No logo",
+      "upload": "Upload image",
+      "replace": "Replace image",
+      "remove": "Remove",
+      "logoHint": "Shown in the top bar, next to the app name. PNG or SVG, up to 1 MB.",
+      "region": "Language and time zone",
+      "language": "Default language",
+      "languageHint": "For people signing in for the first time. Everyone can change it in their profile.",
+      "locales": {
+        "pt": "Português (Portugal)",
+        "en": "English"
+      },
+      "timeZone": "Time zone",
+      "timeZoneHint": "Used in the Calendar, summaries and emails.",
+      "timeZones": {
+        "lisbon": "Lisbon",
+        "azores": "Azores",
+        "luanda": "Luanda",
+        "saoPaulo": "São Paulo"
+      },
+      "unsaved": "You have unsaved changes",
+      "discard": "Discard",
+      "save": "Save settings",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "toast": {
+        "title": "Settings saved",
+        "description": "They apply to the whole company."
+      },
+      "errors": {
+        "logoType": "The file must be PNG or SVG.",
+        "logoSize": "The file is larger than 1 MB.",
+        "demoDisabled": "Files can't be uploaded in the demo."
+      }
+    }
+  },
+  "Agenda": {
+    "title": "Calendar",
+    "meetingOf": "Meeting ",
+    "send": {
+      "label": "Send the assistant to a meeting now",
+      "placeholder": "https://teams.microsoft.com/l/meetup-join/…",
+      "submit": "Send assistant",
+      "sending": "Sending…"
+    },
+    "project": {
+      "label": "Project",
+      "none": "No project",
+      "help": "Without a project, the summary doesn't use the project's context.",
+      "manager": "This project's PM can view, edit and share the meeting.",
+      "sharing": "Once the summary is ready, this project's automatic sharing may send the meeting {to, select, colleagues {to colleagues} externals {by email to participants outside the company} other {to colleagues and, by email, to participants outside the company}}.",
+      "transcript": "It may include the full transcript."
+    },
+    "active": {
+      "title": "Active assistants",
+      "empty": "No assistant in a meeting",
+      "emptyHint": "Paste a meeting link above, or send the assistant from the calendar.",
+      "byLink": "{platform} · Sent by link",
+      "remove": "Remove assistant",
+      "retry": "Try again",
+      "retrying": "Sending…",
+      "hint": {
+        "WAITING_ROOM": "Admit the assistant in the meeting to start recording.",
+        "RECORDING": "Recording. The transcript is ready when the meeting ends."
+      },
+      "timer": "Recording time",
+      "byCalendar": "{platform} · Calendar · {time}"
+    },
+    "status": {
+      "SCHEDULED": "Scheduled",
+      "WAITING_ROOM": "In waiting room",
+      "RECORDING": "Recording",
+      "PROCESSING": "Processing",
+      "READY": "Ready",
+      "FAILED": "Failed"
+    },
+    "confirm": {
+      "title": "Remove the assistant from “{meeting}”?",
+      "recording": "The assistant leaves the meeting and stops recording. What was already recorded is still transcribed and summarised.",
+      "waiting": "The assistant leaves the waiting room and this meeting is not recorded.",
+      "cancel": "Cancel",
+      "confirm": "Remove assistant"
+    },
+    "toasts": {
+      "missing": {
+        "title": "Meeting link missing",
+        "description": "Paste the link in the field and press Send assistant."
+      },
+      "invalid": {
+        "title": "Invalid link",
+        "description": "Use a Teams, Google Meet or Zoom meeting link."
+      },
+      "sent": {
+        "title": "Assistant sent",
+        "description": "It is in the waiting room of the {platform} meeting. Admit it to start recording."
+      },
+      "recording": {
+        "title": "Recording",
+        "description": "The assistant joined the {platform} meeting and started recording."
+      },
+      "removed": {
+        "title": "Assistant removed",
+        "recording": "The recording so far will be processed.",
+        "waiting": "The assistant left the meeting."
+      },
+      "alreadyActive": {
+        "title": "There is already an assistant in this meeting",
+        "description": "See its status in Active assistants."
+      },
+      "busy": {
+        "title": "No assistants available right now",
+        "description": "Try again in a minute."
+      },
+      "failed": {
+        "title": "Couldn't send the assistant",
+        "description": "Please try again."
+      },
+      "invalidProject": {
+        "title": "You can't choose that project",
+        "description": "Choose another project from the list."
+      },
+      "generic": {
+        "title": "Couldn't complete",
+        "description": "Please try again."
+      }
+    },
+    "grid": {
+      "today": "Today",
+      "prevWeek": "Previous week",
+      "nextWeek": "Next week",
+      "pickDate": "Pick a date",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "pickHint": "Pick a day to jump to that week.",
+      "timeZone": "Time zone: {zone}",
+      "legend": {
+        "scheduled": "Assistant scheduled",
+        "recording": "Recording",
+        "processing": "Processing",
+        "ready": "Ready",
+        "failed": "Failed",
+        "none": "No assistant"
+      },
+      "states": {
+        "scheduled": "Scheduled",
+        "waiting": "In waiting room",
+        "recording": "Recording",
+        "processing": "Processing",
+        "ready": "Ready",
+        "failed": "Failed",
+        "none": "no assistant"
+      },
+      "send": "Send assistant",
+      "sending": "Sending…",
+      "open": "Open the meeting",
+      "cancel": "Cancel assistant",
+      "noLink": "No meeting link",
+      "confirm": {
+        "title": "Cancel the assistant for “{meeting}”?",
+        "description": "The assistant will not join this meeting. You can send it again from the Calendar.",
+        "back": "Back",
+        "confirm": "Cancel assistant"
+      },
+      "toasts": {
+        "projectSaved": {
+          "title": "Project updated"
+        },
+        "scheduled": {
+          "title": "Assistant scheduled",
+          "description": "“{meeting}”: the assistant joins at {time}."
+        },
+        "cancelled": {
+          "title": "Assistant cancelled",
+          "description": "“{meeting}” will have no assistant."
+        },
+        "failed": {
+          "title": "Couldn't complete",
+          "description": "Please try again."
+        }
+      }
+    }
+  },
+  "Meeting": {
+    "recorded": "{minutes} min recorded",
+    "participantsCount": "{count, plural, one {# participant} other {# participants}}",
+    "contentLabel": "Meeting content",
+    "tabs": {
+      "summary": "Summary",
+      "transcript": "Transcript",
+      "personal": "For me"
+    },
+    "generated": "Generated with the company instructions",
+    "decisions": "Decisions",
+    "goTs": "View in transcript, {ts}",
+    "noDecisions": "No decisions recorded.",
+    "summaryEmpty": "Nothing was said to summarise.",
+    "summaryPending": {
+      "title": "Preparing the summary",
+      "description": "The transcript is saved. The summary will be ready shortly and you will get a notification."
+    },
+    "summaryFailed": {
+      "title": "Couldn't generate the summary",
+      "canRetry": "The transcript is saved. Try generating the summary again.",
+      "cannotRetry": "The transcript is saved. Anyone who attended the meeting, the project PM or an admin can generate the summary again.",
+      "retry": "Regenerate",
+      "retrying": "Generating…"
+    },
+    "notReady": {
+      "description": "The transcript and the summary appear here when the meeting ends.",
+      "failed": "This meeting was not recorded."
+    },
+    "regenToast": {
+      "title": "Regenerating the summary",
+      "description": "You will get a notification when it is ready."
+    },
+    "transcript": {
+      "locked": "Original record · not editable",
+      "search": "Search the transcript",
+      "noMatch": "Nothing found in the transcript.",
+      "empty": "The transcript is empty."
+    },
+    "people": "Participants",
+    "participantMatch": {
+      "associate": "Link to a colleague",
+      "associateLabel": "Link {name} to a colleague",
+      "hint": "The colleague you link can see this meeting. The link is saved for future meetings if the name isn't linked to anyone yet, isn't another colleague's name and you aren't linking yourself (an Admin can).",
+      "dissociate": "Unlink",
+      "dissociateLabel": "Unlink {name}",
+      "original": "In the meeting: {name}",
+      "saving": "Saving…",
+      "associated": {
+        "title": "Participant linked",
+        "description": "{name} can now see this meeting."
+      },
+      "dissociated": {
+        "title": "Link removed",
+        "description": "{name} no longer sees this meeting, unless they have other access."
+      }
+    },
+    "sentBot": "Sent the assistant",
+    "tasks": {
+      "title": "Tasks",
+      "create": "Create task",
+      "empty": "No tasks yet.",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "overdue": "Overdue · {date}",
+      "done": "Done",
+      "noDue": "No due date",
+      "notes": "Details",
+      "markDone": "Mark as done: {task}",
+      "mentioned": "Mentioned: {name}"
+    },
+    "task": {
+      "newTitle": "New task",
+      "editTitle": "Edit task",
+      "text": "Task",
+      "textPlaceholder": "E.g. send the revised proposal to the client",
+      "owner": "Owner",
+      "me": "{name} (you)",
+      "due": "Due date",
+      "notes": "Details",
+      "notesPlaceholder": "Context, links or anything needed to do the task.",
+      "ownerHint": "The owner gets a notification. Platform colleagues only.",
+      "selfHint": "As a User, you can only create tasks for yourself. A PM or an admin can assign them to other people.",
+      "locked": "Only the owner, the project PM or an admin can change this task.",
+      "create": "Create task",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "errors": {
+        "textRequired": "Describe the task.",
+        "textTooLong": "The task text is too long.",
+        "ownerRequired": "Choose the owner.",
+        "invalidDue": "Invalid date.",
+        "notesTooLong": "The details are too long."
+      },
+      "toasts": {
+        "created": "Task created",
+        "updated": "Task updated",
+        "assigned": "Assigned to {name}. They got a notification.",
+        "self": "Assigned to you."
+      },
+      "mentioned": "Mentioned: {name}"
+    },
+    "share": "Share",
+    "sharedBy": "Shared with you by {name}",
+    "summaryHeader": {
+      "editedBy": "Edited by {name} · {when}",
+      "versions": "Versions ({count})",
+      "edit": "Edit",
+      "editing": "Editing the summary",
+      "cancel": "Cancel",
+      "save": "Save changes",
+      "saving": "Saving…"
+    },
+    "editor": {
+      "label": "Summary",
+      "decisionLabel": "Decision {n}",
+      "decisionPlaceholder": "Write the decision",
+      "removeDecision": "Remove decision {n}",
+      "addDecision": "Add decision",
+      "note": "Separate paragraphs with a blank line. Saving creates a new version for everyone with access to the meeting, and they are notified. The transcript does not change."
+    },
+    "decision": {
+      "editedBy": "edited by {name}",
+      "addedBy": "Added by {name}"
+    },
+    "notes": {
+      "title": "Notes",
+      "add": "Add a note",
+      "placeholder": "E.g. the client confirmed the date by phone.",
+      "save": "Save note",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "remove": "Remove",
+      "edited": "edited",
+      "confirmRemove": {
+        "title": "Remove this note?",
+        "description": "It leaves the current summary but stays in earlier versions.",
+        "cancel": "Cancel",
+        "confirm": "Remove"
+      }
+    },
+    "versions": {
+      "title": "Summary versions",
+      "subtitle": "Every change is kept. No version is lost.",
+      "number": "Version {n}",
+      "byAI": "Generated by AI",
+      "byUser": "Edited by {name}",
+      "current": "Current",
+      "viewing": "Viewing",
+      "view": "View",
+      "viewCurrent": "View current",
+      "restore": "Restore",
+      "restoreThis": "Restore this version",
+      "backCurrent": "Back to the current version",
+      "viewingBanner": "You are viewing version {n} · {who} · {when}.",
+      "footer": "Restoring creates a new version. Everyone with access to the meeting is notified of each change.",
+      "close": "Close",
+      "confirm": {
+        "title": "Restore version {n}?",
+        "description": "Creates version {next} with this content. The current version stays in the history and everyone with access to the meeting is notified.",
+        "cancel": "Cancel",
+        "confirm": "Restore"
+      }
+    },
+    "sharing": {
+      "title": "Shared with",
+      "manage": "Manage",
+      "onPlatform": "On the platform",
+      "byEmail": "Summary by email",
+      "empty": "Not shared yet.",
+      "outsiderNote": "Only people who were in the meeting, the project PM or an admin can share and edit."
+    },
+    "shareDialog": {
+      "title": "Share meeting",
+      "close": "Close",
+      "addPeople": "Add people or emails",
+      "placeholder": "name or email@client.example",
+      "add": "Add",
+      "hint": "Colleagues on the platform get the meeting in their account. External emails get the summary by email.",
+      "empty": "You have not added anyone yet.",
+      "include": "Include",
+      "includeSummary": "Summary and decisions",
+      "includeTasks": "Tasks",
+      "includeTranscript": "Full transcript",
+      "onPlatform": "On the platform",
+      "byEmail": "Summary by email",
+      "remove": "Remove {name}",
+      "cancel": "Cancel",
+      "submit": "Share",
+      "submitting": "Sending…"
+    },
+    "project": {
+      "none": "No project",
+      "choose": "Choose",
+      "change": "Change project",
+      "remove": "No project",
+      "manager": "The PM of the project you choose can view, edit and share the meeting.",
+      "sharing": "Once the summary is ready, that project's automatic sharing may send the meeting to colleagues and outside the company, and may include the transcript."
+    },
+    "summaryToasts": {
+      "saved": {
+        "title": "Summary updated",
+        "description": "Version {n} saved. Everyone with access to the meeting was notified."
+      },
+      "noChange": {
+        "title": "No changes",
+        "description": "You did not change anything in the summary."
+      },
+      "note": {
+        "title": "Note added",
+        "description": "Version {n} saved. Everyone with access to the meeting was notified."
+      },
+      "noteEdited": {
+        "title": "Note edited",
+        "description": "Version {n} saved. Everyone with access to the meeting was notified."
+      },
+      "noteRemoved": {
+        "title": "Note removed",
+        "description": "Version {n} saved. Everyone with access to the meeting was notified."
+      },
+      "noteEmpty": {
+        "title": "The note is empty",
+        "description": "Write something before saving."
+      },
+      "restored": {
+        "title": "Version restored",
+        "description": "Version {n} saved. Everyone with access to the meeting was notified."
+      },
+      "conflict": {
+        "title": "Someone updated the summary in the meantime",
+        "description": "Showing the current version. Make your change again on top of it."
+      },
+      "projectSaved": {
+        "title": "Project updated"
+      }
+    },
+    "shareToasts": {
+      "who": {
+        "title": "Person not found",
+        "description": "Type a colleague on the platform or a valid email."
+      },
+      "none": {
+        "title": "Nobody to share with",
+        "description": "Add at least one person or email."
+      },
+      "nothing": {
+        "title": "Nothing to share",
+        "description": "Choose at least one part to include."
+      },
+      "shared": {
+        "title": "Meeting shared",
+        "description": "{people, plural, one {With # person} other {With # people}}{emails, plural, =0 {} other { · # by email}}."
+      },
+      "emailFailed": {
+        "title": "The email was not sent",
+        "description": "The email to external addresses wasn't sent. Try sending again in a moment."
+      }
+    },
+    "personal": {
+      "tab": "For me",
+      "onlyYou": "Only you can see this",
+      "title": "A summary just for you",
+      "intro": "The AI reads the transcript looking for what was said about you and your work: mentions of your name, commitments, requests and deadlines. It does not use the company instructions.",
+      "uses": "Uses your profile and your instructions",
+      "change": "Change instructions",
+      "noInstructions": "You have no personal instructions yet. Without them, the AI only looks for your name and role.",
+      "generate": "Generate my summary",
+      "footer": "Only you can see it. It is not shared or editable.",
+      "loading": "Reading the transcript…",
+      "regenerate": "Regenerate",
+      "meta": "Generated {when} with your profile and your instructions",
+      "yours": "Your action items",
+      "mentions": "Where you are mentioned",
+      "quote": "“{text}”",
+      "relevant": "Relevant to your work",
+      "note": "Made only from the transcript, with your profile and your instructions. It does not replace the meeting summary.",
+      "failed": {
+        "title": "Couldn't generate your summary",
+        "description": "Try again in a moment."
+      }
+    },
+    "export": {
+      "button": "Export",
+      "pdf": "PDF",
+      "docx": "Word",
+      "md": "Markdown",
+      "ata": "Word (minutes template)",
+      "transcript": "Include the full transcript",
+      "note": "Exports version {number} of the summary, the decisions and the tasks.",
+      "busy": "Preparing the {format} file…",
+      "done": "File downloaded",
+      "failed": {
+        "title": "Couldn't export",
+        "description": "Please try again.",
+        "noTemplate": "This meeting's project no longer has a minutes template. Refresh the page.",
+        "templateFailed": "Couldn't fill in the minutes template. Export to Word and let the project's manager know."
+      }
+    },
+    "exportDoc": {
+      "summary": "Summary · version {number}",
+      "decisions": "Decisions",
+      "noDecisions": "No decisions recorded.",
+      "notes": "Notes",
+      "tasks": "Tasks",
+      "noTasks": "No tasks.",
+      "done": "Done",
+      "noDue": "No due date",
+      "transcript": "Transcript",
+      "project": "Project {code} · {name}",
+      "noProject": "No project",
+      "participants": "Participants: {names}",
+      "mentioned": "Mentioned: {name}"
+    },
+    "projectQuestions": {
+      "no": "Not now",
+      "working": "Saving…",
+      "regenerate": {
+        "title": "Generate the summary again with the project context?",
+        "body": "The summary is written again with the project's brief, to get names and terms right. It becomes a new version; earlier ones stay in the history. Decisions become those of the new version; tasks and the title stay as they are.",
+        "editedByHand": "The current version was edited by hand: those edits do not carry over to the new version, but you can restore it from the history.",
+        "yes": "Generate again",
+        "done": "Generating the summary again…"
+      },
+      "sharing": {
+        "title": "Apply this project's automatic sharing?",
+        "body": "This project's sharing rules send the meeting to {colleagues, plural, =0 {no colleagues} one {# colleague} other {# colleagues}} and, by email, to {emails, plural, =0 {no participants outside the company} one {# participant outside the company} other {# participants outside the company}}. Depending on the rules, the transcript may be included too. It will show as shared by you.",
+        "yes": "Share",
+        "done": "Shared with {colleagues, plural, =0 {no colleagues} one {# colleague} other {# colleagues}} and {emails, plural, =0 {no emails} one {# email} other {# emails}}.",
+        "waiting": "Waiting for the new summary: that is the one sent by email.",
+        "failed": "The new summary could not be generated, so sharing is not done. You can share by hand."
+      }
+    },
+    "summaryRewriting": "Writing the summary again with the project context. Until it finishes, the summary cannot be edited."
+  },
+  "SummaryChanges": {
+    "aiGenerated": "summary generated",
+    "text": "changed the text",
+    "decisionsChanged": "{count, plural, one {changed 1 decision} other {changed # decisions}}",
+    "decisionsAdded": "{count, plural, one {added 1 decision} other {added # decisions}}",
+    "decisionsRemoved": "{count, plural, one {removed 1 decision} other {removed # decisions}}",
+    "note": "added a note",
+    "noteEdited": "edited a note",
+    "noteRemoved": "removed a note",
+    "restored": "restored version {number}"
+  },
+  "History": {
+    "title": "History",
+    "subtitle": "Every meeting recorded by the assistant.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search for a word in transcripts and summaries (e.g. audit)",
+    "clearSearch": "Clear search",
+    "allProjects": "All projects",
+    "noProject": "No project",
+    "projectContext": "Project context",
+    "period": "Period",
+    "p7": "Last 7 days",
+    "p30": "Last 30 days",
+    "pAll": "All time",
+    "whose": "Whose",
+    "all": "All",
+    "mine": "Mine",
+    "shared": "Shared with me",
+    "meetings": "{count, plural, =0 {No meetings} one {# meeting} other {# meetings}}",
+    "results": "{hits, plural, =0 {0 results} one {# result} other {# results}} in {meetings, plural, =0 {0 meetings} one {# meeting} other {# meetings}}",
+    "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
+    "tasksOpen": "{open, plural, =0 {Tasks done} other {# of {total} to do}}",
+    "sharedBy": "Shared by {name}",
+    "states": {
+      "READY": "Ready",
+      "RECORDING": "Recording",
+      "PROCESSING": "Processing",
+      "FAILED": "Not recorded"
+    },
+    "recordingFor": "{minutes} min so far",
+    "more": "+ {count} more in this meeting",
+    "sourceSummary": "Summary",
+    "sourceTitle": "Title",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "emptyList": "No meetings match these filters",
+    "emptySearch": "No results for “{query}”",
+    "emptyBody": "Try another word, another project or a longer period.",
+    "reset": "Clear filters",
+    "footNote": "Search looks for the exact word in transcripts and summaries, ignoring accents and capitals."
+  },
+  "Tasks": {
+    "title": "Tasks",
+    "subtitle": "Tasks that come out of meetings and the ones you create here.",
+    "newTask": "New task",
+    "views": {
+      "label": "View",
+      "mine": "Mine",
+      "byMe": "Assigned by me",
+      "team": "Team"
+    },
+    "search": "Search tasks",
+    "project": "Project",
+    "allProjects": "All projects",
+    "noProject": "No project",
+    "allPeople": "Everyone",
+    "columns": {
+      "TODO": "To do",
+      "DOING": "In progress",
+      "DONE": "Done"
+    },
+    "empty": "Nothing here.",
+    "emptyDrop": "Drop the task here.",
+    "more": "Show {count} more",
+    "noMeeting": "No meeting",
+    "noMeetingLong": "Created outside a meeting",
+    "noDue": "No due date",
+    "overdue": "Overdue · {date}",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "hintEdit": "Drag a card to change its status, or open the task and change Status.",
+    "hintUser": "You can only move and change your own tasks.",
+    "panel": {
+      "newTitle": "New task",
+      "editTitle": "Task",
+      "text": "Task",
+      "textPlaceholder": "E.g. call the supplier to reschedule",
+      "owner": "Owner",
+      "me": "{name} (you)",
+      "status": "Status",
+      "due": "Due date",
+      "notes": "Details",
+      "notesPlaceholder": "Context, links or anything needed to do the task.",
+      "project": "Project",
+      "noProject": "No project",
+      "ownerHint": "The owner gets a notification. Platform colleagues only.",
+      "selfHint": "As a User, you can only create tasks for yourself.",
+      "readOnly": "Only the owner, the project PM or an admin can change this task.",
+      "byLine": "Created by {name} · {date}",
+      "byAI": "Suggested by the summary · {date}",
+      "create": "Create task",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "errors": {
+        "textRequired": "Describe the task.",
+        "textTooLong": "The task text is too long.",
+        "ownerRequired": "Choose the owner.",
+        "invalidDue": "Invalid date.",
+        "notesTooLong": "The details are too long."
+      }
+    },
+    "toasts": {
+      "created": "Task created",
+      "updated": "Task updated",
+      "assigned": "Assigned to {name}. They got a notification.",
+      "self": "Assigned to you.",
+      "moved": "Moved to {column}",
+      "locked": {
+        "title": "You cannot move this task",
+        "description": "Only the owner, the project PM or an admin can move it."
+      }
+    },
+    "mentioned": "Mentioned: {name}"
+  },
+  "Demo": {
+    "banner": {
+      "label": "Demo",
+      "tag": "Demo",
+      "text": "Sample data. Nothing you do is saved or sent.",
+      "viewAs": "View as",
+      "roles": {
+        "USER": "User",
+        "PM": "PM",
+        "ADMIN": "Admin"
+      },
+      "exit": "Exit demo",
+      "signIn": "Sign in",
+      "switchFailed": "Couldn't switch role. Please try again.",
+      "tutorial": "View tutorial"
+    },
+    "start": {
+      "title": "Preparing the demo",
+      "full": "The demo is full. Please try again shortly.",
+      "tooMany": "Too many demos opened from here. Please try again later.",
+      "generic": "The demo couldn't be opened.",
+      "retry": "Try again"
+    }
+  },
+  "Tutorial": {
+    "next": "Next",
+    "previous": "Back",
+    "done": "Finish",
+    "skip": "Skip",
+    "progress": "{current} of {total}",
+    "steps": {
+      "agenda-send": {
+        "title": "Send the assistant",
+        "description": "Paste a Teams, Google Meet or Zoom meeting link and click Send assistant. It asks to join like any guest."
+      },
+      "agenda-active": {
+        "title": "Active assistants",
+        "description": "See which meetings the assistant is in: waiting room, recording or processing. Admit it in the meeting to start recording."
+      },
+      "agenda-grid": {
+        "title": "Your week",
+        "description": "Meetings from your calendar show up here. Pick one to send the assistant before it starts, or to open one already recorded."
+      },
+      "meeting-summary": {
+        "title": "Summary and versions",
+        "description": "When the meeting ends, the AI writes the summary using the company's instructions. It can be edited, and every change is kept in Versions."
+      },
+      "meeting-decisions": {
+        "title": "Decisions",
+        "description": "The meeting's decisions, each with the minute it was said. Click the minute to jump to the transcript."
+      },
+      "meeting-personal": {
+        "title": "For me",
+        "description": "A summary just for you, with what was said about you and your work. Only you can see it."
+      },
+      "meeting-share": {
+        "title": "Share and export",
+        "description": "Share the meeting with colleagues or email the summary to people outside. Export it as PDF, Word or Markdown."
+      },
+      "history-search": {
+        "title": "Search history",
+        "description": "Every recorded meeting you can see. Search for a word in transcripts and summaries, or filter by project and period."
+      },
+      "tasks-board": {
+        "title": "Task board",
+        "description": "Tasks that come out of meetings, with owner and due date. Drag the cards to change their status."
+      },
+      "bell": {
+        "title": "Notifications",
+        "description": "Ready summaries, meetings shared with you and tasks assigned to you arrive here."
+      },
+      "management": {
+        "title": "Admin",
+        "description": "Manage users, projects, auto-sharing, the assistant's instructions and the company settings here."
+      },
+      "profile": {
+        "title": "Your profile",
+        "description": "Connect your calendar so the assistant joins scheduled meetings on its own. You can also change the language and your instructions, and see this tutorial again."
+      },
+      "view-as": {
+        "title": "View as",
+        "description": "See the app as a User, PM or Admin. Each one sees different meetings and tabs."
+      }
+    }
+  },
+  "ProjectContext": {
+    "title": "Project context",
+    "subtitle": "Documents and brief",
+    "close": "Close",
+    "loading": "Loading…",
+    "loadError": "Could not open the project context.",
+    "open": "Project context",
+    "documents": {
+      "title": "Documents",
+      "help": "PDF with text or Word (.docx), up to 10 MB, or a text written here. The AI reads them to write the brief. Up to 20 active documents.",
+      "upload": "Upload document",
+      "write": "Write text",
+      "working": "Sending…",
+      "empty": "No documents yet.",
+      "archive": "Archive",
+      "restore": "Restore",
+      "showArchived": "Show archived ({count})",
+      "hideArchived": "Hide archived",
+      "by": "{name}, {date}",
+      "download": "Download {name}",
+      "kind": {
+        "PDF": "PDF",
+        "DOCX": "Word",
+        "TEXT": "Written text"
+      },
+      "truncated": "text cut at 150,000 characters"
+    },
+    "write": {
+      "titleLabel": "Title",
+      "titlePlaceholder": "E.g. Team and acronyms",
+      "textLabel": "Text",
+      "textPlaceholder": "Who is who, equipment, project terms and acronyms…",
+      "count": "{count} / {max} characters",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…"
+    },
+    "brief": {
+      "title": "Brief",
+      "help": "What the project is, who is who, equipment, terms and acronyms. The AI rewrites it whenever a document is added, archived or restored.",
+      "edit": "Edit",
+      "save": "Save version",
+      "preparing": "Preparing the brief…",
+      "failed": "The AI could not write the brief.",
+      "retry": "Try again",
+      "overtaken": "The AI updated the brief while you were editing. When you save, you will see the new version first.",
+      "byAi": "Version {number} · by the AI · {date}",
+      "byPerson": "Version {number} · edited by {name} · {date}",
+      "sources": "Written from: {names}",
+      "leftOut": "Left out (over the text limit): {names}",
+      "none": "No brief yet. Upload or write a document.",
+      "emptyNoDocs": "With no active documents, the brief is empty.",
+      "showVersions": "Earlier versions ({count})",
+      "hideVersions": "Hide earlier versions",
+      "replacedByAi": "The AI updated the brief after your edit. Your edit is in the earlier versions."
+    },
+    "confirm": {
+      "archiveTitle": "Archive “{name}”?",
+      "archiveBody": "It leaves the brief, but stays in “Show archived” and can be restored.",
+      "rewriteTitle": "The AI will rewrite the brief",
+      "editedByHand": "The current brief was edited by hand: the new version will not include that edit, which stays in the earlier versions.",
+      "cancel": "Cancel",
+      "archive": "Archive",
+      "continue": "Continue"
+    },
+    "toasts": {
+      "uploaded": "Document uploaded. The AI is preparing the brief.",
+      "written": "Text saved. The AI is preparing the brief.",
+      "archived": "Document archived",
+      "restored": "Document restored",
+      "briefSaved": "Brief saved"
+    },
+    "errors": {
+      "title": "Could not do that",
+      "generic": "Please try again in a moment.",
+      "forbidden": "You do not have access to this project's context.",
+      "demoDisabled": "Documents are not saved in the demo.",
+      "tooMany": "There are already 20 active documents. Archive one to upload another.",
+      "invalidInput": "Check the title and the text.",
+      "conflict": "Someone changed the brief in the meantime. See the new version and edit again.",
+      "type": "Only PDF or Word (.docx). Old Word files (.doc) are not accepted.",
+      "tooBig": "The file is over 10 MB.",
+      "noText": "This PDF has no text (it looks scanned).",
+      "password": "This PDF has a password.",
+      "tooManyPages": "The PDF is over 200 pages.",
+      "unreadable": "The file could not be read."
+    },
+    "template": {
+      "title": "Minutes template",
+      "help": "Upload your team's minutes in Word, with fields such as {example}. When you export a meeting from this project, the app fills it in.",
+      "upload": "Upload template (.docx)",
+      "replace": "Replace",
+      "remove": "Remove",
+      "working": "Uploading…",
+      "example": "Download example template",
+      "empty": "No minutes template yet.",
+      "by": "{name}, {date}",
+      "download": "Download {name}",
+      "missing": "The template has no {fields}: those parts won't appear in the minutes.",
+      "confirm": {
+        "title": "Remove the template?",
+        "body": "Minutes for this project go back to the standard Word. The template is archived.",
+        "cancel": "Cancel",
+        "remove": "Remove"
+      },
+      "toasts": {
+        "uploaded": "Template uploaded",
+        "replaced": "Template replaced",
+        "removed": "Template removed"
+      },
+      "errors": {
+        "title": "Couldn't do that",
+        "generic": "Try again in a moment.",
+        "forbidden": "You don't have access to this project.",
+        "demoDisabled": "Templates aren't saved in the demo.",
+        "invalidInput": "Choose a Word file.",
+        "type": "Word only (.docx or .dotx). Old Word files (.doc) aren't accepted.",
+        "tooBig": "The file is over 10 MB.",
+        "unreadable": "Couldn't read the file.",
+        "macros": "Word files with macros aren't accepted. Save it as .docx.",
+        "embedded": "The template has embedded objects. Remove them and upload again.",
+        "external": "The template links to outside files (remote images or another template). Remove those links and upload again.",
+        "noFields": "This template has no fields, such as {example}. Use the example template as a starting point.",
+        "special": "The field “{field}” isn't accepted: only simple fields, such as {example}.",
+        "malformed": "A field in the template isn't closed properly{field, select, none {} other {, near “{field}”}}. Check that each field opens with {open} and closes with {close}.",
+        "fields": "The template has Word fields that fetch outside content or run programs (such as INCLUDEPICTURE or DDE). Remove them and upload again."
+      }
+    }
+  },
+  "TemplateExample": {
+    "title": "Meeting minutes",
+    "date": "Date",
+    "time": "Time",
+    "project": "Project",
+    "client": "Client",
+    "participants": "Participants",
+    "summary": "Summary",
+    "decisions": "Decisions",
+    "tasks": "Tasks",
+    "notes": "Notes",
+    "fileName": "minutes-template"
+  },
+  "Landing": {
+    "metaTitle": "transcriber · Your meetings, summarised",
+    "metaDescription": "An assistant joins your online meeting (Teams, Google Meet, Zoom), records it and, at the end, sends the summary with the decisions and tasks to whoever needs it.",
+    "signIn": "Sign in",
+    "requestDemo": "Request a demo",
+    "tryNow": "Try it now",
+    "tryNote": "Opens without sign-up, with sample data.",
+    "platforms": "Teams · Google Meet · Zoom",
+    "nav": {
+      "how": "How it works",
+      "features": "Features",
+      "security": "Security",
+      "label": "Page sections"
+    },
+    "recording": "Recording",
+    "title": "Leave every meeting with everything <decided>decided</decided> and <assigned>assigned</assigned>.",
+    "lead": "An assistant joins the meeting and records it. At the end, you get the summary, the decisions and everyone's tasks. No note-taking.",
+    "hero": {
+      "shotAlt": "A meeting in transcriber, with fictional data: the summary, the decisions with who decided and at what minute, and the tasks.",
+      "cardsLabel": "Example, with fictional data: the assistant is in the meeting, a task has been assigned and a decision has been recorded.",
+      "live": "Assistant in the meeting",
+      "taskLabel": "✓ TASK ASSIGNED",
+      "task": "Take the budget to the board",
+      "taskMeta": "Tiago Moreira · Fri, 18 Dec",
+      "decisionLabel": "DECISION",
+      "decision": "Client portal goes first"
+    },
+    "howLabel": "HOW IT WORKS",
+    "howTitle": "Three steps. <soft>None of them is taking notes.</soft>",
+    "steps": {
+      "send": {
+        "title": "Send the assistant",
+        "text": "Paste the meeting link or pick it from your calendar.",
+        "button": "Send",
+        "link": "https://teams.microsoft.com/l/meetup…"
+      },
+      "receive": {
+        "title": "Get the summary",
+        "text": "With the decisions and everyone's tasks, ready minutes later.",
+        "ready": "Ready",
+        "meeting": "Quarterly planning"
+      },
+      "share": {
+        "title": "Share it",
+        "text": "With colleagues or by email. Or export to PDF, Word or Markdown.",
+        "chips": {
+          "pdf": "PDF",
+          "word": "Word",
+          "markdown": "Markdown",
+          "email": "Email"
+        }
+      }
+    },
+    "features": {
+      "agenda": {
+        "label": "AGENDA",
+        "title": "The whole week, with the assistant where it's needed.",
+        "text": "Connect your calendar and see at a glance which meetings the assistant will join, and where each recording stands.",
+        "alt": "The transcriber weekly agenda, with fictional data: the week's meetings and the assistant's status in each one."
+      },
+      "tasks": {
+        "label": "TASKS",
+        "title": "What was agreed becomes a task. With an owner and a due date.",
+        "text": "Everyone sees their own. Managers see the team. Nothing gets forgotten in a notebook.",
+        "boardLabel": "Example of a task board, with fictional data.",
+        "todo": "To do",
+        "doing": "In progress",
+        "done": "Done",
+        "card1": "Take the training budget to the board",
+        "card1Due": "Overdue · 14 Dec",
+        "card2": "Hire the ERP supplier",
+        "card3": "Review the proposal before sending it",
+        "card4": "Agree the quarter's priorities"
+      },
+      "forMe": {
+        "label": "FOR ME",
+        "title": "Couldn't make it? See only what concerns you.",
+        "text": "A personal summary, just for you: your tasks and where you were mentioned.",
+        "cardLabel": "Example of the “For me” summary, with fictional data.",
+        "cardTitle": "For me · Quarterly planning",
+        "task": "You have 1 task: take the training budget to the board by Fri, 18 Dec.",
+        "mentions": "You were mentioned twice, at 00:14:05 and 00:31:20."
+      }
+    },
+    "trust": {
+      "label": "Security",
+      "data": {
+        "title": "Your company's data stays yours",
+        "text": "Each company sees only its own meetings."
+      },
+      "versions": {
+        "title": "Nothing gets lost",
+        "text": "The summary is editable and every version is kept."
+      },
+      "languages": {
+        "title": "Portuguese and English",
+        "text": "Meetings, summaries and the app in both languages."
+      }
+    },
+    "demoTitle": "See transcriber with your team's meetings.",
+    "demoReply": "We reply within 1–2 working days.",
+    "footer": "© 2026 transcriber",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "submit": "Send request",
+      "submitting": "Sending…",
+      "success": "Thank you. We've received your request and will reply soon.",
+      "privacy": "We only use this data to reply to your request.",
+      "errors": {
+        "required": "Please fill in this field.",
+        "emailInvalid": "Please enter a valid email.",
+        "tooLong": "This field is too long.",
+        "generic": "Couldn't send. Please try again in a moment.",
+        "tooMany": "We've received several requests from this address. Please try again later."
+      },
+      "hidden": "Leave this field empty"
+    }
+  }
+}

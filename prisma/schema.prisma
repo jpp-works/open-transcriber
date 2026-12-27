@@ -1,0 +1,950 @@
+// Database schema.
+//
+// Conventions:
+// - isolation by company: every customer table has companyId and the relations between them
+//   use composite keys (companyId, id), so the database itself refuses to link a record to
+//   one from another company;
+// - nothing is deleted (onDelete: Restrict); it is deactivated or archived. Only closing a
+//   company deletes its data (30 days later);
+// - extra constraints (CHECK) live in the migrations, in SQL.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AccessRole {
+  USER
+  PM
+  ADMIN
+}
+
+enum MemberStatus {
+  INVITED
+  ACTIVE
+  INACTIVE
+}
+
+enum CompanyStatus {
+  SETUP
+  ACTIVE
+  SUSPENDED
+  CLOSING
+}
+
+/// Notification types.
+enum NotificationType {
+  SUMMARY_READY
+  MEETING_SHARED
+  BOT_FAILED
+  SUMMARY_UPDATED
+  TASK_ASSIGNED
+}
+
+/// Status of a meeting, as the assistant sees it.
+enum MeetingStatus {
+  SCHEDULED
+  WAITING_ROOM
+  RECORDING
+  PROCESSING
+  READY
+  FAILED
+}
+
+/// Summary of a meeting with Claude.
+enum SummaryState {
+  PENDING
+  GENERATING
+  DONE
+  FAILED
+}
+
+enum TaskStatus {
+  TODO
+  DOING
+  DONE
+}
+
+/// Where a decision comes from: the AI summary, edited or added by hand.
+enum DecisionOrigin {
+  AI
+  EDITED
+  ADDED
+}
+
+enum MeetingPlatform {
+  TEAMS
+  GOOGLE_MEET
+  ZOOM
+}
+
+/// Where the meeting came from: link pasted in the Calendar, connected calendar or email invite.
+enum MeetingSource {
+  LINK
+  CALENDAR
+  INVITE
+}
+
+// ─── Authentication (Better Auth 1.7) ───────────────────────────────────────
+// The fields Better Auth expects, plus our own in User.
+
+model User {
+  id                 String      @id
+  name               String
+  email              String      @unique
+  emailVerified      Boolean     @default(false)
+  image              String?
+  twoFactorEnabled   Boolean?    @default(true)
+  /// "pt" or "en"
+  locale             String      @default("pt")
+  isDeveloper        Boolean     @default(false)
+  mustChangePassword Boolean     @default(true)
+  /// When they saw (or skipped) the guided tour; null = opens by itself on the next access.
+  tutorialSeenAt     DateTime?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  sessions           Session[]
+  accounts           Account[]
+  twoFactors         TwoFactor[]
+  member             Member?
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  /// Password hash (only Better Auth touches it).
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+/// Verification codes and password recovery links.
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model TwoFactor {
+  id                      String    @id
+  secret                  String
+  backupCodes             String
+  userId                  String
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verified                Boolean?  @default(true)
+  failedVerificationCount Int?      @default(0)
+  lockedUntil             DateTime?
+
+  @@index([userId])
+}
+
+/// Attempt limits (sign-in, code), shared between instances.
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
+
+// ─── Company ─────────────────────────────────────────────────────────────────
+
+model Company {
+  id                  String        @id @default(cuid())
+  name                String
+  status              CompanyStatus @default(SETUP)
+  /// Language for people signing in for the first time: "pt" or "en".
+  defaultLocale       String        @default("pt")
+  /// Time zone of the Calendar, summaries and emails (IANA).
+  timeZone            String        @default("Europe/Lisbon")
+  /// Logo in the top bar: off by default.
+  showLogo            Boolean       @default(false)
+  /// Key of the file in the bucket.
+  logoKey             String?
+  /// When it was suspended (developer panel).
+  suspendedAt         DateTime?
+  /// Closing: the data is deleted from this date on.
+  deletionScheduledAt DateTime?
+  /// A visitor's demo copy: nothing goes out.
+  isDemo              Boolean       @default(false)
+  /// The copy is deleted from here on (2 hours after its last use).
+  demoExpiresAt       DateTime?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  members            Member[]
+  projects           Project[]
+  projectManagers    ProjectManager[]
+  projectMembers     ProjectMember[]
+  notifications      Notification[]
+  auditLogs          AuditLog[]
+  meetings           Meeting[]
+  meetingBots        MeetingBot[]
+  participants       MeetingParticipant[]
+  participantAliases ParticipantAlias[]
+  segments           TranscriptSegment[]
+  summaryVersions    SummaryVersion[]
+  decisions          Decision[]
+  tasks              Task[]
+  meetingShares      MeetingShare[]
+  emailShares        EmailShare[]
+  settings           CompanySettings?
+  calendars          CalendarConnection[]
+  calendarEvents     CalendarEvent[]
+  personalSummaries  PersonalSummary[]
+  sharingRules       SharingRule[]
+  sharingRulePeople  SharingRulePerson[]
+  projectDocuments   ProjectDocument[]
+  projectBriefs      ProjectBrief[]
+  projectTemplates   ProjectTemplate[]
+}
+
+/// A person in a company. The login is the User; company-specific data lives here.
+model Member {
+  id                      String       @id @default(cuid())
+  companyId               String
+  company                 Company      @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  userId                  String       @unique
+  user                    User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  /// Role (e.g. Project manager). Free text.
+  jobTitle                String
+  access                  AccessRole   @default(USER)
+  status                  MemberStatus @default(INVITED)
+  notificationEmails      Boolean      @default(true)
+  /// "My summary instructions" (profile menu): only "For me" uses them.
+  summaryInstructions     String?
+  /// Last entry in the app (the company's last activity in the developer panel).
+  lastSeenAt              DateTime?
+  /// Last notification email (at most one every 15 minutes).
+  lastNotificationEmailAt DateTime?
+  createdAt               DateTime     @default(now())
+  updatedAt               DateTime     @updatedAt
+
+  managedProjects    ProjectManager[]
+  projects           ProjectMember[]
+  notifications      Notification[]
+  sentMeetings       Meeting[]            @relation("MeetingSender")
+  sentBots           MeetingBot[]         @relation("BotSender")
+  attended           MeetingParticipant[]
+  participantAliases ParticipantAlias[]   @relation("AliasMember")
+  summaryVersions    SummaryVersion[]     @relation("SummaryAuthor")
+  ownedTasks         Task[]               @relation("TaskOwner")
+  createdTasks       Task[]               @relation("TaskCreator")
+  sharedWithMe       MeetingShare[]       @relation("ShareRecipient")
+  sharedByMe         MeetingShare[]       @relation("ShareSender")
+  emailsSent         EmailShare[]
+  calendars          CalendarConnection[]
+  personalSummaries  PersonalSummary[]
+  sharingRules       SharingRulePerson[]
+  projectDocuments   ProjectDocument[]    @relation("DocumentAuthor")
+  archivedDocuments  ProjectDocument[]    @relation("DocumentArchiver")
+  projectBriefs      ProjectBrief[]       @relation("BriefAuthor")
+  projectTemplates   ProjectTemplate[]    @relation("TemplateAuthor")
+  archivedTemplates  ProjectTemplate[]    @relation("TemplateArchiver")
+
+  @@unique([companyId, id])
+  @@index([companyId, status])
+}
+
+// ─── Projects ────────────────────────────────────────────────────────────────
+
+model Project {
+  id        String   @id @default(cuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  /// Free code defined by the company (e.g. 2026-014).
+  code      String
+  name      String
+  /// Optional (e.g. internal projects).
+  client    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  managers       ProjectManager[]
+  members        ProjectMember[]
+  meetings       Meeting[]
+  tasks          Task[]
+  sharingRules   SharingRule[]
+  calendarEvents CalendarEvent[]
+  documents      ProjectDocument[]
+  briefs         ProjectBrief[]
+  templates      ProjectTemplate[]
+
+  /// AI brief: IDLE, PENDING (to do), GENERATING, FAILED (3 attempts).
+  briefState    BriefState @default(IDLE)
+  briefStateAt  DateTime?
+  briefAttempts Int        @default(0)
+  /// Goes up with each new, archived or restored document: a brief made with an old number
+  /// is discarded (there was another change meanwhile).
+  briefRevision Int        @default(0)
+
+  @@unique([companyId, code])
+  @@unique([companyId, id])
+}
+
+/// PMs of a project (PM or Admin access). A project may have no PM.
+/// A project's PM is not also in its team (checked on write).
+model ProjectManager {
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  projectId String
+  project   Project  @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  memberId  String
+  member    Member   @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+
+  @@id([projectId, memberId])
+  @@index([companyId, memberId])
+}
+
+/// Team of a project (Admin → Projects; "Projects with access" in the person's panel).
+model ProjectMember {
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  projectId String
+  project   Project  @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  memberId  String
+  member    Member   @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+
+  @@id([projectId, memberId])
+  @@index([companyId, memberId])
+}
+
+// ─── Shared ──────────────────────────────────────────────────────────────────
+
+model Notification {
+  id          String           @id @default(cuid())
+  companyId   String
+  company     Company          @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  recipientId String
+  recipient   Member           @relation(fields: [companyId, recipientId], references: [companyId, id], onDelete: Restrict)
+  type        NotificationType
+  /// Related record (e.g. Meeting, Task), to open the right screen.
+  entityType  String
+  entityId    String
+  /// Data for the text (by = id of the acting member, meeting title…), translated in the interface.
+  data        Json
+  createdAt   DateTime         @default(now())
+  readAt      DateTime?
+
+  @@index([companyId, recipientId, readAt])
+}
+
+/// Activity log. Without companyId = platform action (developer).
+model AuditLog {
+  id          String   @id @default(cuid())
+  companyId   String?
+  company     Company? @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  actorUserId String?
+  at          DateTime @default(now())
+  entityType  String
+  entityId    String
+  action      String
+  before      Json?
+  after       Json?
+
+  @@index([companyId, entityType, entityId])
+  @@index([companyId, at])
+}
+
+// ─── Meetings ────────────────────────────────────────────────────────────────
+
+/// A meeting, stored once.
+model Meeting {
+  id              String          @id @default(cuid())
+  companyId       String
+  company         Company         @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  /// Optional: by link it has no project until someone chooses one.
+  projectId       String?
+  project         Project?        @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  /// By link: "Teams meeting" until there is a better title.
+  title           String
+  platform        MeetingPlatform
+  meetingUrl      String
+  source          MeetingSource   @default(LINK)
+  status          MeetingStatus   @default(SCHEDULED)
+  /// Reason for "Failed" (Recall.ai sub-code), translated in the interface.
+  failureCode     String?
+  /// Who sent the assistant (counts as present).
+  sentById        String
+  sentBy          Member          @relation("MeetingSender", fields: [companyId, sentById], references: [companyId, id], onDelete: Restrict)
+  startAt         DateTime?
+  endAt           DateTime?
+  /// Recorded seconds (sum of the assistants): the basis of the developer panel's recorded hours.
+  recordedSeconds Int             @default(0)
+  /// Language Recall.ai detected in the transcript (e.g. "pt", "en"); the most frequent.
+  language        String?
+  /// The title is provisional ("Teams meeting"): the summary may propose a better one.
+  titleIsDefault  Boolean         @default(false)
+  /// Summary with Claude: null while there is no transcript.
+  summaryState    SummaryState?
+  /// Attempts at generating the summary (gives up after 3; "Regenerate" starts over).
+  summaryAttempts Int             @default(0)
+  /// When the summary changed state (to resume pending or stuck ones).
+  summaryStateAt  DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  bots              MeetingBot[]
+  participants      MeetingParticipant[]
+  segments          TranscriptSegment[]
+  summaryVersions   SummaryVersion[]
+  decisions         Decision[]
+  tasks             Task[]
+  shares            MeetingShare[]
+  emailShares       EmailShare[]
+  calendarEvents    CalendarEvent[]
+  personalSummaries PersonalSummary[]
+
+  @@unique([companyId, id])
+  @@index([companyId, status])
+  @@index([companyId, createdAt])
+}
+
+/// A Recall.ai assistant in a meeting. One that leaves never comes back: "Try again" creates
+/// another for the same meeting. Only the most recent one changes the meeting's status.
+model MeetingBot {
+  id                 String        @id @default(cuid())
+  companyId          String
+  company            Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  meetingId          String
+  meeting            Meeting       @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  recallBotId        String        @unique
+  recallRecordingId  String?
+  recallTranscriptId String?
+  status             MeetingStatus @default(SCHEDULED)
+  /// Last code and sub-code from Recall.ai (e.g. call_ended / bot_kicked_from_call).
+  lastCode           String?
+  lastSubCode        String?
+  sentById           String
+  sentBy             Member        @relation("BotSender", fields: [companyId, sentById], references: [companyId, id], onDelete: Restrict)
+  recordingStartedAt DateTime?
+  endedAt            DateTime?
+  /// The recording in Recall.ai has been deleted (after storing the transcript).
+  mediaDeletedAt     DateTime?
+  /// Last time the app asked Recall.ai for the status (when the webhooks do not arrive).
+  lastSyncedAt       DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@unique([companyId, id])
+  @@index([companyId, meetingId])
+}
+
+/// Who was in the meeting (from Recall.ai), linked to a colleague when recognised.
+model MeetingParticipant {
+  id        String            @id @default(cuid())
+  companyId String
+  company   Company           @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  meetingId String
+  meeting   Meeting           @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  name      String
+  email     String?
+  isHost    Boolean           @default(false)
+  memberId  String?
+  member    Member?           @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  /// How they were recognised as a colleague (null: not recognised).
+  matchedBy ParticipantMatch?
+  /// The stored link that matched them (matchedBy = ALIAS), so it can be undone.
+  aliasId   String?
+  alias     ParticipantAlias? @relation(fields: [companyId, aliasId], references: [companyId, id], onDelete: Restrict)
+  createdAt DateTime          @default(now())
+
+  @@index([companyId, meetingId])
+  @@index([companyId, memberId])
+  @@index([companyId, aliasId])
+}
+
+/// How a participant was recognised as a colleague.
+enum ParticipantMatch {
+  EMAIL
+  NAME
+  ALIAS
+  MANUAL
+}
+
+/// Link stored by the company: a participant name (without an email) is this colleague.
+/// Used in later meetings. Never deleted: when removed, it keeps removedAt.
+/// At most one active per (companyId, name), ensured in code.
+model ParticipantAlias {
+  id           String               @id @default(cuid())
+  companyId    String
+  company      Company              @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  /// The normalised name (nameKey, lib/format/names.ts).
+  name         String
+  /// The name as it came from the meeting where it was linked, for display.
+  displayName  String
+  memberId     String
+  member       Member               @relation("AliasMember", fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  /// true: "this name is not this colleague" (unlinked in a meeting). Stops recognition by
+  /// name; does not appear in Admin.
+  rejected     Boolean              @default(false)
+  createdById  String?
+  createdAt    DateTime             @default(now())
+  removedAt    DateTime?
+  removedById  String?
+  participants MeetingParticipant[]
+
+  @@unique([companyId, id])
+  @@index([companyId, name])
+  @@index([companyId, memberId])
+}
+
+/// A transcript segment: speaker, start and end in ms since the recording began, text.
+/// The transcript is never editable.
+model TranscriptSegment {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  meetingId String
+  meeting   Meeting @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  /// Order of the segment in the meeting.
+  position  Int
+  speaker   String
+  startMs   Int
+  endMs     Int
+  text      String
+
+  @@unique([meetingId, position])
+  @@index([companyId, meetingId])
+}
+
+/// Recall.ai webhooks already received (webhook-id): Recall.ai may repeat; each counts once.
+/// Not company data: it arrives before knowing whose it is.
+model RecallEvent {
+  id         String   @id
+  event      String
+  botId      String?
+  receivedAt DateTime @default(now())
+
+  @@index([receivedAt])
+}
+
+// ─── Summary, decisions and tasks ────────────────────────────────────────────
+
+/// A version of the general summary. Never deleted; the current one has the highest number.
+model SummaryVersion {
+  id         String   @id @default(cuid())
+  companyId  String
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  meetingId  String
+  meeting    Meeting  @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  number     Int
+  /// Who made it; null = generated by the AI.
+  authorId   String?
+  author     Member?  @relation("SummaryAuthor", fields: [companyId, authorId], references: [companyId, id], onDelete: Restrict)
+  /// What changed, as codes translated in the interface (e.g. [{ "code": "aiGenerated" }]).
+  changes    Json
+  /// Summary paragraphs (plain text).
+  paragraphs Json
+  /// Decisions of this version: { text, speaker, startMs, origin, byId }[].
+  decisions  Json
+  /// Notes: { text, byId, at }[].
+  notes      Json     @default("[]")
+  /// Model that generated it (AI versions only), to know where it came from.
+  model      String?
+  createdAt  DateTime @default(now())
+
+  @@unique([meetingId, number])
+  @@index([companyId, meetingId])
+}
+
+/// Decisions of the summary's current version, as records of their own (project timeline).
+model Decision {
+  id        String         @id @default(cuid())
+  companyId String
+  company   Company        @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  meetingId String
+  meeting   Meeting        @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  /// Order in the meeting (1, 2, 3…).
+  position  Int
+  text      String
+  /// Who decided (speaker in the transcript), when known.
+  speaker   String?
+  /// Point in the recording, in ms (opens the transcript there).
+  startMs   Int?
+  origin    DecisionOrigin @default(AI)
+  /// Who edited or added it (null for the AI's).
+  byId      String?
+  createdAt DateTime       @default(now())
+
+  @@unique([meetingId, position])
+  @@index([companyId, meetingId])
+}
+
+/// A task: from a meeting or standalone (Task board).
+model Task {
+  id            String     @id @default(cuid())
+  companyId     String
+  company       Company    @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  text          String
+  /// Owner: always a colleague on the platform.
+  ownerId       String
+  owner         Member     @relation("TaskOwner", fields: [companyId, ownerId], references: [companyId, id], onDelete: Restrict)
+  /// Who created it; null = suggested by the AI summary.
+  createdById   String?
+  createdBy     Member?    @relation("TaskCreator", fields: [companyId, createdById], references: [companyId, id], onDelete: Restrict)
+  /// Due date (day, no time).
+  dueDate       DateTime?  @db.Date
+  notes         String?
+  status        TaskStatus @default(TODO)
+  projectId     String?
+  project       Project?   @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  meetingId     String?
+  meeting       Meeting?   @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  /// When it was done (the 3 most recent under "Done").
+  doneAt        DateTime?
+  /// "Mentioned": who the AI heard taking the task, when not a colleague on the platform (the
+  /// task goes to whoever sent the assistant). Name as in the participants list.
+  mentionedName String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@unique([companyId, id])
+  @@index([companyId, ownerId, status])
+  @@index([companyId, meetingId])
+  @@index([companyId, projectId])
+}
+
+// ─── Sharing ─────────────────────────────────────────────────────────────────
+
+/// Meeting shared with a colleague: they read the included parts, without sharing or editing.
+model MeetingShare {
+  id                String   @id @default(cuid())
+  companyId         String
+  company           Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  meetingId         String
+  meeting           Meeting  @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  memberId          String
+  member            Member   @relation("ShareRecipient", fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  sharedById        String
+  sharedBy          Member   @relation("ShareSender", fields: [companyId, sharedById], references: [companyId, id], onDelete: Restrict)
+  includeSummary    Boolean
+  includeTasks      Boolean
+  includeTranscript Boolean
+  /// Shared by an auto-sharing rule (not by hand).
+  automatic         Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([meetingId, memberId])
+  @@index([companyId, memberId])
+}
+
+/// Summary emailed to someone external (each send is recorded).
+model EmailShare {
+  id                String   @id @default(cuid())
+  companyId         String
+  company           Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  meetingId         String
+  meeting           Meeting  @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  email             String
+  sharedById        String
+  sharedBy          Member   @relation(fields: [companyId, sharedById], references: [companyId, id], onDelete: Restrict)
+  includeSummary    Boolean
+  includeTasks      Boolean
+  includeTranscript Boolean
+  /// Version of the summary sent (the current one at the time).
+  versionNumber     Int?
+  /// Sent by an auto-sharing rule (not by hand).
+  automatic         Boolean  @default(false)
+  createdAt         DateTime @default(now())
+
+  @@index([companyId, meetingId])
+}
+
+// ─── Assistant, summaries and calendars ──────────────────────────────────────
+
+/// Admin › Assistant and integrations. Without a row, the defaults apply (defaults.ts).
+model CompanySettings {
+  companyId                String   @id
+  company                  Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  /// Name of the assistant in meetings (up to 100 characters).
+  botName                  String?
+  /// Chat message on joining.
+  botJoinMessage           String?
+  /// Maximum time in the waiting room, in minutes (5, 10 or 15).
+  waitingRoomMinutes       Int      @default(10)
+  /// Join the meetings of connected calendars automatically.
+  autoJoin                 Boolean  @default(true)
+  /// General summary instructions (company only).
+  summaryInstructions      String?
+  summaryIncludeDecisions  Boolean  @default(true)
+  summaryIncludeTasks      Boolean  @default(true)
+  summaryIncludeOpenPoints Boolean  @default(true)
+  /// Summary language: null = the meeting's; "pt" or "en".
+  summaryLanguage          String?
+  /// Calendar providers active in the company (Admin › Calendars).
+  googleCalendarEnabled    Boolean  @default(false)
+  microsoftCalendarEnabled Boolean  @default(false)
+  updatedAt                DateTime @updatedAt
+}
+
+enum CalendarPlatform {
+  GOOGLE
+  MICROSOFT
+}
+
+enum CalendarStatus {
+  CONNECTING
+  CONNECTED
+  DISCONNECTED
+}
+
+/// A calendar connected to Recall.ai: a person's, or the company's assistant account
+/// (null memberId, for email invites).
+model CalendarConnection {
+  id               String           @id @default(cuid())
+  companyId        String
+  company          Company          @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  /// Owner of the calendar; null = assistant account (invites).
+  memberId         String?
+  member           Member?          @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  /// Who connected it (for the assistant account, the admin: they "send" the invited meetings).
+  connectedById    String
+  platform         CalendarPlatform
+  recallCalendarId String           @unique
+  email            String?
+  status           CalendarStatus   @default(CONNECTING)
+  /// Last sync of the events (updated_at__gte of the next one).
+  syncedUntil      DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  events           CalendarEvent[]
+
+  @@unique([companyId, id])
+  @@index([companyId, memberId])
+}
+
+/// An event of a connected calendar (a copy of what Recall.ai syncs).
+model CalendarEvent {
+  id             String             @id @default(cuid())
+  companyId      String
+  company        Company            @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  calendarId     String
+  calendar       CalendarConnection @relation(fields: [companyId, calendarId], references: [companyId, id], onDelete: Restrict)
+  recallEventId  String             @unique
+  title          String
+  startAt        DateTime
+  endAt          DateTime
+  meetingUrl     String?
+  /// Organiser and guests (emails), to know who was there.
+  organizerEmail String?
+  attendeeEmails Json               @default("[]")
+  isDeleted      Boolean            @default(false)
+  /// Someone cancelled the assistant for this event (it is not scheduled by itself again).
+  botCancelled   Boolean            @default(false)
+  /// Meeting created when the assistant was scheduled.
+  meetingId      String?
+  meeting        Meeting?           @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  /// Project chosen for this occurrence. Linked to a meeting, it is always the meeting's; kept
+  /// here so it is not lost when the meeting goes and comes back (time change, cancel).
+  projectId      String?
+  project        Project?           @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  /// Which meeting this project came from, for the next one's activity log. Only counts while
+  /// the event is loose. No foreign key, on purpose: that meeting may already be gone.
+  fromMeetingId  String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  @@index([companyId, calendarId, startAt])
+  @@index([companyId, meetingId])
+}
+
+// ─── "For me" ────────────────────────────────────────────────────────────────
+
+/// A person's "For me" summary of a meeting: only they see it; it cannot be edited or shared.
+/// "Generate again" replaces it (no versions).
+model PersonalSummary {
+  id        String   @id @default(cuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  meetingId String
+  meeting   Meeting  @relation(fields: [companyId, meetingId], references: [companyId, id], onDelete: Restrict)
+  memberId  String
+  member    Member   @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  /// { paragraph, yours[], mentions[{ speaker, startMs, quote }], relevant[] }
+  content   Json
+  /// Language it was written in (the person's app language).
+  language  String
+  model     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([meetingId, memberId])
+  @@index([companyId, memberId])
+}
+
+// ─── Auto-sharing ────────────────────────────────────────────────────────────
+
+enum SharingRuleKind {
+  /// Meetings of a project.
+  PROJECT
+  /// Meetings with participants from outside the company (with an email).
+  EXTERNAL
+  /// Every meeting of the company.
+  ALL
+}
+
+/// Admin › Auto-sharing: runs when the summary is ready. Those who already have access receive
+/// nothing more. Deleting a rule does not take back what was already shared.
+model SharingRule {
+  id                String          @id @default(cuid())
+  companyId         String
+  company           Company         @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  kind              SharingRuleKind
+  /// Project rules only.
+  projectId         String?
+  project           Project?        @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  /// Share with the project team (project rules only).
+  team              Boolean         @default(false)
+  /// Email the participants from outside the company.
+  externals         Boolean         @default(false)
+  /// The summary and decisions always go; tasks and transcript, if ticked.
+  includeTasks      Boolean         @default(false)
+  includeTranscript Boolean         @default(false)
+  enabled           Boolean         @default(true)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  people SharingRulePerson[]
+
+  @@unique([companyId, id])
+  @@index([companyId])
+}
+
+/// People chosen in a rule.
+model SharingRulePerson {
+  companyId String
+  company   Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  ruleId    String
+  rule      SharingRule @relation(fields: [companyId, ruleId], references: [companyId, id], onDelete: Cascade)
+  memberId  String
+  member    Member      @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+
+  @@id([ruleId, memberId])
+  @@index([companyId, memberId])
+}
+
+enum DocumentKind {
+  PDF
+  DOCX
+  TEXT
+}
+
+enum BriefState {
+  IDLE
+  PENDING
+  GENERATING
+  FAILED
+}
+
+/// Project document: an uploaded PDF or Word file (the original in the bucket, under the
+/// company's folder) or text written in the app. The text is what goes into the brief.
+/// Archiving takes it out of the brief, but keeps it (nothing is deleted).
+model ProjectDocument {
+  id           String       @id @default(cuid())
+  companyId    String
+  company      Company      @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  projectId    String
+  project      Project      @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  kind         DocumentKind
+  /// File name, or title of the written text.
+  name         String
+  sizeBytes    Int?
+  /// Key of the original in the bucket (generated by the app); null for written texts.
+  storageKey   String?
+  text         String
+  /// The text was over 150,000 characters and was cut (the panel warns).
+  truncated    Boolean      @default(false)
+  createdById  String
+  createdBy    Member       @relation("DocumentAuthor", fields: [companyId, createdById], references: [companyId, id], onDelete: Restrict)
+  createdAt    DateTime     @default(now())
+  archivedAt   DateTime?
+  archivedById String?
+  archivedBy   Member?      @relation("DocumentArchiver", fields: [companyId, archivedById], references: [companyId, id], onDelete: Restrict)
+
+  @@unique([companyId, id])
+  @@index([companyId, projectId])
+}
+
+/// A project's Word minutes template. Only one active per project (partial unique index in the
+/// migration); replaced and removed ones are archived.
+model ProjectTemplate {
+  id           String    @id @default(cuid())
+  companyId    String
+  company      Company   @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  projectId    String
+  project      Project   @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  name         String
+  sizeBytes    Int
+  /// Key of the file in the bucket (generated by the app, in the company's folder).
+  storageKey   String
+  /// Known fields found in the template (missing ones give a warning).
+  fields       String[]
+  createdById  String
+  createdBy    Member    @relation("TemplateAuthor", fields: [companyId, createdById], references: [companyId, id], onDelete: Restrict)
+  createdAt    DateTime  @default(now())
+  archivedAt   DateTime?
+  archivedById String?
+  archivedBy   Member?   @relation("TemplateArchiver", fields: [companyId, archivedById], references: [companyId, id], onDelete: Restrict)
+
+  @@unique([companyId, id])
+  @@index([companyId, projectId])
+}
+
+/// Versions of a project's brief. Nothing is deleted: each AI generation and each manual edit
+/// is a new version.
+model ProjectBrief {
+  id         String   @id @default(cuid())
+  companyId  String
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  projectId  String
+  project    Project  @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  number     Int
+  text       String
+  /// Documents it came from (those given to the AI) and those left out by the limit.
+  sourceIds  String[]
+  leftOutIds String[]
+  /// Who edited it by hand; null: written by the AI.
+  authorId   String?
+  author     Member?  @relation("BriefAuthor", fields: [companyId, authorId], references: [companyId, id], onDelete: Restrict)
+  createdAt  DateTime @default(now())
+
+  @@unique([companyId, id])
+  @@unique([companyId, projectId, number])
+}

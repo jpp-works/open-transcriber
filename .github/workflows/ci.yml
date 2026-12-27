@@ -1,0 +1,105 @@
+# On each push to release and each pull request: lint, types, unit and integration tests, backup tests
+# and end-to-end tests, with its own PostgreSQL.
+name: CI
+
+on:
+  push:
+    branches: [release]
+  pull_request:
+
+# Read-only: CI writes nothing to GitHub.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Known vulnerabilities in the app's packages: separate, so a failure of the advisory service does
+  # not hide the test results. Only fails on high or critical ones. To accept one for a while:
+  # pnpm.auditConfig.ignoreGhsas in package.json, with the reason and the date.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - name: High or critical vulnerabilities
+        run: pnpm audit --prod --audit-level high
+
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: transcriber
+          POSTGRES_PASSWORD: transcriber
+          POSTGRES_DB: transcriber
+          TZ: Europe/Lisbon
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U transcriber -d transcriber"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    # Test values only: nothing here is of use outside CI.
+    env:
+      DATABASE_URL: postgresql://transcriber:transcriber@localhost:5432/transcriber?schema=public
+      TEST_DATABASE_URL: postgresql://transcriber:transcriber@localhost:5432/transcriber_test?schema=public
+      BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+      BETTER_AUTH_URL: http://localhost:3300
+      BETTER_AUTH_TRUSTED_ORIGINS: http://localhost:3300
+      TZ: Europe/Lisbon
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Formatting
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint --max-warnings 0
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit and integration tests
+        run: pnpm test
+
+      - name: Backup tests (Postgres 18, in containers)
+        run: pnpm test:backups
+
+      - name: Browser for the end-to-end tests
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: pnpm test:e2e
+
+      - name: End-to-end test report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
