@@ -3,7 +3,7 @@
   "loading": "A preparar a demonstração. Pode demorar alguns segundos.",
   "failed": {
     "title": "Não foi possível abrir a demonstração.",
-    "description": "Atualiza o browser ou experimenta noutro computador ou telemóvel.",
+    "description": "Atualiza o browser ou experimenta noutro computador.",
     "retry": "Tentar outra vez"
   },
   "notFound": {
