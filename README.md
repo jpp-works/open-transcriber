@@ -2,6 +2,8 @@
 
 A web app that sends an assistant to your online meetings, writes down what was said and turns it into a summary, decisions and tasks.
 
+Started as a personal project and has since been developed for a consulting firm.
+
 **[Try the demo](https://transcriber.works/en/demo)**: it opens without signing up, with sample data and a simulated assistant. Nothing is sent to anyone, and each visitor's copy is deleted about two hours after its last use.
 
 ![A meeting: summary, decisions with speaker and minute, tasks and participants](components/landing/meeting-en.webp)
