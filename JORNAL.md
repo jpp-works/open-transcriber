@@ -20,5 +20,5 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 ### 2026-12-28 · 🟡 Normal · Link da demo nova no README
 
 - O que mudou e porquê: o link «Try the demo» do README passa a abrir a demo no GitHub Pages, que corre só no browser de quem visita. O site e a página de demo dele não mudam. A demo está explicada no ramo `demo`, em `docs/DEMO.md`.
-- PR: https://github.com/jpp910/open-transcriber/pull/4 · à espera do "podes juntar".
-- Pendente: depois de juntar, trocar também o link na descrição do repositório.
+- PR: https://github.com/jpp910/open-transcriber/pull/4 · juntado em 2026-12-28.
+- Pendente: nada.
