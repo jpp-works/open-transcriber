@@ -3,7 +3,7 @@
 import "dotenv/config";
 import { readFile } from "node:fs/promises";
 import { sendAlert } from "../server/backups/alert";
-import { BACKUP_PREFIX, TEST_PREFIX } from "../server/backups/policy";
+import { backupFolder, TEST_PREFIX } from "../server/backups/policy";
 import { BackupError, runBackup } from "../server/backups/run";
 import { backupStore } from "../server/backups/store";
 
@@ -12,6 +12,15 @@ const publicKeyFile = () =>
   readFile("backups/public-key.txt", "utf8").catch((error) => {
     throw new BackupError("read the public key", error);
   });
+
+/** A wrong BACKUP_FOLDER is a configuration problem: that is what the notice must say. */
+function configuredFolder() {
+  try {
+    return backupFolder();
+  } catch (error) {
+    throw new BackupError("read the configuration", error);
+  }
+}
 
 async function main() {
   try {
@@ -28,7 +37,7 @@ async function main() {
       store,
       publicKey: testKey || (await publicKeyFile()),
       now: new Date(),
-      prefix: testKey ? TEST_PREFIX : BACKUP_PREFIX,
+      prefix: testKey ? TEST_PREFIX : configuredFolder(),
     });
     const tables = Object.keys(result.manifest.tables).length;
     console.log(

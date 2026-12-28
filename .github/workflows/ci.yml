@@ -1,10 +1,10 @@
-# On each push to release and each pull request: lint, types, unit and integration tests, backup tests
+# On each push to main and each pull request: lint, types, unit and integration tests, backup tests
 # and end-to-end tests, with its own PostgreSQL.
 name: CI
 
 on:
   push:
-    branches: [release]
+    branches: [main]
   pull_request:
 
 # Read-only: CI writes nothing to GitHub.

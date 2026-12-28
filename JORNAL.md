@@ -1,0 +1,12 @@
+# JORNAL: open-transcriber
+
+Diário das alterações deste projeto, escrito pelo agente no fim de cada tarefa. Regras completas no `CLAUDE.md` global do João, secção «Diário do projeto».
+
+- As entradas novas vão para o fim do ficheiro. Só se muda numa entrada antiga o estado do PR.
+- **Este ficheiro é público:** nada de dados de pessoas, segredos, conversas privadas, pontos de segurança por resolver nem detalhes da produção.
+
+### 2026-12-28 · 🔴 Risco · Preparar o site para correr a partir deste repositório
+
+- O que mudou e porquê: o transcriber.works vai passar a publicar a partir daqui. A pasta das cópias de segurança passa a poder ser escolhida, para o site continuar a usar a que já tem. Entraram também as regras do projeto, este diário e a chave pública das cópias.
+- PR: https://github.com/jpp910/open-transcriber/pull/1 · à espera do "podes juntar".
+- Pendente: ligar o site a este repositório; mostrar reuniões de exemplo em inglês a quem usa a demo em inglês.
