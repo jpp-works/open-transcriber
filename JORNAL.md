@@ -20,5 +20,5 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 ### 2026-12-28 · 🔴 Risco · Demo sem servidor, no GitHub Pages
 
 - O que mudou e porquê: a aplicação inteira passa a poder correr no browser de quem visita, com dados inventados, em https://jpp910.github.io/open-transcriber/. Assim a demo não precisa de servidor, e nada do que se escreve nela sai da página. Vive no ramo `demo`, à parte do `main`: o site alojado não muda. Explicação em `docs/DEMO.md`.
-- PR: https://github.com/jpp910/open-transcriber/pull/3 · à espera do "podes juntar".
-- Pendente: ligar o GitHub Pages; depois, pôr o link da demo no README e na descrição do repositório; reuniões de exemplo em inglês; a demo num telemóvel aparece desarrumada, porque a aplicação é só para computador.
+- PR: https://github.com/jpp910/open-transcriber/pull/3 · juntado em 2026-12-28.
+- Pendente: pôr o link da demo no README e na descrição do repositório; reuniões de exemplo em inglês; a demo num telemóvel aparece desarrumada, porque a aplicação é só para computador.
