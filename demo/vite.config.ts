@@ -135,12 +135,24 @@ const pageForAnyAddress: Plugin = {
   },
 };
 
+/**
+ * PGlite also brings its engine uncompressed (16 MB), which the page never asks for: it uses the
+ * compressed copy (src/server/db.ts).
+ */
+const withoutSpareEngine: Plugin = {
+  name: "demo-without-spare-engine",
+  generateBundle(_, bundle) {
+    for (const file of Object.keys(bundle))
+      if (/\/pglite-[\w-]+\.(wasm|data)$/.test(file)) delete bundle[file];
+  },
+};
+
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export default defineConfig({
   root: demo,
   base,
-  plugins: [swapModules, trackActions, policyInPage, pageForAnyAddress],
+  plugins: [swapModules, trackActions, policyInPage, pageForAnyAddress, withoutSpareEngine],
   envDir: demo,
   // Nothing from the app's .env goes into the demo.
   envPrefix: "DEMO_",

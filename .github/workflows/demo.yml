@@ -14,11 +14,11 @@ permissions:
 
 concurrency:
   group: demo-${{ github.ref }}
-  cancel-in-progress: true
+  # A publication under way always finishes; only repeated runs of a pull request are cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Apart, as in ci.yml: a failure of the advisory service does not hide the test results. Includes
-  # the development packages, because the demo is made with them.
+  # Known vulnerabilities, also in the development packages: the demo is made with them.
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -57,7 +57,7 @@ jobs:
   # Apart: only this job, which installs nothing, may write to the site. Never on a pull request.
   publish:
     if: github.event_name == 'push'
-    needs: build
+    needs: [audit, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -11,15 +11,14 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import { intlLocale } from "@/lib/format/locale";
 import { installExport, prepareOffline } from "./export";
 import { withoutBase } from "./paths";
-import { firstView, Router, type View } from "./router";
+import { browserLocale, firstView, Router, type View } from "./router";
 import { openDemo } from "./server/demo-actions";
 import { TEXTS } from "./texts";
 
 /** The language before there is a screen: the address one or, without it, the browser one. */
 const startLocale = (): AppLocale => {
   const asked = withoutBase(window.location.pathname).split("/")[1] as AppLocale;
-  if (routing.locales.includes(asked)) return asked;
-  return navigator.language.toLowerCase().startsWith("en") ? "en" : "pt";
+  return routing.locales.includes(asked) ? asked : browserLocale();
 };
 
 function Message({ title, text, children }: { title: string; text?: string; children: ReactNode }) {
@@ -83,7 +82,7 @@ function Screen({ view }: { view: View }) {
 installExport();
 /** It has already opened: an error from here on is midway, not on opening. */
 let opened = false;
-const first = openDemo()
+const first = openDemo(startLocale())
   .then(firstView)
   .then((view) => {
     opened = true;

@@ -63,7 +63,7 @@ const framed = (children: ReactNode) => <Shell key={signedInId()}>{children}</Sh
 /** Addresses with no screen in the demo (sign-in, old logins): they open the start. */
 const isScreen = (route: Route): route is keyof typeof PAGES => route in PAGES;
 
-const browserLocale = (): AppLocale => {
+export const browserLocale = (): AppLocale => {
   for (const language of navigator.languages) {
     const found = routing.locales.find((locale) => language.toLowerCase().startsWith(locale));
     if (found) return found;

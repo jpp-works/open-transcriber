@@ -14,12 +14,16 @@ import { signInAs } from "./session";
 
 let companyId = "";
 
-/** Opens the in-memory database, with the sample company; starts as admin. */
-export async function openDemo() {
+/**
+ * Opens the in-memory database, with the sample company; starts as admin. `locale` is the language
+ * on the screen: the exported files come in it.
+ */
+export async function openDemo(locale: AppLocale) {
   await openDatabase();
   restoreCalendars(recallClient({ demo: true }) as SimulatedRecallClient, calendars as never);
   const company = await prisma.company.findFirstOrThrow({ where: { isDemo: true } });
   companyId = company.id;
+  await prisma.user.updateMany({ where: { member: { companyId } }, data: { locale } });
   // The guided tour begins on the Calendar: whoever comes straight to another screen (a link, a
   // reload) stays there, and opens it from the banner.
   if (comesStraightToAScreen()) await tourSeen();

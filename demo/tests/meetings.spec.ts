@@ -53,14 +53,15 @@ test("editing a summary while the assistant records loses nothing", async ({ pag
 
 test("the calendar does not repeat meetings", async ({ page }) => {
   await openDemo(page);
-  const seen = await page
-    .getByTestId("agenda-event")
-    .evaluateAll((events) =>
-      events.map(
-        (e) =>
-          `${e.closest("[data-day]")?.getAttribute("data-day") ?? e.getBoundingClientRect().x} ${e.textContent}`,
-      ),
-    );
+  // The day (its column), the title and the time. Two events at the same time stand side by side, so
+  // their own position does not tell a repeated one.
+  const seen = await page.getByTestId("agenda-event").evaluateAll((events) =>
+    events.map((event) => {
+      const column = (event as HTMLElement).offsetParent!.getBoundingClientRect().x;
+      const [, titleAndTime] = /^(.*) · [^·]+$/.exec(event.getAttribute("title")!)!;
+      return `${column} ${titleAndTime}`;
+    }),
+  );
   expect(seen.length).toBeGreaterThan(8);
   expect(new Set(seen).size).toBe(seen.length);
 });
@@ -156,6 +157,27 @@ test("exports PDF, Word and Markdown, with and without the transcript", async ({
       sizes[extension] = text.length;
     }
   }
+});
+
+test.describe("browser in English", () => {
+  test.use({ locale: "en-GB" });
+  test("the files come in English from the start", async ({ page }) => {
+    await page.goto("en/history");
+    await page
+      .getByTestId("history-meeting")
+      .filter({ hasText: "cliente Norte" })
+      .first()
+      .click({ timeout: 40_000 });
+    await page.getByRole("button", { name: "Export" }).click();
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("dialog", { name: "Export" }).getByRole("button", { name: ".md" }).click(),
+    ]);
+    const text = readFileSync(await download.path(), "utf8");
+    expect(text).toContain("Participants");
+    expect(text).toContain("Mon, 30 Nov 2026");
+    expect(text).not.toContain("Participantes");
+  });
 });
 
 test("downloads the example minutes template, without leaving the page", async ({ page }) => {

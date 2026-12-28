@@ -37,6 +37,8 @@ With `DEMO_BROWSERS=all`, the main journey also runs in Firefox and WebKit (this
 
 To bring in the changes made to the app since then, open a pull request from `main` into `demo`. Never the other way round.
 
+Repository settings it needs: in Pages, the source "GitHub Actions"; in the `github-pages` environment, `demo` as the only branch allowed to publish (GitHub allows only the default branch at first).
+
 - GitHub Pages serves the site in a folder with the repository's name. `DEMO_BASE` gives that folder to the build (`/open-transcriber/`); without it, the site is for the root of a domain.
 - An address without a file of its own (`/open-transcriber/pt/historico`) opens `404.html`, a copy of the page, which shows the right screen.
 - GitHub Pages does not let a site choose its headers. The Content-Security-Policy works from the page; `X-Frame-Options`, `X-Content-Type-Options` and `Permissions-Policy` are not sent, so another site can show the demo inside its own page. It has no sign-in and no real data.
