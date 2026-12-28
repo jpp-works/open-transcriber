@@ -1,0 +1,22 @@
+{
+  "restart": "Recomeçar",
+  "loading": "A preparar a demonstração. Pode demorar alguns segundos.",
+  "failed": {
+    "title": "Não foi possível abrir a demonstração.",
+    "description": "Atualize o browser ou experimente noutro computador ou telemóvel.",
+    "retry": "Tentar outra vez"
+  },
+  "notFound": {
+    "title": "Esta página não existe.",
+    "back": "Voltar ao início"
+  },
+  "broken": {
+    "title": "Ocorreu um erro na demonstração.",
+    "description": "Recomece com os dados de exemplo.",
+    "retry": "Recomeçar"
+  },
+  "loadFailed": {
+    "title": "Não foi possível abrir este ecrã",
+    "description": "Tente outra vez."
+  }
+}

@@ -1,0 +1,5 @@
+/* The app's typefaces (in the app they come through Next), served by the site itself. */
+:root {
+  --font-inter: "Inter Variable";
+  --font-jetbrains-mono: "JetBrains Mono Variable";
+}

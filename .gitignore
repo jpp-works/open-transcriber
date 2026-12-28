@@ -119,3 +119,7 @@ CLAUDE.local.md
 .playwright-mcp/
 .vscode/
 .idea/
+
+# demo without a server: sample database and site, made at build time
+/demo/generated/
+/demo/dist/
