@@ -14,5 +14,5 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 ### 2026-12-28 · 🟢 Ajuste · Dizer no README como nasceu o projeto
 
 - O que mudou e porquê: o README diz que começou como projeto pessoal e que tem sido desenvolvido para uma empresa de consultoria. As regras do projeto dizem que os testes do GitHub não correm nos rascunhos privados de segurança e que se correm no computador.
-- PR: LINK · à espera do "podes juntar".
+- PR: https://github.com/jpp910/open-transcriber/pull/2 · à espera do "podes juntar".
 - Pendente: nada.
