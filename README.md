@@ -6,7 +6,7 @@ A web app that sends an assistant to your online meetings, writes down what was 
 
 ![A meeting: summary, decisions with speaker and minute, tasks and participants](components/landing/meeting-en.webp)
 
-> **How this copy is kept.** The site runs from a private repository. This public copy is updated whenever there is a version worth showing, so it can be behind the site. Ideas and bugs are welcome in the [issues](https://github.com/jpp910/open-transcriber/issues): what gets fixed goes to the site first and then arrives here. There is no promise of replies, deadlines or security updates. Read [Before real use](#before-real-use).
+> **How this project is kept.** [transcriber.works](https://transcriber.works) runs from this repository. Ideas and bugs are welcome in the [issues](https://github.com/jpp910/open-transcriber/issues), but there is no promise of replies, deadlines or security updates. Read [Before real use](#before-real-use).
 
 The interface comes in Portuguese and English. The sample meetings are in Portuguese.
 

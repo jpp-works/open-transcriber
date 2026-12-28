@@ -8,7 +8,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { purgedCompanyIds } from "../server/backups/check";
-import { BACKUP_PREFIX, goodBackups, type Manifest } from "../server/backups/policy";
+import { backupFolder, goodBackups, type Manifest } from "../server/backups/policy";
 import { prepareRestored, restoreBackup } from "../server/backups/restore";
 import { backupStore } from "../server/backups/store";
 import { sha256 } from "../server/backups/tools";
@@ -34,7 +34,7 @@ async function fetchBackup(file: string): Promise<Manifest> {
   } else {
     const store = backupStore();
     if (!store) throw new Error("The bucket (BACKUP_S3_) or the backup links are missing.");
-    const latest = goodBackups(await store.list(BACKUP_PREFIX))[0]?.dump;
+    const latest = goodBackups(await store.list(backupFolder()))[0]?.dump;
     const key = process.env.RESTORE_KEY || latest;
     if (!key) throw new Error("There are no backups in the bucket.");
     console.log(`Backup: ${key}`);

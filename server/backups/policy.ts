@@ -2,9 +2,24 @@
 // .dump.age (the database, encrypted) and the .json (counts, without personal data). The .json is
 // written last, after everything is checked: a backup without it does not count as good.
 
-export const BACKUP_PREFIX = "backups/";
+/**
+ * Folder of the backups in the bucket. BACKUP_FOLDER keeps the folder an installation already had;
+ * an invalid name stops the job, so backups never go to a folder nobody looks at.
+ */
+export function backupFolder(env: Record<string, string | undefined> = process.env) {
+  const folder = env.BACKUP_FOLDER;
+  if (folder === undefined) return "backups/";
+  if (!/^[a-z0-9-]+\/$/.test(folder) || RESERVED.includes(folder)) {
+    throw new Error('BACKUP_FOLDER must be a folder name ending in "/", such as "backups/".');
+  }
+  return folder;
+}
+
 /** Backups made for a restore test: another folder and another key; removed after a day. */
 export const TEST_PREFIX = "test/";
+/** Folders with another purpose: the backups cannot share them. */
+const RESERVED = [TEST_PREFIX, "proof/", "purged/"];
+
 export const RETENTION_DAYS = 30;
 
 const DAY = 24 * 60 * 60_000;
@@ -26,7 +41,7 @@ export type Manifest = {
   migrations: string[];
 };
 
-export function backupKeys(now: Date, prefix = BACKUP_PREFIX) {
+export function backupKeys(now: Date, prefix = backupFolder()) {
   const stamp = now.toISOString().slice(0, 16).replace(":", "");
   return { dump: `${prefix}${stamp}Z.dump.age`, manifest: `${prefix}${stamp}Z.json` };
 }

@@ -1,5 +1,5 @@
 import type { PrismaClient } from "@/generated/prisma/client";
-import { BACKUP_PREFIX, daysWithBackup, hasBackupOf } from "./policy";
+import { backupFolder, daysWithBackup, hasBackupOf } from "./policy";
 import type { BackupStore } from "./store";
 
 // The daily job (03:00 UTC) checks that the 02:00 backup exists. Catches what the backup itself
@@ -9,7 +9,7 @@ import type { BackupStore } from "./store";
 type Alert = (subject: string, text: string) => Promise<void>;
 
 export async function checkBackups(store: BackupStore, now: Date, alert: Alert) {
-  const keys = await store.list(BACKUP_PREFIX);
+  const keys = await store.list(backupFolder());
   const ok = hasBackupOf(keys, now);
   // Before the emails: if one of them fails, the answer is already in the logs.
   console.log(ok ? "Today's backup exists." : "Today's backup is MISSING.");

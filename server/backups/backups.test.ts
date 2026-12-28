@@ -1,7 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { sendAlert } from "./alert";
 import { checkBackups } from "./check";
-import { backupKeys, daysWithBackup, expiredKeys, goodBackups, isSuspicious } from "./policy";
+import {
+  backupFolder,
+  backupKeys,
+  daysWithBackup,
+  expiredKeys,
+  goodBackups,
+  isSuspicious,
+} from "./policy";
 import { compare } from "./restore";
 import type { BackupStore } from "./store";
 import { pgEnv } from "./tools";
@@ -91,6 +98,20 @@ describe("daily job notices", () => {
     );
     expect(log).toHaveBeenCalledWith("Today's backup exists.");
   });
+});
+
+describe("folder of the backups in the bucket", () => {
+  it("is backups/ unless BACKUP_FOLDER says another one", () => {
+    expect(backupFolder({})).toBe("backups/");
+    expect(backupFolder({ BACKUP_FOLDER: "copias/" })).toBe("copias/");
+  });
+
+  it.each(["", "copias", "/", "../x/", "a/b/", "test/", "proof/", "purged/"])(
+    "refuses %j instead of saving the backups in the wrong place",
+    (folder) => {
+      expect(() => backupFolder({ BACKUP_FOLDER: folder })).toThrow("BACKUP_FOLDER");
+    },
+  );
 });
 
 describe("notice email", () => {

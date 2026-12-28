@@ -2,7 +2,7 @@ import { mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  BACKUP_PREFIX,
+  backupFolder,
   backupKeys,
   expiredKeys,
   goodBackups,
@@ -51,7 +51,7 @@ export type BackupDeps = {
 };
 
 export async function runBackup(deps: BackupDeps) {
-  const { store, now, prefix = BACKUP_PREFIX } = deps;
+  const { store, now, prefix = backupFolder() } = deps;
   const publicKey = deps.publicKey.trim();
   await step("read the public key", async () => {
     // Without showing the value: if someone puts the private one here, it must not end up in the
@@ -85,14 +85,14 @@ export async function runBackup(deps: BackupDeps) {
         await store.remove([keys.dump]).catch(() => {});
         throw error;
       }
-      if (prefix === BACKUP_PREFIX) await putProof(store, publicKey, folder);
+      if (prefix === backupFolder()) await putProof(store, publicKey, folder);
     });
 
     // The summary last: from here on the backup counts as good.
     await step("upload to the bucket", () =>
       store.putText(keys.manifest, JSON.stringify(manifest, null, 2)),
     );
-    if (prefix !== BACKUP_PREFIX)
+    if (prefix !== backupFolder())
       return { key: keys.dump, manifest, suspicious: false, removed: 0 };
     const { suspicious, removed } = await step("review the old backups", () =>
       removeOld(store, keys.manifest, manifest, now),
@@ -104,7 +104,7 @@ export async function runBackup(deps: BackupDeps) {
 }
 
 async function removeOld(store: BackupStore, key: string, manifest: Manifest, now: Date) {
-  const before = await store.list(BACKUP_PREFIX);
+  const before = await store.list(backupFolder());
   const recent: Manifest[] = [];
   for (const b of goodBackups(before.filter((k) => k !== key)).slice(0, 7)) {
     recent.push(JSON.parse(await store.getText(b.manifest)) as Manifest);

@@ -4,4 +4,4 @@ If you find a security problem, please do not open a public issue. Report it pri
 
 Describe what you did, what happened and which version (commit) you used. Do not include real people's data, and do not test on the public site beyond your own demo copy.
 
-There is no promise of a reply time. Problems that affect the site are fixed there first and then in this copy.
+There is no promise of a reply time. Fixes are published here and reach the site a few minutes later.
