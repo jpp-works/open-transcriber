@@ -13,6 +13,15 @@ const publicKeyFile = () =>
     throw new BackupError("read the public key", error);
   });
 
+/** A wrong BACKUP_FOLDER is a configuration problem: that is what the notice must say. */
+function configuredFolder() {
+  try {
+    return backupFolder();
+  } catch (error) {
+    throw new BackupError("read the configuration", error);
+  }
+}
+
 async function main() {
   try {
     const store = backupStore();
@@ -28,7 +37,7 @@ async function main() {
       store,
       publicKey: testKey || (await publicKeyFile()),
       now: new Date(),
-      prefix: testKey ? TEST_PREFIX : backupFolder(),
+      prefix: testKey ? TEST_PREFIX : configuredFolder(),
     });
     const tables = Object.keys(result.manifest.tables).length;
     console.log(

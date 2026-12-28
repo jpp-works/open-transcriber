@@ -3,9 +3,10 @@ import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { PrismaClient } from "@/generated/prisma/client";
 import { writeSeed } from "@/prisma/seed/write";
+import { checkBackups } from "@/server/backups/check";
 import { backupKeys, type Manifest } from "@/server/backups/policy";
 import { prepareRestored, restoreBackup } from "@/server/backups/restore";
 import { BackupError, runBackup } from "@/server/backups/run";
@@ -109,7 +110,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  for (const prefix of ["backups/", "test/", "proof/", "purged/"])
+  for (const prefix of ["backups/", "copias/", "test/", "proof/", "purged/"])
     await store.remove(await store.list(prefix));
 });
 
@@ -119,6 +120,25 @@ afterAll(async () => {
 });
 
 describe("back up and restore", () => {
+  it("with BACKUP_FOLDER, the new backup, the clean-up, the daily check and the restore use that folder", async () => {
+    vi.stubEnv("BACKUP_FOLDER", "copias/");
+    try {
+      const old = await backup({ now: new Date(NOW.getTime() - 40 * DAY) });
+      const { key } = await backup();
+      expect(key).toBe("copias/2026-12-13T0200Z.dump.age");
+      const keys = await store.list("copias/");
+      expect(keys).toContain(key);
+      expect(keys).not.toContain(old.key);
+      expect(await store.list("backups/")).toEqual([]);
+      const alert = vi.fn(async () => {});
+      await checkBackups(store, NOW, alert);
+      expect(alert).not.toHaveBeenCalled();
+      expect((await restore(key, await emptyDatabase())).differences).toEqual([]);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("a backup restored into an empty database is identical to the original", async () => {
     const { key, manifest } = await backup();
     expect(key).toBe("backups/2026-12-13T0200Z.dump.age");

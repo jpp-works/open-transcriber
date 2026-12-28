@@ -35,7 +35,7 @@ Backups are encrypted with [age](https://github.com/FiloSottile/age). The server
 
 1. On your own computer, create the keys: `age-keygen -o private-key.txt`. Keep that file in a safe place, away from the server and the repository.
 2. Put the public key (it starts with `age1`) in `backups/public-key.txt`, **replacing the one that is there**, which belongs to transcriber.works: with it, only its owner could open your backups. This one can go into the repository. Do it before building the image, which carries the file inside.
-3. Run the backup job once and see that the files appear in the `backups/` folder of the bucket. Backups are kept for 30 days.
+3. Run the backup job once and see that the files appear in the `backups/` folder of the bucket (or the one in `BACKUP_FOLDER`). Backups are kept for 30 days.
 4. Download the file in the `proof/` folder and open it with your private key: `age -d -i private-key.txt <file>`. If you can read the phrase, your key opens the backups.
 
 **Confirm that the backups exist.** Outside Railway, if the `BACKUP_S3_*` variables are missing, the daily job writes "No backups bucket: nothing to check" and ends without an error. Look at the bucket yourself after the first days.
