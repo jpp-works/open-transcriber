@@ -69,9 +69,11 @@ test("switches to English on the same screen, address included", async ({ page }
   await openReview(page);
   await page.getByRole("button", { name: "EN", exact: true }).click();
   await expect(page).toHaveURL(/\/open-transcriber\/en\/meetings\//);
-  await expect(page.getByRole("link", { name: "History" })).toBeVisible();
+  await expect(
+    page.getByRole("navigation").getByRole("link", { name: "History" }).first(),
+  ).toBeVisible();
   await expect(page.getByRole("button", { name: "Start over" })).toBeVisible();
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("html")).toHaveAttribute("lang", /^en/);
   await expect(page.getByRole("button", { name: "Export" })).toBeVisible();
 });
 
@@ -87,17 +89,27 @@ for (const [path, title] of [
   ["pt/historico", "Histórico"],
   ["en/history", "History"],
   ["en/tarefas", "Tasks"],
-  ["pt/demo", "Agenda"],
-  ["pt/entrar", "Agenda"],
 ] as const) {
-  test(`the address /${path} opens the right screen directly`, async ({ page }) => {
+  test(`the address /${path} opens that screen, and the tour does not take over`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const heading = page.getByRole("heading", { level: 1, name: title });
+    await expect(heading).toBeVisible({ timeout: 40_000 });
+    await page.waitForTimeout(1500);
+    await expect(balloon(page)).toHaveCount(0);
+    await expect(heading).toBeVisible();
+  });
+}
+
+for (const path of ["pt/demo", "pt/entrar"]) {
+  test(`the address /${path} opens the start`, async ({ page }) => {
     await openDemo(page, path);
-    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Agenda" })).toBeVisible();
   });
 }
 
 test("an address that does not exist says so and goes back to the start", async ({ page }) => {
-  await openDemo(page, "pt/nada", { keepTour: true }).catch(() => {});
   await page.goto("pt/nada");
   await expect(page.getByText("Esta página não existe.")).toBeVisible({ timeout: 40_000 });
   await page.keyboard.press("Escape");

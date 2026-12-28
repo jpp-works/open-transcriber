@@ -53,8 +53,9 @@ export async function sendAssistant(page: Page, slug: string) {
   await expect(recording(page)).toBeVisible({ timeout: 20_000 });
 }
 
+// Exact text: while it waits, the assistant says "…para começar a gravar".
 export const recording = (page: Page) =>
-  page.getByTestId("active-assistant").filter({ hasText: "A gravar" });
+  page.getByTestId("active-assistant").filter({ has: page.getByText("A gravar", { exact: true }) });
 
 /** Takes the assistant out: what was recorded is transcribed and summarised. */
 export async function removeAssistant(page: Page) {

@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { MESSAGES } from "@/i18n/messages";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { intlLocale } from "@/lib/format/locale";
-import { installExport, prepareExport } from "./export";
+import { installExport, prepareOffline } from "./export";
 import { withoutBase } from "./paths";
 import { firstView, Router, type View } from "./router";
 import { openDemo } from "./server/demo-actions";
@@ -89,7 +89,7 @@ const first = openDemo()
     opened = true;
     return view;
   });
-void first.then(prepareExport, () => {});
+void first.then(prepareOffline, () => {});
 
 export function App() {
   return (

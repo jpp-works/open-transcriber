@@ -3,7 +3,7 @@ import { demoUserFor, type DemoRole } from "@/server/demo/copies";
 import { recallClient } from "@/server/integrations/recall";
 import type { SimulatedRecallClient } from "@/server/integrations/recall/simulated";
 import calendars from "../../generated/calendars.json";
-import { hrefFor } from "../paths";
+import { hrefFor, matchPath, otherLocalePath, withoutBase, type Route } from "../paths";
 import { router, START } from "../router";
 import { restoreCalendars } from "./calendars";
 import { openDatabase, prisma } from "./db";
@@ -20,8 +20,32 @@ export async function openDemo() {
   restoreCalendars(recallClient({ demo: true }) as SimulatedRecallClient, calendars as never);
   const company = await prisma.company.findFirstOrThrow({ where: { isDemo: true } });
   companyId = company.id;
+  // The guided tour begins on the Calendar: whoever comes straight to another screen (a link, a
+  // reload) stays there, and opens it from the banner.
+  if (comesStraightToAScreen()) await tourSeen();
   signInAs((await demoUserFor(prisma, companyId, "ADMIN"))!);
 }
+
+const SCREENS_WITHOUT_TOUR = new Set<Route>([
+  "/history",
+  "/tasks",
+  "/management",
+  "/meetings/[id]",
+]);
+function comesStraightToAScreen() {
+  const pathname = withoutBase(window.location.pathname);
+  const locale = pathname.split("/")[1] as AppLocale;
+  // "/en/tarefas" also counts: the router opens it as "/en/tasks".
+  const translated = matchPath(pathname) ? null : otherLocalePath(pathname, locale);
+  const match = matchPath(translated ? withoutBase(translated) : pathname);
+  return match !== null && SCREENS_WITHOUT_TOUR.has(match.route);
+}
+
+const tourSeen = () =>
+  prisma.user.updateMany({
+    where: { member: { companyId }, tutorialSeenAt: null },
+    data: { tutorialSeenAt: new Date() },
+  });
 
 export type DemoResult = { ok: false; error: "generic" };
 
@@ -37,10 +61,7 @@ export async function switchDemoRoleAction(
     if (!userId) return { ok: false };
     // As in the app: the tour opens by itself only on entry, and the exports come in the language
     // on the screen.
-    await prisma.user.updateMany({
-      where: { member: { companyId }, tutorialSeenAt: null },
-      data: { tutorialSeenAt: new Date() },
-    });
+    await tourSeen();
     await prisma.user.update({ where: { id: userId }, data: { locale } });
     signInAs(userId);
   } catch (error) {

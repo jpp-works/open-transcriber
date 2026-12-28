@@ -11,6 +11,10 @@ scope.global = globalThis;
 // The validation library (zod) tries to create code from text, which the site's security rules
 // forbid; this way it does not even try.
 scope.__zod_globalConfig = { jitless: true };
+// Browsers only have this class on sites with special headers, which GitHub Pages does not send.
+// The database library asks "is it one of these?" for every raw query (the History search) and fails
+// if the name does not exist; with an empty class the answer is simply "no".
+scope.SharedArrayBuffer ??= class SharedArrayBuffer {};
 
 setDemoClock();
 

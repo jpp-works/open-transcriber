@@ -3,13 +3,18 @@
 // browser.
 const meetingExport = () => import("@/app/api/meetings/[id]/export/route");
 const exampleTemplate = () => import("@/app/api/minutes-template/example/route");
+/** The code that moves the assistant along (joining, recording, summary), which the app loads late. */
+const assistantSteps = () => import("@/server/recall-webhooks");
 
 const EXPORT = /^\/api\/meetings\/([^/]+)\/export\?/;
 const EXAMPLE = "/api/minutes-template/example";
 
-/** After opening, with the page idle: that way exporting works even offline. */
-export const prepareExport = () =>
-  void setTimeout(() => Promise.all([meetingExport(), exampleTemplate()]).catch(() => {}), 1500);
+/** After opening, with the page idle: that way everything works even offline. */
+export const prepareOffline = () =>
+  void setTimeout(
+    () => Promise.all([assistantSteps(), meetingExport(), exampleTemplate()]).catch(() => {}),
+    1500,
+  );
 
 async function downloadExample() {
   const response = await (await exampleTemplate()).GET();

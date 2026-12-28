@@ -68,8 +68,9 @@ test("the calendar does not repeat meetings", async ({ page }) => {
 test("the assistant of a calendar event is cancelled and sent again", async ({ page }) => {
   await openDemo(page);
   await page.getByRole("link", { name: "Semana seguinte" }).click();
+  await expect(page.getByText("7 – 11 dez 2026")).toBeVisible();
   const event = page.getByTestId("agenda-event").filter({ hasText: "Retrospetiva da equipa" });
-  await event.getByRole("button").first().click();
+  await event.click();
   await page.getByRole("button", { name: "Cancelar assistente" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Cancelar assistente" }).click();
   await event.getByRole("button", { name: "Enviar assistente" }).click();
@@ -121,6 +122,8 @@ async function exported(page: Page, format: string) {
     page.waitForEvent("download"),
     menu.getByRole("button", { name: format }).click(),
   ]);
+  // The menu closes by itself; the next export opens it again.
+  await expect(menu).toBeHidden();
   return { name: download.suggestedFilename(), bytes: readFileSync(await download.path()) };
 }
 
