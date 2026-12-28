@@ -1,0 +1,71 @@
+# The demo (a static site, with sample data): tested on each pull request into the demo branch, and
+# tested and published on GitHub Pages on each push to it. It does not touch the hosted app, which is
+# published from main.
+name: Demo
+
+on:
+  push:
+    branches: [demo]
+  pull_request:
+    branches: [demo]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-${{ github.ref }}
+  # A publication under way always finishes; only repeated runs of a pull request are cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Known vulnerabilities, also in the development packages: the demo is made with them.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - run: pnpm audit --audit-level high
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        env:
+          DATABASE_URL: postgresql://no-database
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      # Builds the site in the folder GitHub Pages serves it from (/open-transcriber/) and tests it.
+      - run: pnpm test:demo
+        env:
+          DEMO_BROWSERS: all
+      # What is published is exactly what was tested.
+      - if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: demo/dist
+
+  # Apart: only this job, which installs nothing, may write to the site. Never on a pull request.
+  publish:
+    if: github.event_name == 'push'
+    needs: [audit, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

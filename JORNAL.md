@@ -16,3 +16,9 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 - O que mudou e porquê: o README diz que começou como projeto pessoal e que tem sido desenvolvido para uma empresa de consultoria. As regras do projeto dizem que os testes do GitHub não correm nos rascunhos privados de segurança e que se correm no computador. O site já corre a partir deste repositório desde 2026-12-28.
 - PR: https://github.com/jpp910/open-transcriber/pull/2 · juntado em 2026-12-28.
 - Pendente: nada.
+
+### 2026-12-28 · 🔴 Risco · Demo sem servidor, no GitHub Pages
+
+- O que mudou e porquê: a aplicação inteira passa a poder correr no browser de quem visita, com dados inventados, em https://jpp910.github.io/open-transcriber/. Assim a demo não precisa de servidor, e nada do que se escreve nela sai da página. Vive no ramo `demo`, à parte do `main`: o site alojado não muda. Explicação em `docs/DEMO.md`.
+- PR: https://github.com/jpp910/open-transcriber/pull/3 · juntado em 2026-12-28.
+- Pendente: pôr o link da demo no README e na descrição do repositório; reuniões de exemplo em inglês; a demo num telemóvel aparece desarrumada, porque a aplicação é só para computador.

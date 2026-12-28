@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Logo: a wave of 5 bars on the primary colour, light and dark. -->
+  <style>
+    .bg { fill: #182C54; }
+    .fg { stroke: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #A3B4DB; }
+      .fg { stroke: #0F1420; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="7"/>
+  <g class="fg" fill="none" stroke-width="2" stroke-linecap="round" transform="translate(4 4)">
+    <path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>
+  </g>
+</svg>

@@ -3,6 +3,7 @@ node_modules/
 pnpm-lock.yaml
 next-env.d.ts
 generated/
+demo/dist/
 test-results/
 playwright-report/
 .outbox/
