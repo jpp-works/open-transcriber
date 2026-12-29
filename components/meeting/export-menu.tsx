@@ -77,7 +77,11 @@ export function ExportMenu({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button type="button" variant="outline" className="h-10 gap-2 px-3.5">
+        <Button
+          type="button"
+          variant="outline"
+          className="h-10 gap-2 px-3.5 max-md:h-11 max-md:flex-1"
+        >
           <Download aria-hidden className="size-4" strokeWidth={1.5} />
           {t("button")}
         </Button>
