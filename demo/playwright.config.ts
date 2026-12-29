@@ -6,6 +6,8 @@ const PORT = 4600;
 /** The same folder as on GitHub Pages. */
 const BASE = "/open-transcriber/";
 
+const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+
 export default defineConfig({
   testDir: "./tests",
   outputDir: "../test-results/demo",
@@ -26,14 +28,18 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: /phone\.spec/,
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
     },
-    // The other browsers: the main journey (meetings.spec.ts). Only with
-    // DEMO_BROWSERS=all, because they need Playwright's Firefox and WebKit installed.
+    { name: "phone", testMatch: /phone\.spec/, use: { ...devices["Desktop Chrome"], ...PHONE } },
+    // The other browsers: the main journey (meetings.spec.ts) and, in WebKit (the iPhone's
+    // engine), the phone. Only with DEMO_BROWSERS=all, because they need Playwright's Firefox and
+    // WebKit installed.
     ...(process.env.DEMO_BROWSERS === "all"
       ? [
           { name: "firefox", testMatch: /meetings/, use: { ...devices["Desktop Firefox"] } },
           { name: "webkit", testMatch: /meetings/, use: { ...devices["Desktop Safari"] } },
+          { name: "iphone", testMatch: /phone\.spec/, use: { ...devices["iPhone 13"], ...PHONE } },
         ]
       : []),
   ],

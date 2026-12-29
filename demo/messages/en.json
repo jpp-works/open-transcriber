@@ -3,7 +3,7 @@
   "loading": "Preparing the demo. This can take a few seconds.",
   "failed": {
     "title": "The demo could not be opened.",
-    "description": "Update your browser or try another computer.",
+    "description": "Update your browser or try another device.",
     "retry": "Try again"
   },
   "notFound": {
