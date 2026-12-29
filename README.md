@@ -4,11 +4,11 @@ A web app that sends an assistant to your online meetings, writes down what was 
 
 Started as a personal project and has since been developed for a consulting firm.
 
-**[Try the demo](https://jpp910.github.io/open-transcriber/)**: it opens without signing up, with sample data and a simulated assistant. It runs entirely in your browser: nothing you type leaves the page, and reloading starts over. It is made for computers, not phones.
+**[Try the demo](https://jpp-works.github.io/open-transcriber/)**: it opens without signing up, with sample data and a simulated assistant. It runs entirely in your browser: nothing you type leaves the page, and reloading starts over. It is made for computers, not phones.
 
 ![A meeting: summary, decisions with speaker and minute, tasks and participants](components/landing/meeting-en.webp)
 
-> **How this project is kept.** [transcriber.works](https://transcriber.works) runs from this repository. Ideas and bugs are welcome in the [issues](https://github.com/jpp910/open-transcriber/issues), but there is no promise of replies, deadlines or security updates. Read [Before real use](#before-real-use).
+> **How this project is kept.** [transcriber.works](https://transcriber.works) runs from this repository. Ideas and bugs are welcome in the [issues](https://github.com/jpp-works/open-transcriber/issues), but there is no promise of replies, deadlines or security updates. Read [Before real use](#before-real-use).
 
 The interface comes in Portuguese and English. The sample meetings are in Portuguese.
 
@@ -33,7 +33,7 @@ You need [Node.js 22](https://nodejs.org), [pnpm 9](https://pnpm.io/installation
 1. Download the code and install the dependencies. Copy `.env.example` first: the installation needs it.
 
    ```bash
-   git clone https://github.com/jpp910/open-transcriber.git
+   git clone https://github.com/jpp-works/open-transcriber.git
    cd open-transcriber
    cp .env.example .env
    pnpm install
@@ -116,7 +116,7 @@ It was developed with the help of Claude, by Anthropic.
 
 ## Feedback
 
-Have you tried it or copied it? Would you have done something differently? [Open an issue](https://github.com/jpp910/open-transcriber/issues): this project is also a way of learning, and other people's experience helps. Portuguese and English are both fine. Issues are public, so please leave out passwords, real meetings and real people's data.
+Have you tried it or copied it? Would you have done something differently? [Open an issue](https://github.com/jpp-works/open-transcriber/issues): this project is also a way of learning, and other people's experience helps. Portuguese and English are both fine. Issues are public, so please leave out passwords, real meetings and real people's data.
 
 ## Licence
 
