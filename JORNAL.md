@@ -34,3 +34,9 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 - O que mudou e porquê: a conta passou a chamar-se `jpp-works` e a demo antiga já não abre. Os links do README usam o nome novo.
 - PR: https://github.com/jpp-works/open-transcriber/pull/5 · juntado em 2026-12-29.
 - Pendente: passar a mudança para o ramo `demo` e corrigir lá o endereço em `docs/DEMO.md`.
+
+### 2026-12-29 · 🟢 Ajuste · Nome novo da conta no ramo da demo
+
+- O que mudou e porquê: o ramo `demo` recebeu a mudança do `main` e o endereço em `docs/DEMO.md` usa o nome novo. A demo em si não muda.
+- PR: https://github.com/jpp-works/open-transcriber/pull/6 · à espera do "podes juntar".
+- Pendente: nada.
