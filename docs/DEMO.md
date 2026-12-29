@@ -33,7 +33,7 @@ With `DEMO_BROWSERS=all`, the main journey also runs in Firefox and WebKit (this
 
 ## Publishing
 
-`.github/workflows/demo.yml` tests each pull request into `demo` and, on each push to it, tests and publishes at https://jpp910.github.io/open-transcriber/.
+`.github/workflows/demo.yml` tests each pull request into `demo` and, on each push to it, tests and publishes at https://jpp-works.github.io/open-transcriber/.
 
 To bring in the changes made to the app since then, open a pull request from `main` into `demo`. Never the other way round.
 
