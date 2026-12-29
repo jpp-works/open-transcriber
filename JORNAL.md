@@ -22,3 +22,9 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 - O que mudou e porquê: o link «Try the demo» do README passa a abrir a demo no GitHub Pages, que corre só no browser de quem visita. O site e a página de demo dele não mudam. A demo está explicada no ramo `demo`, em `docs/DEMO.md`.
 - PR: https://github.com/jpp910/open-transcriber/pull/4 · juntado em 2026-12-28.
 - Pendente: nada.
+
+### 2026-12-29 · 🟢 Ajuste · Nome novo da conta do GitHub
+
+- O que mudou e porquê: a conta passou a chamar-se `jpp-works` e a demo antiga já não abre. Os links do README usam o nome novo.
+- PR: https://github.com/jpp-works/open-transcriber/pull/5 · à espera do "podes juntar".
+- Pendente: passar a mudança para o ramo `demo` e corrigir lá o endereço em `docs/DEMO.md`.
