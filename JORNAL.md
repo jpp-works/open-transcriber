@@ -50,5 +50,5 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 ### 2026-12-29 · 🟡 Normal · A demo passa a funcionar no telemóvel
 
 - O que mudou e porquê: a demo pública tinha sido feita antes da versão de telemóvel e não cabia no ecrã. Recebeu a versão atual da app. O botão «Recomeçar», que no telemóvel desaparecia, está agora na barra de cima. Há testes de telemóvel próprios da demo, em Chrome e no motor do Safari. O README deixa de dizer que a demo é só para computador.
-- PR: https://github.com/jpp-works/open-transcriber/pull/8 (demo) e https://github.com/jpp-works/open-transcriber/pull/9 (README) · à espera do "podes juntar".
+- PR: https://github.com/jpp-works/open-transcriber/pull/8 (demo) e https://github.com/jpp-works/open-transcriber/pull/9 (README) · juntados em 2026-12-29.
 - Pendente: confirmar num iPhone a sério os botões «Seguinte» e «Saltar» da visita guiada, o teclado aberto e o telemóvel deitado.
