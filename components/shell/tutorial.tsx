@@ -170,6 +170,11 @@ export function Tutorial({
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const overlay = getComputedStyle(document.documentElement).getPropertyValue("--overlay");
+      // On a phone, tasks are not dragged.
+      const description =
+        step.key === "tasks-board" && window.matchMedia("(width < 48rem)").matches
+          ? t("phone.tasks-board")
+          : t(`steps.${step.key}.description`);
       const isLast = at === steps.length - 1;
       const tour = driver({
         animate: !reduce,
@@ -212,7 +217,7 @@ export function Tutorial({
             element,
             popover: {
               title: t(`steps.${step.key}.title`),
-              description: t(`steps.${step.key}.description`),
+              description,
               side: step.side,
             },
           },

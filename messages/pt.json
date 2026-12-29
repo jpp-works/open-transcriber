@@ -1382,6 +1382,8 @@
     "today": "Hoje",
     "tomorrow": "Amanhã",
     "hintEdit": "Arrasta um cartão para mudar o estado, ou abre a tarefa e muda o Estado.",
+    "hintPhone": "Abre uma tarefa para mudar o Estado.",
+    "columnLabel": "Coluna",
     "hintUser": "Só podes mover e alterar as tuas tarefas.",
     "panel": {
       "newTitle": "Nova tarefa",
@@ -1457,6 +1459,9 @@
     "done": "Concluir",
     "skip": "Saltar",
     "progress": "{current} de {total}",
+    "phone": {
+      "tasks-board": "As tarefas que saem das reuniões, com responsável e prazo. Abre uma tarefa para mudar o Estado."
+    },
     "steps": {
       "agenda-send": {
         "title": "Enviar o assistente",

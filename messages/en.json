@@ -1382,6 +1382,8 @@
     "today": "Today",
     "tomorrow": "Tomorrow",
     "hintEdit": "Drag a card to change its status, or open the task and change Status.",
+    "hintPhone": "Open a task to change its Status.",
+    "columnLabel": "Column",
     "hintUser": "You can only move and change your own tasks.",
     "panel": {
       "newTitle": "New task",
@@ -1457,6 +1459,9 @@
     "done": "Finish",
     "skip": "Skip",
     "progress": "{current} of {total}",
+    "phone": {
+      "tasks-board": "Tasks that come out of meetings, with owner and due date. Open a task to change its Status."
+    },
     "steps": {
       "agenda-send": {
         "title": "Send the assistant",
