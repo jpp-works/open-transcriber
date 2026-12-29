@@ -17,6 +17,7 @@ import {
 import { useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { IsoDate } from "@/lib/dates";
+import { usePhone } from "@/lib/use-phone";
 import { dueState, formatDueDay, formatShortDate } from "@/lib/format/dates";
 import { cn } from "@/lib/utils";
 import { setTaskStatusAction } from "@/server/actions/tasks";
@@ -26,7 +27,8 @@ import { ZoneKicker } from "@/components/common/zone-kicker";
 
 // Tasks › board: To do · In progress · Done, with views, search and filters in the URL (?vista=,
 // q=, projeto=, pessoa=). Drag a card to another column (or open the task and change its Status, by
-// keyboard). "Done" keeps the 3 most recent and "Show more".
+// keyboard). "Done" keeps the 3 most recent and "Show more". On a phone, one column at a time and no
+// dragging: the status changes in the open task.
 
 type Status = BoardTask["status"];
 const COLUMNS: Status[] = ["TODO", "DOING", "DONE"];
@@ -79,6 +81,9 @@ export function TaskBoard({
   const [dragId, setDragId] = useState<string | null>(null);
   const [over, setOver] = useState<Status | null>(null);
   const [showAllDone, setShowAllDone] = useState(false);
+  const phone = usePhone();
+  /** The column on screen, on a phone. */
+  const [column, setColumn] = useState<Status>("TODO");
 
   // The most recent filters (changing a filter and typing right after must not lose the filter,
   // even before the page comes back from the server).
@@ -133,7 +138,7 @@ export function TaskBoard({
         </div>
         <Button
           type="button"
-          className="h-10 gap-2 px-4"
+          className="h-10 gap-2 px-4 max-md:h-12 max-md:w-full max-md:text-[15px]"
           onClick={() => setPanel({ open: true, task: null })}
         >
           <Plus aria-hidden className="size-4" strokeWidth={1.5} />
@@ -148,12 +153,13 @@ export function TaskBoard({
             value={params.view}
             options={views.map((v) => ({ value: v, label: t(`views.${v}`) }))}
             onChange={(view) => go({ view, person: "" })}
+            className="max-md:flex max-md:w-full"
           />
         ) : (
-          <span />
+          <span className="max-md:hidden" />
         )}
-        <div className="flex flex-wrap gap-2">
-          <div className="flex h-10 w-[220px] items-center gap-2 rounded-md border border-input bg-card px-3 focus-within:ring-3 focus-within:ring-ring/30">
+        <div className="flex flex-wrap gap-2 max-md:w-full">
+          <div className="flex h-10 w-[220px] max-md:h-11 max-md:w-full items-center gap-2 rounded-md border border-input bg-card px-3 focus-within:ring-3 focus-within:ring-ring/30">
             <Search aria-hidden className="size-4 text-muted-foreground" strokeWidth={1.5} />
             <input
               type="search"
@@ -169,7 +175,10 @@ export function TaskBoard({
               value={params.person || "all"}
               onValueChange={(v) => go({ person: v === "all" ? "" : v })}
             >
-              <SelectTrigger aria-label={t("allPeople")} className="h-10 w-48 bg-card">
+              <SelectTrigger
+                aria-label={t("allPeople")}
+                className="h-10 w-48 bg-card max-md:h-11 max-md:w-auto max-md:min-w-0 max-md:flex-1"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -186,7 +195,10 @@ export function TaskBoard({
             value={params.project || "all"}
             onValueChange={(v) => go({ project: v === "all" ? "" : v })}
           >
-            <SelectTrigger aria-label={t("project")} className="h-10 w-56 bg-card">
+            <SelectTrigger
+              aria-label={t("project")}
+              className="h-10 w-56 bg-card max-md:h-11 max-md:w-auto max-md:min-w-0 max-md:flex-1"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -202,7 +214,21 @@ export function TaskBoard({
         </div>
       </div>
 
-      <div data-tour="tasks-board" className="grid grid-cols-3 items-start gap-4">
+      <SegmentedControl<Status>
+        label={t("columnLabel")}
+        value={column}
+        options={COLUMNS.map((status) => ({
+          value: status,
+          label: `${t(`columns.${status}`)} · ${moved.filter((x) => x.status === status).length}`,
+        }))}
+        onChange={setColumn}
+        className="flex w-full md:hidden"
+      />
+
+      <div
+        data-tour="tasks-board"
+        className="grid grid-cols-3 items-start gap-4 max-md:-mt-1 max-md:grid-cols-1"
+      >
         {COLUMNS.map((status) => {
           let items = moved.filter((x) => x.status === status);
           // In "Done", most recent first; only the first 3 until "Show more".
@@ -229,11 +255,12 @@ export function TaskBoard({
               className={cn(
                 "flex min-h-[120px] flex-col gap-2 rounded-lg bg-muted p-3 transition-shadow",
                 over === status && "ring-2 ring-primary/40 ring-inset",
+                status !== column && "max-md:hidden",
               )}
             >
               <h2
                 id={`col-${status}`}
-                className="flex items-center justify-between px-1 py-1 text-sm font-semibold"
+                className="flex items-center justify-between px-1 py-1 text-sm font-semibold max-md:sr-only"
               >
                 <span className="inline-flex items-center gap-2">
                   <span
@@ -258,6 +285,7 @@ export function TaskBoard({
                   today={today}
                   timeZone={timeZone}
                   dragging={dragId === task.id}
+                  canDrag={task.canUpdate && !phone}
                   onDragStart={() => setDragId(task.id)}
                   onDragEnd={() => {
                     setDragId(null);
@@ -286,7 +314,17 @@ export function TaskBoard({
       </div>
 
       <p className="text-[13px] text-muted-foreground">
-        {role === "USER" ? t("hintUser") : t("hintEdit")}
+        {role === "USER" ? (
+          <>
+            <span className="max-md:hidden">{t("hintUser")}</span>
+            <span className="md:hidden">{t("hintUserPhone")}</span>
+          </>
+        ) : (
+          <>
+            <span className="max-md:hidden">{t("hintEdit")}</span>
+            <span className="md:hidden">{t("hintPhone")}</span>
+          </>
+        )}
       </p>
 
       <TaskPanel
@@ -307,6 +345,7 @@ function TaskCard({
   today,
   timeZone,
   dragging,
+  canDrag,
   onDragStart,
   onDragEnd,
   onOpen,
@@ -315,6 +354,7 @@ function TaskCard({
   today: IsoDate;
   timeZone: string;
   dragging: boolean;
+  canDrag: boolean;
   onDragStart: () => void;
   onDragEnd: () => void;
   onOpen: () => void;
@@ -336,7 +376,7 @@ function TaskCard({
   return (
     <article
       data-testid="task-card"
-      draggable={task.canUpdate}
+      draggable={canDrag}
       onDragStart={(event) => {
         event.dataTransfer.setData("text/plain", task.id);
         event.dataTransfer.effectAllowed = "move";
@@ -345,7 +385,7 @@ function TaskCard({
       onDragEnd={onDragEnd}
       className={cn(
         "flex flex-col rounded-md border bg-card shadow-xs transition-opacity",
-        task.canUpdate && "cursor-grab active:cursor-grabbing",
+        canDrag && "cursor-grab active:cursor-grabbing",
         dragging && "opacity-50",
       )}
     >
@@ -377,7 +417,7 @@ function TaskCard({
           </span>
         </span>
       </button>
-      <div className="mx-3 flex items-center justify-between gap-2 border-t py-2.5">
+      <div className="mx-3 flex items-center justify-between gap-2 border-t py-2.5 max-lg:flex-wrap max-lg:whitespace-nowrap">
         <span className="inline-flex items-center gap-2">
           <span title={task.owner.name}>
             <Avatar
@@ -392,7 +432,7 @@ function TaskCard({
         </span>
         <span
           className={cn(
-            "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs",
+            "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs max-lg:ml-auto",
             state === "overdue"
               ? "bg-destructive/10 font-medium text-destructive"
               : state === "today" || state === "tomorrow"

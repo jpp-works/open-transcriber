@@ -115,8 +115,8 @@ export function PersonalPanel({
 
   const { content } = personal;
   return (
-    <div className="flex flex-col gap-6 p-6">
-      <div className="flex items-center justify-between gap-4">
+    <div className="flex flex-col gap-6 p-6 max-md:p-4">
+      <div className="flex items-center justify-between gap-4 max-md:flex-wrap max-md:gap-y-2">
         <span className="text-xs text-muted-foreground">
           {t("meta", {
             when: formatStamp(new Date(personal.createdAt), locale, new Date(), timeZone),

@@ -66,7 +66,8 @@ export function tourSteps(
   const last: TourPath = role === "ADMIN" ? "/management" : "/tasks";
   return [
     tour("agenda-send", "/calendar", "bottom"),
-    tour("agenda-active", "/calendar", "left"),
+    // On a phone the panel only exists while there are assistants.
+    { ...tour("agenda-active", "/calendar", "left"), fallback: '[data-tour="agenda-send"]' },
     tour("agenda-grid", "/calendar", "top"),
     ...meetingSteps(hasMeeting),
     tour("history-search", "/history", "bottom"),

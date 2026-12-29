@@ -154,7 +154,12 @@ export function Toaster() {
         visibleToasts={3}
         duration={4500}
         gap={8}
-        offset={24}
+        // Above the tabs, which on a phone sit at the bottom of the screen.
+        offset={{
+          right: "max(24px, env(safe-area-inset-right))",
+          bottom: "calc(24px + var(--tab-bar))",
+        }}
+        mobileOffset={{ left: 16, right: 16, bottom: "calc(16px + var(--tab-bar))" }}
         containerAriaLabel={t("region")}
         style={{ "--width": "360px" } as React.CSSProperties}
       />

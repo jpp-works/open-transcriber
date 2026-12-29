@@ -44,7 +44,7 @@ export function clock(ms: number) {
 
 const EDIT_FORM = "summary-edit";
 
-/** What to show to the right of the tabs, in Summary. */
+/** What to show to the right of the tabs, in Summary (on a phone, in a line below them). */
 export function SummaryToolbar({
   current,
   versionsCount,
@@ -71,12 +71,17 @@ export function SummaryToolbar({
 
   if (editing) {
     return (
-      <div className="flex items-center gap-2 py-2">
-        <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+      <div className="flex items-center gap-2 py-2 max-md:w-full max-md:flex-wrap max-md:justify-end max-md:gap-1 max-md:border-t">
+        <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-medium text-primary max-md:w-full">
           <PenLine aria-hidden className="size-3.5" strokeWidth={1.5} />
           {t("summaryHeader.editing")}
         </span>
-        <Button type="button" variant="ghost" className="h-8 px-3" onClick={onCancel}>
+        <Button
+          type="button"
+          variant="ghost"
+          className="h-8 px-3 max-md:h-9 max-md:px-2"
+          onClick={onCancel}
+        >
           {t("summaryHeader.cancel")}
         </Button>
         <SubmitButton
@@ -92,7 +97,7 @@ export function SummaryToolbar({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2 max-md:w-full max-md:border-t">
       <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
         {current.author ? (
           <>
@@ -112,7 +117,7 @@ export function SummaryToolbar({
       <Button
         type="button"
         variant="outline"
-        className="h-8 gap-1.5 px-2.5 text-[13px]"
+        className="h-8 gap-1.5 px-2.5 text-[13px] max-md:h-9"
         onClick={onVersions}
       >
         <History aria-hidden className="size-3.5" strokeWidth={1.5} />
@@ -122,7 +127,7 @@ export function SummaryToolbar({
         <Button
           type="button"
           variant="outline"
-          className="h-8 gap-1.5 px-2.5 text-[13px]"
+          className="h-8 gap-1.5 px-2.5 text-[13px] max-md:h-9"
           onClick={onEdit}
         >
           <PenLine aria-hidden className="size-3.5" strokeWidth={1.5} />
@@ -157,7 +162,7 @@ export function SummaryRead({
   const locale = useLocale() as AppLocale;
 
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="flex flex-col gap-6 p-6 max-md:p-4">
       {banner}
       {version.paragraphs.length > 0 ? (
         <div className="flex flex-col gap-3">
@@ -207,7 +212,7 @@ export function SummaryRead({
                             type="button"
                             onClick={() => onOpenAt(decision.startMs!)}
                             aria-label={t("goTs", { ts: clock(decision.startMs) })}
-                            className="rounded-sm font-mono text-xs text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/30"
+                            className="relative rounded-sm font-mono text-xs text-primary outline-none after:absolute after:-inset-x-2 after:-inset-y-2.5 md:after:hidden hover:underline focus-visible:ring-3 focus-visible:ring-ring/30"
                           >
                             {clock(decision.startMs)}
                           </button>
@@ -575,7 +580,7 @@ export function SummaryEditor({
   };
 
   return (
-    <form id={EDIT_FORM} onSubmit={save} className="flex flex-col gap-6 p-6">
+    <form id={EDIT_FORM} onSubmit={save} className="flex flex-col gap-6 p-6 max-md:p-4">
       <label htmlFor="summary-text" className="sr-only">
         {t("editor.label")}
       </label>

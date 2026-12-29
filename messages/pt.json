@@ -821,7 +821,9 @@
       "label": "Enviar assistente para uma reunião agora",
       "placeholder": "https://teams.microsoft.com/l/meetup-join/…",
       "submit": "Enviar assistente",
-      "sending": "A enviar…"
+      "sending": "A enviar…",
+      "open": "Enviar assistente por link",
+      "close": "Fechar"
     },
     "project": {
       "label": "Projeto",
@@ -935,6 +937,8 @@
       "open": "Abrir a reunião",
       "cancel": "Cancelar assistente",
       "noLink": "Sem link de reunião",
+      "days": "Dias da semana",
+      "emptyDay": "Sem reuniões neste dia.",
       "confirm": {
         "title": "Cancelar o assistente de «{meeting}»?",
         "description": "O assistente não entra nesta reunião. Podes voltar a enviá-lo a partir da Agenda.",
@@ -1378,7 +1382,10 @@
     "today": "Hoje",
     "tomorrow": "Amanhã",
     "hintEdit": "Arrasta um cartão para mudar o estado, ou abre a tarefa e muda o Estado.",
+    "hintPhone": "Abre uma tarefa para mudar o Estado.",
+    "columnLabel": "Coluna",
     "hintUser": "Só podes mover e alterar as tuas tarefas.",
+    "hintUserPhone": "Só podes alterar as tuas tarefas. Abre uma para mudar o Estado.",
     "panel": {
       "newTitle": "Nova tarefa",
       "editTitle": "Tarefa",
@@ -1453,6 +1460,10 @@
     "done": "Concluir",
     "skip": "Saltar",
     "progress": "{current} de {total}",
+    "phone": {
+      "agenda-active": "Quando envias o assistente, aparece por baixo deste botão em que reuniões está: em sala de espera, a gravar ou a processar. Aceita-o na reunião para começar a gravar.",
+      "tasks-board": "As tarefas que saem das reuniões, com responsável e prazo. Abre uma tarefa para mudar o Estado."
+    },
     "steps": {
       "agenda-send": {
         "title": "Enviar o assistente",

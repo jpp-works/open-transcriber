@@ -43,7 +43,7 @@ export function AssistantTab({
   aside: React.ReactNode;
 }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,588px)] items-start gap-6">
+    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,588px)] items-start gap-6 max-lg:grid-cols-1">
       <div className="flex min-w-0 flex-col gap-6">
         <BotCard initial={bot} />
         <SummaryCard initial={summary} />

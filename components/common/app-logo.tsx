@@ -36,7 +36,7 @@ export function AppMark({
 
 export function AppLogo({ name, size = "bar" }: { name: string; size?: "auth" | "bar" }) {
   return (
-    <span className="inline-flex items-center gap-3">
+    <span className="inline-flex shrink-0 items-center gap-3">
       <AppMark size={size} />
       <span
         className={cn(

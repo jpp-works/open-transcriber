@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { BookOpen, Pencil, Plus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SubmitButton } from "@/components/auth/auth-card";
@@ -24,7 +24,8 @@ import { ProjectSheet } from "./project-sheet";
 
 // Admin › Projects: the list with search and "New project" on the left; on the right the chosen
 // project, with its PMs and team. Changes to PMs and team only apply on "Save changes". Only a PM
-// or admin can be PM; each person is either PM or on the team.
+// or admin can be PM; each person is either PM or on the team. Narrower than 1024 px the project goes
+// below the list, and choosing one scrolls to it.
 
 type Team = { pmIds: string[]; memberIds: string[] };
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
@@ -56,16 +57,33 @@ export function ProjectsTab({
     (p) => !q || `${p.code} ${p.name} ${p.client ?? ""}`.toLocaleLowerCase().includes(q),
   );
 
-  const select = (id: string) =>
+  const detail = useRef<HTMLDivElement>(null);
+  /** The chosen project, until its details are on screen. */
+  const chosen = useRef<string | null>(null);
+  const showDetail = () => {
+    chosen.current = null;
+    if (!window.matchMedia("(width < 64rem)").matches) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    detail.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  };
+  const projectId = project?.id;
+  useEffect(() => {
+    if (projectId && chosen.current === projectId) showDetail();
+  }, [projectId]);
+
+  const select = (id: string) => {
+    chosen.current = id;
+    if (id === projectId) return showDetail();
     router.replace(
       { pathname: "/management", query: { separador: "projetos", projeto: id } },
       {
         scroll: false,
       },
     );
+  };
 
   return (
-    <div className="grid grid-cols-[minmax(280px,340px)_1fr] items-start gap-6">
+    <div className="grid grid-cols-[minmax(280px,340px)_1fr] items-start gap-6 max-lg:grid-cols-1">
       <section
         aria-label={t("listLabel")}
         className="overflow-hidden rounded-lg border bg-card shadow-card"
@@ -128,14 +146,16 @@ export function ProjectsTab({
       </section>
 
       {project && (
-        <ProjectDetail
-          // Another project starts with no unsaved changes.
-          key={project.id}
-          project={project}
-          people={people}
-          timeZone={timeZone}
-          onEdit={() => setForm(project)}
-        />
+        <div ref={detail} className="min-w-0 scroll-mt-4">
+          <ProjectDetail
+            // Another project starts with no unsaved changes.
+            key={project.id}
+            project={project}
+            people={people}
+            timeZone={timeZone}
+            onEdit={() => setForm(project)}
+          />
+        </div>
       )}
 
       <ProjectSheet
@@ -195,27 +215,32 @@ function ProjectDetail({
         aria-label={t("details")}
         className="flex flex-col gap-4 rounded-lg border bg-card shadow-card p-5"
       >
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-start justify-between gap-4 max-md:flex-col">
           <div>
             <div className="font-mono text-xs text-muted-foreground">{project.code}</div>
             <h2 className="text-lg font-semibold">{project.name}</h2>
             {project.client && <div className="text-muted-foreground">{project.client}</div>}
           </div>
-          <div className="flex items-start gap-6">
-            <div className="text-right">
+          <div className="flex items-start gap-6 max-md:w-full max-md:flex-wrap max-md:items-center max-md:gap-2">
+            <div className="text-right max-md:flex max-md:w-full max-md:items-baseline max-md:gap-2">
               <div className="text-xs text-muted-foreground">{t("meetings")}</div>
               <div className="font-mono text-lg font-medium tabular-nums">{project.meetings}</div>
             </div>
             <Button
               type="button"
               variant="outline"
-              className="h-8 gap-1.5 px-3"
+              className="h-8 gap-1.5 px-3 max-md:h-10"
               onClick={() => setContextOpen(true)}
             >
               <BookOpen aria-hidden className="size-3.5" strokeWidth={1.5} />
               {t("context")}
             </Button>
-            <Button type="button" variant="outline" className="h-8 gap-1.5 px-3" onClick={onEdit}>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-8 gap-1.5 px-3 max-md:h-10"
+              onClick={onEdit}
+            >
               <Pencil aria-hidden className="size-3.5" strokeWidth={1.5} />
               {t("edit")}
             </Button>
@@ -257,7 +282,7 @@ function ProjectDetail({
         aria-label={t("team")}
         className="overflow-hidden rounded-lg border bg-card shadow-card"
       >
-        <div className="flex items-start justify-between gap-4 border-b px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b px-5 py-4 max-md:flex-col max-md:gap-3">
           <div>
             <h3 className="font-semibold">{t("team")}</h3>
             <div className="text-[13px] text-muted-foreground">{t("teamHelp")}</div>
@@ -303,7 +328,7 @@ function ProjectDetail({
         )}
       </section>
 
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex items-center justify-end gap-3 max-md:flex-wrap">
         {dirty && (
           <>
             <span className="text-[13px] text-muted-foreground">{t("unsaved")}</span>
@@ -351,7 +376,7 @@ function AddPerson({
 }) {
   return (
     <Select value="" onValueChange={onAdd} disabled={options.length === 0}>
-      <SelectTrigger aria-label={label} className="h-8 w-auto gap-1.5">
+      <SelectTrigger aria-label={label} className="h-8 w-auto gap-1.5 max-md:h-10">
         <SelectValue placeholder={`+ ${label}`} />
       </SelectTrigger>
       <SelectContent>

@@ -170,12 +170,15 @@ export function HistoryView({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-2">
+        <div className="flex gap-2 max-md:w-full max-md:flex-wrap">
           <Select
             value={params.project || "all"}
             onValueChange={(v) => go({ project: v === "all" ? "" : v })}
           >
-            <SelectTrigger aria-label={t("allProjects")} className="h-9 w-60 bg-card">
+            <SelectTrigger
+              aria-label={t("allProjects")}
+              className="h-9 w-60 bg-card max-md:h-11 max-md:w-auto max-md:min-w-0 max-md:flex-1"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -192,7 +195,7 @@ export function HistoryView({
             <Button
               type="button"
               variant="outline"
-              className="h-9 gap-1.5 bg-card px-3"
+              className="h-9 gap-1.5 bg-card px-3 max-md:order-last max-md:h-11 max-md:w-full"
               onClick={() => setContextOpen(true)}
             >
               <BookOpen aria-hidden className="size-3.5" strokeWidth={1.5} />
@@ -203,7 +206,10 @@ export function HistoryView({
             value={params.period}
             onValueChange={(v) => go({ period: v as HistoryParams["period"] })}
           >
-            <SelectTrigger aria-label={t("period")} className="h-9 w-40 bg-card">
+            <SelectTrigger
+              aria-label={t("period")}
+              className="h-9 w-40 bg-card max-md:h-11 max-md:w-auto max-md:min-w-0 max-md:flex-1"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -222,6 +228,7 @@ export function HistoryView({
             { value: "partilhadas", label: t("shared") },
           ]}
           onChange={(whose) => go({ whose })}
+          className="max-md:flex max-md:w-full"
         />
       </div>
 
@@ -306,7 +313,7 @@ function Days({
         <section key={group.key} aria-label={group.label}>
           <div
             className={cn(
-              "flex items-center justify-between bg-muted/50 px-5 py-2.5 text-[13px]",
+              "flex items-center justify-between bg-muted/50 px-5 py-2.5 text-[13px] max-md:px-4",
               i > 0 && "border-t",
             )}
           >
@@ -350,7 +357,7 @@ function MeetingRow({
       <Link
         href={{ pathname: "/meetings/[id]", params: { id: meeting.id } }}
         data-testid="history-meeting"
-        className="grid grid-cols-[80px_minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 outline-none hover:bg-accent/40 focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset"
+        className="grid grid-cols-[80px_minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 outline-none max-md:grid-cols-[52px_minmax(0,1fr)] max-md:items-start max-md:gap-x-3 max-md:gap-y-1.5 max-md:px-4 max-md:py-3.5 hover:bg-accent/40 focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset"
       >
         <span className="flex flex-col">
           <span className="font-mono text-[13px]">{formatTime(at, locale, timeZone)}</span>
@@ -363,22 +370,28 @@ function MeetingRow({
           </span>
         </span>
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="truncate font-medium">{meeting.title}</span>
+          <span className="truncate font-medium max-md:break-words max-md:whitespace-normal">
+            {meeting.title}
+          </span>
           <span className="flex flex-wrap items-center gap-x-1.5 text-[13px] text-muted-foreground">
             {meta.join(" · ")}
-            <span aria-hidden>·</span>
+            <span aria-hidden className="max-md:hidden">
+              ·
+            </span>
             {meeting.project ? (
-              <span>
+              <span className="max-md:w-full">
                 <span className="font-mono text-xs">{meeting.project.code}</span>{" "}
                 {meeting.project.name}
               </span>
             ) : (
-              <span>{t("noProject")}</span>
+              <span className="max-md:w-full">{t("noProject")}</span>
             )}
             {meeting.sharedBy && (
               <>
-                <span aria-hidden>·</span>
-                <span>{t("sharedBy", { name: meeting.sharedBy })}</span>
+                <span aria-hidden className="max-md:hidden">
+                  ·
+                </span>
+                <span className="max-md:w-full">{t("sharedBy", { name: meeting.sharedBy })}</span>
               </>
             )}
           </span>
@@ -388,7 +401,7 @@ function MeetingRow({
             </span>
           )}
         </span>
-        <span className="flex items-center gap-4 text-[13px]">
+        <span className="flex items-center gap-4 text-[13px] max-md:col-start-2 max-md:flex-wrap max-md:gap-y-1">
           {meeting.tasks && (
             <span className="text-muted-foreground">
               {t("tasksOpen", { open: meeting.tasks.open, total: meeting.tasks.total })}
@@ -435,7 +448,7 @@ function Results({
           key={r.id}
           data-testid="history-result"
           aria-label={r.title}
-          className={cn("flex flex-col gap-3 px-5 py-4", i > 0 && "border-t")}
+          className={cn("flex flex-col gap-3 px-5 py-4 max-md:px-4", i > 0 && "border-t")}
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <Link
@@ -449,7 +462,7 @@ function Results({
               {r.project ? r.project.name : t("noProject")}
             </span>
           </div>
-          <ul className="flex flex-col gap-2.5 pl-4">
+          <ul className="flex flex-col gap-2.5 pl-4 max-md:pl-0">
             {r.hits.slice(0, MAX_HITS).map((hit, k) => (
               <HitRow key={k} meetingId={r.id} hit={hit} query={query} />
             ))}
@@ -457,7 +470,7 @@ function Results({
           {r.hits.length > MAX_HITS && (
             <Link
               href={{ pathname: "/meetings/[id]", params: { id: r.id } }}
-              className="pl-4 text-[13px] font-medium text-primary hover:underline"
+              className="pl-4 text-[13px] font-medium text-primary hover:underline max-md:pl-0"
             >
               {t("more", { count: r.hits.length - MAX_HITS })}
             </Link>

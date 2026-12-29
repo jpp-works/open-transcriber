@@ -70,6 +70,8 @@ function writeStep(index: number | null) {
 const visible = (selector: string) =>
   [...document.querySelectorAll(selector)].find((el) => (el as HTMLElement).offsetParent !== null);
 
+const onPhone = () => window.matchMedia("(width < 48rem)").matches;
+
 /**
  * Waits for the element to appear: up to 1.5 s with the screen ready and, while there are
  * skeletons (screen still loading), up to 10 s. On a screen just opened it always waits up to 10
@@ -156,7 +158,10 @@ export function Tutorial({
           navigate(step);
           return;
         }
+        // On a phone the assistants panel is hidden while empty: no point in waiting for it.
+        const empty = step.key === "agenda-active" && onPhone() && !visible(step.selector);
         element =
+          (empty && step.fallback ? visible(step.fallback) : null) ??
           (await findElement(step.selector, arriving && target === index)) ??
           (step.fallback ? (visible(step.fallback) ?? null) : null);
         if (readStep() !== target) return; // skipped or moved to another step meanwhile
@@ -170,6 +175,14 @@ export function Tutorial({
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const overlay = getComputedStyle(document.documentElement).getPropertyValue("--overlay");
+      // On a phone, tasks are not dragged, and with no assistants yet it is the button that is
+      // highlighted, not their panel.
+      const description =
+        onPhone() &&
+        (step.key === "tasks-board" ||
+          (step.key === "agenda-active" && !element.matches(step.selector)))
+          ? t(`phone.${step.key}`)
+          : t(`steps.${step.key}.description`);
       const isLast = at === steps.length - 1;
       const tour = driver({
         animate: !reduce,
@@ -212,7 +225,7 @@ export function Tutorial({
             element,
             popover: {
               title: t(`steps.${step.key}.title`),
-              description: t(`steps.${step.key}.description`),
+              description,
               side: step.side,
             },
           },

@@ -150,7 +150,7 @@ function TaskForm({
             {error("text") && <span className="text-xs text-destructive">{error("text")}</span>}
           </div>
 
-          <div className="grid grid-cols-[minmax(0,1fr)_160px] gap-3">
+          <div className="grid grid-cols-[minmax(0,1fr)_160px] gap-3 max-[23rem]:grid-cols-1">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="task-owner">{t("owner")}</Label>
               {anyone ? (
