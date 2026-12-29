@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { Bot, CircleAlert } from "lucide-react";
+import { Bot, CircleAlert, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { flushSync } from "react-dom";
 import { useRouter } from "@/i18n/navigation";
 import { SubmitButton } from "@/components/auth/auth-card";
 import { showToast } from "@/components/shell/toaster";
@@ -64,6 +65,9 @@ export function AssistantsArea({
   const [projectId, setProjectId] = useState("");
   const [invalid, setInvalid] = useState(false);
   const [sending, startSending] = useTransition();
+  // On a phone the fields open from a button.
+  const [formOpen, setFormOpen] = useState(false);
+  const linkRef = useRef<HTMLInputElement>(null);
   const previous = useRef(new Map(initial.map((m) => [m.id, m.status])));
 
   const refresh = useCallback(async () => {
@@ -132,6 +136,7 @@ export function AssistantsArea({
       setInvalid(false);
       setLink("");
       setProjectId("");
+      setFormOpen(false);
       showToast(
         "success",
         t("toasts.sent.title"),
@@ -144,63 +149,95 @@ export function AssistantsArea({
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 max-md:w-full">
           <div>
             <ZoneKicker zone="agenda" />
             <h1 className="text-display">{title}</h1>
           </div>
           {toolbar}
         </div>
-        <form
-          onSubmit={send}
-          noValidate
-          data-tour="agenda-send"
-          className="grid w-full max-w-[680px] grid-cols-[minmax(0,1fr)_200px_auto] gap-x-2 gap-y-1.5"
-        >
-          <label htmlFor="meeting-link" className="text-[13px] text-muted-foreground">
-            {t("send.label")}
-          </label>
-          <label htmlFor="meeting-project" className="col-span-2 text-[13px] text-muted-foreground">
-            {t("project.label")}
-          </label>
-          <Input
-            id="meeting-link"
-            type="url"
-            inputMode="url"
-            autoComplete="off"
-            value={link}
-            placeholder={t("send.placeholder")}
-            aria-invalid={invalid}
-            onChange={(e) => {
-              setLink(e.target.value);
-              setInvalid(false);
+        <div data-tour="agenda-send" className="w-full max-w-[680px] max-md:max-w-none">
+          <Button
+            type="button"
+            variant={formOpen ? "outline" : "default"}
+            aria-expanded={formOpen}
+            aria-controls="send-form"
+            className="h-12 w-full gap-2 text-[15px] md:hidden"
+            onClick={() => {
+              // The fields must be on screen before they can take the focus.
+              flushSync(() => setFormOpen(!formOpen));
+              if (!formOpen) linkRef.current?.focus();
             }}
-            className="h-10"
-          />
-          <ProjectSelect
-            id="meeting-project"
-            value={projectId}
-            options={projects}
-            disabled={sending}
-            className="h-10 bg-card"
-            onChange={setProjectId}
-          />
-          <SubmitButton
-            pending={sending}
-            pendingLabel={t("send.sending")}
-            className="h-10 w-auto gap-2 px-4"
           >
-            <Bot aria-hidden className="size-4" strokeWidth={1.5} />
-            {t("send.submit")}
-          </SubmitButton>
-          {/* No width of its own: the notice text must not widen the button's column. */}
-          <div className="col-span-2 col-start-2 min-h-4 w-0 min-w-full">
-            <ProjectHelp id="meeting-project" value={projectId} sharing={projects.sharing} />
-          </div>
-        </form>
+            {formOpen ? (
+              <X aria-hidden className="size-4" strokeWidth={1.5} />
+            ) : (
+              <Bot aria-hidden className="size-4" strokeWidth={1.5} />
+            )}
+            {formOpen ? t("send.close") : t("send.open")}
+          </Button>
+          <form
+            id="send-form"
+            onSubmit={send}
+            noValidate
+            className={cn(
+              "grid w-full grid-cols-[minmax(0,1fr)_200px_auto] gap-x-2 gap-y-1.5 max-md:mt-3 max-md:grid-cols-1 max-md:rounded-lg max-md:border max-md:bg-card max-md:p-4 max-md:shadow-card",
+              !formOpen && "max-md:hidden",
+            )}
+          >
+            <label
+              htmlFor="meeting-link"
+              className="text-[13px] text-muted-foreground max-md:order-1"
+            >
+              {t("send.label")}
+            </label>
+            <label
+              htmlFor="meeting-project"
+              className="col-span-2 text-[13px] text-muted-foreground max-md:order-2 max-md:col-span-1"
+            >
+              {t("project.label")}
+            </label>
+            <Input
+              ref={linkRef}
+              id="meeting-link"
+              type="url"
+              inputMode="url"
+              autoComplete="off"
+              value={link}
+              placeholder={t("send.placeholder")}
+              aria-invalid={invalid}
+              onChange={(e) => {
+                setLink(e.target.value);
+                setInvalid(false);
+              }}
+              className="h-10 max-md:order-1 max-md:mb-2 max-md:h-11"
+            />
+            <ProjectSelect
+              id="meeting-project"
+              value={projectId}
+              options={projects}
+              disabled={sending}
+              className="h-10 bg-card max-md:order-2 max-md:h-11"
+              onChange={setProjectId}
+            />
+            <SubmitButton
+              pending={sending}
+              pendingLabel={t("send.sending")}
+              className="h-10 w-auto gap-2 px-4 max-md:order-4 max-md:h-11 max-md:w-full"
+            >
+              <Bot aria-hidden className="size-4" strokeWidth={1.5} />
+              {t("send.submit")}
+            </SubmitButton>
+            {/* No width of its own: the notice text must not widen the button's column. */}
+            <div className="col-span-2 col-start-2 min-h-4 w-0 min-w-full max-md:order-3 max-md:col-span-1 max-md:col-start-1">
+              <ProjectHelp id="meeting-project" value={projectId} sharing={projects.sharing} />
+            </div>
+          </form>
+        </div>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_260px] items-start gap-6">
+      {/* Narrower than 1024 px, the panel goes below the grid; on a phone, above the day list. */}
+      <div className="grid grid-cols-[minmax(0,1fr)_260px] items-start gap-6 max-lg:grid-cols-1 max-md:gap-4">
         <div className="min-w-0">{grid}</div>
         <ActivePanel meetings={meetings} onChanged={refresh} />
       </div>
@@ -221,7 +258,11 @@ function ActivePanel({
     <section
       aria-labelledby="active-assistants"
       data-tour="agenda-active"
-      className="overflow-hidden rounded-lg border bg-card shadow-card"
+      className={cn(
+        "overflow-hidden rounded-lg border bg-card shadow-card max-md:order-first",
+        // On a phone it only takes up space when there is something to show.
+        meetings.length === 0 && "max-md:hidden",
+      )}
     >
       <div className="flex items-center gap-2 border-b px-4 py-3.5">
         <h2 id="active-assistants" className="font-semibold">

@@ -25,11 +25,13 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { addDays, type IsoDate } from "@/lib/dates";
 import { intlLocale } from "@/lib/format/locale";
 import { formatTime } from "@/lib/format/dates";
+import { usePhone } from "@/lib/use-phone";
 import { cn } from "@/lib/utils";
 import { cancelScheduledBotAction, sendBotToEventAction } from "@/server/actions/calendars";
 import { setMeetingProjectAction } from "@/server/actions/share";
@@ -39,10 +41,15 @@ import { ProjectHelp, ProjectSelect, type AgendaProjects } from "./project-selec
 // Calendar › weekly grid: Monday to Friday, 84 px per hour from 08:00 (or earlier/later if there
 // are events), in the company's time zone. Each event shows the assistant's status; without an
 // assistant, "Send assistant"; scheduled, "Cancel assistant" (with confirmation) and the meeting's
-// project. The current time line appears today.
+// project. The current time line appears today. On a phone, one day at a time, in a list.
 
 /** Projects this person can choose: in the meetings they sent and in the ones they only manage. */
 type ProjectLists = { present: AgendaProjects; managed: AgendaProjects };
+
+/** "Today" and the date picker tell the phone's day list which day to show. */
+const PICK_DAY_EVENT = "transcriber:agenda-day";
+const pickDay = (day: IsoDate) =>
+  window.dispatchEvent(new CustomEvent<IsoDate>(PICK_DAY_EVENT, { detail: day }));
 
 const HOUR_PX = 84;
 const DEFAULT_START = 8;
@@ -91,38 +98,56 @@ export function WeekToolbar({ monday, today }: { monday: IsoDate; today: IsoDate
     : `${fmt(monday, { day: "numeric" })} ${fmt(monday, { month: "short" })} – ${fmt(friday, { day: "numeric" })} ${fmt(friday, { month: "short" })} ${friday.slice(0, 4)}`;
 
   return (
-    <div className="flex items-center gap-2">
+    // On a phone: "Today" goes up, next to the title, and the arrows sit on each side of the week.
+    <div className="relative flex items-center gap-2">
       <Link
         href={weekQuery(thisMonday)}
-        className={cn(buttonVariants({ variant: "outline" }), "h-9 px-3")}
+        onClick={() => pickDay(today)}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "h-9 px-3 max-md:absolute max-md:right-0 max-md:bottom-full max-md:mb-4 max-md:h-10 max-md:bg-card max-md:px-4",
+        )}
       >
         {t("today")}
       </Link>
       <Link
         href={weekQuery(addDays(monday, -7))}
         aria-label={t("prevWeek")}
-        className={cn(buttonVariants({ variant: "outline" }), "size-9 p-0")}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "size-9 p-0 max-md:size-11 max-md:bg-card",
+        )}
       >
         <ChevronLeft aria-hidden className="size-4" strokeWidth={1.5} />
       </Link>
       <Link
         href={weekQuery(addDays(monday, 7))}
         aria-label={t("nextWeek")}
-        className={cn(buttonVariants({ variant: "outline" }), "size-9 p-0")}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "size-9 p-0 max-md:order-last max-md:size-11 max-md:bg-card",
+        )}
       >
         <ChevronRight aria-hidden className="size-4" strokeWidth={1.5} />
       </Link>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
           aria-label={t("pickDate")}
-          className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-[15px] font-medium outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/30"
+          className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-[15px] font-medium outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/30 max-md:h-11 max-md:min-w-0 max-md:flex-1 max-md:justify-center max-md:px-1"
         >
           <CalendarDays aria-hidden className="size-4 text-muted-foreground" strokeWidth={1.5} />
           {label}
           <ChevronDown aria-hidden className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
         </PopoverTrigger>
         <PopoverContent align="start" className="w-[296px] p-3" aria-label={t("pickDate")}>
-          <MonthPicker monday={monday} today={today} onPick={() => setOpen(false)} />
+          <MonthPicker
+            monday={monday}
+            today={today}
+            onPick={(day) => {
+              setOpen(false);
+              pickDay(day);
+            }}
+          />
         </PopoverContent>
       </Popover>
     </div>
@@ -136,7 +161,7 @@ function MonthPicker({
 }: {
   monday: IsoDate;
   today: IsoDate;
-  onPick: () => void;
+  onPick: (day: IsoDate) => void;
 }) {
   const t = useTranslations("Agenda.grid");
   const locale = useLocale() as AppLocale;
@@ -198,7 +223,7 @@ function MonthPicker({
             <Link
               key={day}
               href={weekQuery(target)}
-              onClick={onPick}
+              onClick={() => onPick(day)}
               aria-label={intl(day, { day: "numeric", month: "long", year: "numeric" })}
               className={cn(
                 "inline-flex h-9 items-center justify-center rounded-md text-[13px] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/30",
@@ -271,6 +296,7 @@ export function WeekGrid({
   const t = useTranslations("Agenda.grid");
   const locale = useLocale() as AppLocale;
   const days = Array.from({ length: 5 }, (_, i) => addDays(monday, i));
+  const phone = usePhone();
   const [clock, setClock] = useState(() => new Date(now));
   useEffect(() => {
     const timer = setInterval(() => setClock(new Date()), 60_000);
@@ -298,9 +324,20 @@ export function WeekGrid({
 
   return (
     <div className="flex flex-col gap-3">
+      {/* Only known in the browser: until then, on a phone, the shape of the list. */}
+      {phone === null && (
+        <div aria-hidden className="flex flex-col gap-3 md:hidden">
+          <Skeleton className="h-[68px] w-full rounded-md" />
+          <Skeleton className="h-20 w-full rounded-lg" />
+          <Skeleton className="h-20 w-full rounded-lg" />
+        </div>
+      )}
+      {phone && (
+        <DayList days={days} today={today} byDay={byDay} timeZone={timeZone} projects={projects} />
+      )}
       <div
         data-tour="agenda-grid"
-        className="overflow-hidden rounded-lg border bg-card shadow-card"
+        className="overflow-hidden rounded-lg border bg-card shadow-card max-md:hidden"
       >
         <div className="grid grid-cols-[64px_repeat(5,minmax(0,1fr))] border-b">
           <div
@@ -481,32 +518,13 @@ function EventProject({ item, options }: { item: AgendaItem; options: AgendaProj
   );
 }
 
-function EventCard({
-  item,
-  timeZone,
-  projects,
-}: {
-  item: Placed;
-  timeZone: string;
-  projects: ProjectLists;
-}) {
+/** What can be done with an event, in the grid and in the day list: send or cancel its assistant. */
+function useEventActions(item: AgendaItem, timeZone: string) {
   const t = useTranslations("Agenda.grid");
   const locale = useLocale() as AppLocale;
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [confirm, setConfirm] = useState(false);
-  const short = item.height < 50;
-  const time = `${formatTime(new Date(item.start), locale, timeZone)} – ${formatTime(new Date(item.end), locale, timeZone)}`;
-  const label = t(`states.${item.state}`);
-  const showLabel =
-    item.height >= 70 && ["recording", "processing", "failed", "waiting"].includes(item.state);
-  const width = 100 / item.lanes;
-  const style = {
-    top: item.top,
-    height: Math.max(item.height, 22),
-    left: `calc(${item.lane * width}% + 3px)`,
-    width: `calc(${width}% - 9px)`,
-  };
 
   const send = () =>
     startTransition(async () => {
@@ -541,6 +559,107 @@ function EventCard({
       );
       router.refresh();
     });
+
+  return { pending, send, cancel, confirm, setConfirm };
+}
+
+/**
+ * An event with a scheduled assistant: pressing it (`children`, a PopoverTrigger) opens the window
+ * with its project, "Open the meeting" and "Cancel assistant", which asks for confirmation.
+ */
+function ScheduledEvent({
+  item,
+  time,
+  projects,
+  actions,
+  children,
+}: {
+  item: AgendaItem;
+  time: string;
+  projects: ProjectLists;
+  actions: ReturnType<typeof useEventActions>;
+  children: React.ReactNode;
+}) {
+  const t = useTranslations("Agenda.grid");
+  const { pending, cancel, confirm, setConfirm } = actions;
+  return (
+    <>
+      <Popover>
+        {children}
+        <PopoverContent align="start" className="flex w-72 flex-col gap-1 p-2">
+          <div className="px-2 pt-1 pb-2">
+            <div className="text-sm font-medium">{item.title}</div>
+            <div className="font-mono text-xs text-muted-foreground">{time}</div>
+          </div>
+          {item.projectChoice && (
+            <EventProject item={item} options={projects[item.projectChoice]} />
+          )}
+          {item.canOpen && item.meetingId && (
+            <Link
+              href={{ pathname: "/meetings/[id]", params: { id: item.meetingId } }}
+              className="flex h-9 items-center rounded-md px-2 text-sm hover:bg-accent"
+            >
+              {t("open")}
+            </Link>
+          )}
+          <button
+            type="button"
+            onClick={() => setConfirm(true)}
+            className="flex h-9 items-center rounded-md px-2 text-left text-sm text-destructive hover:bg-accent"
+          >
+            {t("cancel")}
+          </button>
+        </PopoverContent>
+      </Popover>
+      <AlertDialog open={confirm} onOpenChange={setConfirm}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("confirm.title", { meeting: item.title })}</AlertDialogTitle>
+            <AlertDialogDescription>{t("confirm.description")}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={pending}>{t("confirm.back")}</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={pending}
+              onClick={(event) => {
+                event.preventDefault();
+                cancel();
+              }}
+            >
+              {t("confirm.confirm")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  );
+}
+
+function EventCard({
+  item,
+  timeZone,
+  projects,
+}: {
+  item: Placed;
+  timeZone: string;
+  projects: ProjectLists;
+}) {
+  const t = useTranslations("Agenda.grid");
+  const locale = useLocale() as AppLocale;
+  const actions = useEventActions(item, timeZone);
+  const { pending, send } = actions;
+  const short = item.height < 50;
+  const time = `${formatTime(new Date(item.start), locale, timeZone)} – ${formatTime(new Date(item.end), locale, timeZone)}`;
+  const label = t(`states.${item.state}`);
+  const showLabel =
+    item.height >= 70 && ["recording", "processing", "failed", "waiting"].includes(item.state);
+  const width = 100 / item.lanes;
+  const style = {
+    top: item.top,
+    height: Math.max(item.height, 22),
+    left: `calc(${item.lane * width}% + 3px)`,
+    width: `calc(${width}% - 9px)`,
+  };
 
   const body = (
     <>
@@ -608,63 +727,17 @@ function EventCard({
 
   if (item.canCancel) {
     return (
-      <>
-        <Popover>
-          <PopoverTrigger
-            className={cn(base, "hover:brightness-[0.97]")}
-            style={style}
-            title={title}
-            data-testid="agenda-event"
-            data-state={item.state}
-          >
-            {body}
-          </PopoverTrigger>
-          <PopoverContent align="start" className="flex w-72 flex-col gap-1 p-2">
-            <div className="px-2 pt-1 pb-2">
-              <div className="text-sm font-medium">{item.title}</div>
-              <div className="font-mono text-xs text-muted-foreground">{time}</div>
-            </div>
-            {item.projectChoice && (
-              <EventProject item={item} options={projects[item.projectChoice]} />
-            )}
-            {item.canOpen && item.meetingId && (
-              <Link
-                href={{ pathname: "/meetings/[id]", params: { id: item.meetingId } }}
-                className="flex h-9 items-center rounded-md px-2 text-sm hover:bg-accent"
-              >
-                {t("open")}
-              </Link>
-            )}
-            <button
-              type="button"
-              onClick={() => setConfirm(true)}
-              className="flex h-9 items-center rounded-md px-2 text-left text-sm text-destructive hover:bg-accent"
-            >
-              {t("cancel")}
-            </button>
-          </PopoverContent>
-        </Popover>
-        <AlertDialog open={confirm} onOpenChange={setConfirm}>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t("confirm.title", { meeting: item.title })}</AlertDialogTitle>
-              <AlertDialogDescription>{t("confirm.description")}</AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel disabled={pending}>{t("confirm.back")}</AlertDialogCancel>
-              <AlertDialogAction
-                disabled={pending}
-                onClick={(event) => {
-                  event.preventDefault();
-                  cancel();
-                }}
-              >
-                {t("confirm.confirm")}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      </>
+      <ScheduledEvent item={item} time={time} projects={projects} actions={actions}>
+        <PopoverTrigger
+          className={cn(base, "hover:brightness-[0.97]")}
+          style={style}
+          title={title}
+          data-testid="agenda-event"
+          data-state={item.state}
+        >
+          {body}
+        </PopoverTrigger>
+      </ScheduledEvent>
     );
   }
 
@@ -695,10 +768,198 @@ function EventCard({
   );
 }
 
+/**
+ * The week on a phone: Monday to Friday to tap and the list of the chosen day. Opens on today; in
+ * another week (or at the weekend), on Monday.
+ */
+function DayList({
+  days,
+  today,
+  byDay,
+  timeZone,
+  projects,
+}: {
+  days: IsoDate[];
+  today: IsoDate;
+  byDay: Map<string, AgendaItem[]>;
+  timeZone: string;
+  projects: ProjectLists;
+}) {
+  const t = useTranslations("Agenda.grid");
+  const locale = useLocale() as AppLocale;
+  const [picked, setPicked] = useState<IsoDate | null>(null);
+  // "Today" and the date picker, in the bar above, also choose the day.
+  useEffect(() => {
+    const onPick = (event: Event) => setPicked((event as CustomEvent<IsoDate>).detail);
+    window.addEventListener(PICK_DAY_EVENT, onPick);
+    return () => window.removeEventListener(PICK_DAY_EVENT, onPick);
+  }, []);
+  const selected =
+    picked && days.includes(picked) ? picked : days.includes(today) ? today : days[0]!;
+  const items = [...(byDay.get(selected) ?? [])].sort(
+    (a, b) => new Date(a.start).getTime() - new Date(b.start).getTime(),
+  );
+  const intl = (day: IsoDate, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(intlLocale[locale], { timeZone: "UTC", ...options }).format(
+      new Date(`${day}T12:00:00Z`),
+    );
+
+  return (
+    <div data-tour="agenda-grid" className="flex flex-col gap-3">
+      <div role="group" aria-label={t("days")} className="grid grid-cols-5 gap-1.5">
+        {days.map((day) => {
+          const active = day === selected;
+          return (
+            <button
+              key={day}
+              type="button"
+              aria-pressed={active}
+              aria-current={day === today ? "date" : undefined}
+              aria-label={intl(day, { weekday: "long", day: "numeric", month: "long" })}
+              onClick={() => setPicked(day)}
+              className={cn(
+                "flex flex-col items-center rounded-md border py-2 outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
+                active ? "border-primary bg-primary text-primary-foreground" : "bg-card",
+                !active && day === today && "border-primary text-primary",
+              )}
+            >
+              <span className={cn("text-[11px] uppercase", !active && "text-muted-foreground")}>
+                {/* In Portuguese the short form is the whole word ("segunda"). */}
+                {intl(day, { weekday: "short" }).slice(0, 3)}
+              </span>
+              <span className="text-xl font-semibold">{Number(day.slice(8))}</span>
+              {/* A dot on the days with meetings. */}
+              <span
+                aria-hidden
+                className={cn(
+                  "size-1 rounded-full",
+                  (byDay.get(day) ?? []).length > 0 && "bg-current",
+                )}
+              />
+            </button>
+          );
+        })}
+      </div>
+      {items.length === 0 ? (
+        <p className="rounded-lg border bg-card px-4 py-8 text-center text-muted-foreground shadow-card">
+          {t("emptyDay")}
+        </p>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {items.map((item) => (
+            <li key={item.key}>
+              <DayEvent item={item} timeZone={timeZone} projects={projects} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** One event of the day list: the same actions as in the grid, with the status always written. */
+function DayEvent({
+  item,
+  timeZone,
+  projects,
+}: {
+  item: AgendaItem;
+  timeZone: string;
+  projects: ProjectLists;
+}) {
+  const t = useTranslations("Agenda.grid");
+  const locale = useLocale() as AppLocale;
+  const actions = useEventActions(item, timeZone);
+  const start = formatTime(new Date(item.start), locale, timeZone);
+  const end = formatTime(new Date(item.end), locale, timeZone);
+  const canSend = item.state === "none" && item.sendEventId;
+  const base =
+    "flex w-full items-start gap-3.5 rounded-lg border bg-card px-4 py-3.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/30";
+  const body = (
+    <>
+      <span className="flex w-10 shrink-0 flex-col font-mono text-[13px] leading-5">
+        <span>{start}</span>
+        <span className="text-muted-foreground">{end}</span>
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
+        <span className="text-[15px] leading-5 font-semibold break-words">{item.title}</span>
+        {canSend ? (
+          <Button
+            type="button"
+            variant="outline"
+            className="mt-1 h-10 gap-2 bg-card px-4"
+            disabled={actions.pending}
+            onClick={actions.send}
+          >
+            <Bot aria-hidden className="size-4" strokeWidth={1.5} />
+            {actions.pending ? t("sending") : t("send")}
+          </Button>
+        ) : (
+          <span
+            className={cn(
+              "inline-flex items-center gap-1.5 text-[13px]",
+              DAY_STATE_COLOR[item.state],
+            )}
+          >
+            <StateIcon state={item.state} />
+            {item.state === "scheduled" || item.state === "none"
+              ? t(`legend.${item.state}`)
+              : t(`states.${item.state}`)}
+          </span>
+        )}
+      </span>
+    </>
+  );
+  const data = { "data-testid": "agenda-day-event", "data-state": item.state };
+
+  if (item.state === "none")
+    return (
+      <div {...data} className={cn(base, "border-dashed border-input")}>
+        {body}
+      </div>
+    );
+  if (item.canCancel)
+    return (
+      <ScheduledEvent item={item} time={`${start} – ${end}`} projects={projects} actions={actions}>
+        {/* The status goes on a wrapper: Radix uses data-state for open and closed. */}
+        <div {...data}>
+          <PopoverTrigger className={cn(base, "shadow-card active:bg-accent")}>
+            {body}
+          </PopoverTrigger>
+        </div>
+      </ScheduledEvent>
+    );
+  if (item.canOpen && item.meetingId)
+    return (
+      <Link
+        {...data}
+        href={{ pathname: "/meetings/[id]", params: { id: item.meetingId } }}
+        className={cn(base, "shadow-card active:bg-accent")}
+      >
+        {body}
+      </Link>
+    );
+  return (
+    <div {...data} className={cn(base, "shadow-card")}>
+      {body}
+    </div>
+  );
+}
+
+const DAY_STATE_COLOR: Record<AgendaState, string> = {
+  ready: "text-success",
+  failed: "text-destructive",
+  processing: "text-primary",
+  recording: "text-destructive",
+  waiting: "text-primary",
+  scheduled: "text-primary",
+  none: "text-muted-foreground",
+};
+
 function Legend() {
   const t = useTranslations("Agenda.grid.legend");
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground max-md:hidden">
       <span className="inline-flex items-center gap-1.5">
         <Bot aria-hidden className="size-3.5 text-primary" strokeWidth={1.75} />
         {t("scheduled")}

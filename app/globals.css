@@ -167,6 +167,31 @@
   --duration-base: 180ms;
   --duration-slow: 260ms;
   --duration-data: 600ms;
+
+  /* Side margin of the page and of the top bar: 32 px (16 px on a phone), never under the notch of
+     a phone on its side. */
+  --page-margin: max(32px, env(safe-area-inset-left), env(safe-area-inset-right));
+  /* Height the tabs take at the bottom of the screen: only on a phone and only where they exist. */
+  --tab-bar: 0px;
+}
+
+@media (width < 48rem) {
+  :root {
+    --page-margin: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  :root:has([data-tab-bar]) {
+    --tab-bar: calc(61px + env(safe-area-inset-bottom));
+    /* What scrolls into view (focus, guided tour) does not stop behind the tabs. */
+    scroll-padding-bottom: calc(var(--tab-bar) + 16px);
+  }
+}
+
+/* The iPhone zooms into any field with text under 16 px when it is tapped. */
+@media (width < 48rem), (width < 64rem) and (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="file"]),
+  textarea {
+    font-size: 16px;
+  }
 }
 
 @theme {

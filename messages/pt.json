@@ -821,7 +821,9 @@
       "label": "Enviar assistente para uma reunião agora",
       "placeholder": "https://teams.microsoft.com/l/meetup-join/…",
       "submit": "Enviar assistente",
-      "sending": "A enviar…"
+      "sending": "A enviar…",
+      "open": "Enviar assistente por link",
+      "close": "Fechar"
     },
     "project": {
       "label": "Projeto",
@@ -935,6 +937,8 @@
       "open": "Abrir a reunião",
       "cancel": "Cancelar assistente",
       "noLink": "Sem link de reunião",
+      "days": "Dias da semana",
+      "emptyDay": "Sem reuniões neste dia.",
       "confirm": {
         "title": "Cancelar o assistente de «{meeting}»?",
         "description": "O assistente não entra nesta reunião. Podes voltar a enviá-lo a partir da Agenda.",

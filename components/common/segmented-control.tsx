@@ -38,7 +38,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => !active && onChange(option.value)}
             className={cn(
               "min-w-10 rounded-full px-2.5 text-xs font-semibold text-foreground transition-colors duration-(--duration-fast) ease-out",
-              size === "sm" ? "h-7" : "h-[30px]",
+              size === "sm" ? "h-7" : "h-[30px] max-md:h-9",
               active ? "bg-card" : "bg-transparent hover:bg-card/60",
             )}
           >

@@ -821,7 +821,9 @@
       "label": "Send the assistant to a meeting now",
       "placeholder": "https://teams.microsoft.com/l/meetup-join/…",
       "submit": "Send assistant",
-      "sending": "Sending…"
+      "sending": "Sending…",
+      "open": "Send assistant by link",
+      "close": "Close"
     },
     "project": {
       "label": "Project",
@@ -935,6 +937,8 @@
       "open": "Open the meeting",
       "cancel": "Cancel assistant",
       "noLink": "No meeting link",
+      "days": "Days of the week",
+      "emptyDay": "No meetings on this day.",
       "confirm": {
         "title": "Cancel the assistant for “{meeting}”?",
         "description": "The assistant will not join this meeting. You can send it again from the Calendar.",

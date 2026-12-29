@@ -13,7 +13,7 @@ export default async function DeveloperLayout({ children }: LayoutProps<"/[local
         <Suspense fallback={<TopBarSkeleton appName={app("name")} />}>
           <DeveloperTopBar />
         </Suspense>
-        <main className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-8 py-8">
+        <main className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-(--page-margin) py-8">
           {children}
         </main>
       </div>
