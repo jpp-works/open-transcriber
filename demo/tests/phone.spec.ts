@@ -87,6 +87,8 @@ test("start over brings the sample data back", async ({ page }) => {
   await page.getByRole("button", { name: "Recomeçar" }).tap();
   await expect(balloon(page)).toBeVisible({ timeout: 40_000 });
   await page.keyboard.press("Escape");
+  // The sample assistant is on screen, so the list has loaded, and the one just sent is gone.
+  await expect(page.getByTestId("active-assistant").first()).toBeVisible();
   await expect(recording(page)).toHaveCount(0);
 });
 

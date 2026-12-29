@@ -27,7 +27,7 @@ export function DemoSignIn() {
       <Button
         variant="ghost"
         size="icon-lg"
-        className="md:hidden"
+        className="size-10 md:hidden"
         aria-label={TEXTS[locale].restart}
         disabled={pending}
         onClick={() => {
@@ -35,7 +35,7 @@ export function DemoSignIn() {
           startTransition(() => leaveDemoAction(locale));
         }}
       >
-        <RotateCcw aria-hidden />
+        <RotateCcw strokeWidth={1.5} className="size-5" aria-hidden />
       </Button>
     </>
   );

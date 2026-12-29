@@ -35,11 +35,11 @@ function Loading() {
   const text = TEXTS[startLocale()].loading;
   return (
     <div className="min-h-screen bg-background">
-      <p role="status" className="border-b bg-status-tint px-8 py-3 text-sm">
+      <p role="status" className="border-b bg-status-tint px-(--page-margin) py-3 text-sm">
         {text}
       </p>
       <TopBarSkeleton appName="transcriber" />
-      <div className="flex w-full flex-col gap-6 px-8 py-8" aria-hidden>
+      <div className="flex w-full flex-col gap-6 px-(--page-margin) py-8" aria-hidden>
         <Skeleton className="h-10 w-64 rounded-sm" />
         <Skeleton className="h-96 w-full rounded-lg" />
       </div>
