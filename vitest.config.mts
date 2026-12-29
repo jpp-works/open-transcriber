@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 const shared = {
-  exclude: ["node_modules/**", ".next/**", "tests/e2e/**", "generated/**"],
+  exclude: ["node_modules/**", ".next/**", "tests/e2e/**", "generated/**", "private/**"],
   // The tests' emails go to their own outbox (never the development one).
   env: {
     TZ: "Europe/Lisbon",
