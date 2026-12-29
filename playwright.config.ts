@@ -25,7 +25,7 @@ export default defineConfig({
     timezoneId: "Europe/Lisbon",
     trace: "on-first-retry",
   },
-  // Desktop only: 1280 px is the minimum width.
+  // Desktop by default; the phone has its own tests (mobile.spec.ts).
   projects: [
     {
       name: "chromium",

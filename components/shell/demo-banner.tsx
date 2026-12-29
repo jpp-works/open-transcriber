@@ -39,14 +39,14 @@ export function DemoBanner({ role }: { role: DemoRole }) {
     <div
       role="region"
       aria-label={t("label")}
-      className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b bg-status-tint px-8 py-2 text-sm"
+      className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b bg-status-tint px-(--page-margin) py-2 text-sm max-md:justify-between max-md:gap-x-3 max-md:gap-y-1.5 max-md:text-xs"
     >
-      <span className="inline-flex h-5 items-center rounded-full bg-primary px-2 text-xs font-semibold text-primary-foreground">
+      <span className="inline-flex h-5 items-center rounded-full bg-primary px-2 text-xs font-semibold text-primary-foreground max-md:hidden">
         {t("tag")}
       </span>
-      <span>{t("text")}</span>
+      <span className="max-md:order-first max-md:w-full">{t("text")}</span>
       <span className="inline-flex items-center gap-2" data-tour="view-as">
-        <span className="text-muted-foreground" aria-hidden>
+        <span className="text-muted-foreground max-[23rem]:hidden" aria-hidden>
           {t("viewAs")}
         </span>
         <SegmentedControl
@@ -60,14 +60,15 @@ export function DemoBanner({ role }: { role: DemoRole }) {
       </span>
       <Button
         variant="link"
-        className="h-auto px-0 font-medium text-primary"
+        className="h-auto px-0 font-medium text-primary max-md:h-7 max-md:text-xs"
         onClick={startTutorial}
       >
         {t("tutorial")}
       </Button>
       <Button
         variant="link"
-        className="h-auto px-0 font-medium text-primary"
+        // On a phone, "Sign in" in the top bar does the same and saves a line here.
+        className="h-auto px-0 font-medium text-primary max-md:hidden"
         disabled={leaving}
         onClick={() => {
           stopTutorial();

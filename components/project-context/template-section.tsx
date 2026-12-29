@@ -88,11 +88,11 @@ export function TemplateSection({
 
   return (
     <section aria-labelledby="context-template" className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 max-md:flex-wrap max-md:gap-y-2">
         <h3 id="context-template" className="font-semibold">
           {t("title")}
         </h3>
-        <div className="flex gap-2">
+        <div className="flex gap-2 max-md:flex-wrap">
           {!template && (
             <a
               href={EXAMPLE_URL}

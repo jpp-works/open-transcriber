@@ -53,7 +53,7 @@ export function ShareDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         closeLabel={t("close")}
-        className="top-24 max-w-[520px] translate-y-0 gap-0 rounded-lg p-0 sm:max-w-[520px]"
+        className="top-24 max-w-[520px] translate-y-0 gap-0 rounded-lg p-0 sm:max-w-[520px] max-lg:max-h-[calc(100dvh-7rem)] max-lg:overflow-y-auto max-md:top-4 max-md:max-h-[calc(100dvh-2rem)]"
       >
         {/* Each opening starts empty. */}
         {open && (
@@ -159,13 +159,13 @@ function ShareForm({
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col">
-      <div className="px-6 pt-5 pb-3">
+      <div className="px-6 pt-5 pb-3 max-md:px-4">
         <DialogTitle className="text-lg font-semibold">{t("shareDialog.title")}</DialogTitle>
       </div>
-      <div className="flex flex-col gap-4 px-6 pb-4">
+      <div className="flex flex-col gap-4 px-6 pb-4 max-md:px-4">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="share-who">{t("shareDialog.addPeople")}</Label>
-          <div className="flex gap-2">
+          <div className="flex gap-2 max-[23rem]:flex-col">
             <Input
               id="share-who"
               value={who}
@@ -183,7 +183,7 @@ function ShareForm({
                   add();
                 }
               }}
-              className="h-10 flex-1"
+              className="h-10 flex-1 max-[23rem]:flex-none"
             />
             <datalist id="share-colleagues">
               {colleagues.map((c) => (
@@ -262,7 +262,7 @@ function ShareForm({
           ))}
         </fieldset>
       </div>
-      <DialogFooter className="m-0 rounded-b-lg border-t bg-transparent px-6 py-4">
+      <DialogFooter className="m-0 rounded-b-lg border-t bg-transparent px-6 py-4 max-md:px-4">
         <DialogClose asChild>
           <Button type="button" variant="outline" className="h-10 px-3.5">
             {t("shareDialog.cancel")}

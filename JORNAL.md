@@ -28,3 +28,9 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 - O que mudou e porquê: a conta passou a chamar-se `jpp-works` e a demo antiga já não abre. Os links do README usam o nome novo.
 - PR: https://github.com/jpp-works/open-transcriber/pull/5 · juntado em 2026-12-29.
 - Pendente: passar a mudança para o ramo `demo` e corrigir lá o endereço em `docs/DEMO.md`.
+
+### 2026-12-29 · 🟡 Normal · A app passa a funcionar no telemóvel
+
+- O que mudou e porquê: no telemóvel a app era difícil de usar, porque só tinha sido feita para computador. Agora o menu fica no fundo do ecrã, a Agenda mostra um dia de cada vez, a reunião fica numa só coluna, as Tarefas mostram uma coluna de cada vez e a Gestão mostra cada utilizador num bloco. No telemóvel as tarefas não se arrastam: abre-se a tarefa e muda-se o Estado. No computador (1024 px ou mais) nada muda. A regra «só para computador» saiu do `CLAUDE.md`.
+- PR: https://github.com/jpp-works/open-transcriber/pull/7 · juntado em 2026-12-29.
+- Pendente: confirmar num iPhone a sério o teclado aberto e o telemóvel deitado, que os testes não cobrem. A demo do ramo `demo` ainda não tem este desenho.
