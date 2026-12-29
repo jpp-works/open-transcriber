@@ -384,12 +384,14 @@ function MeetingRow({
                 {meeting.project.name}
               </span>
             ) : (
-              <span>{t("noProject")}</span>
+              <span className="max-md:w-full">{t("noProject")}</span>
             )}
             {meeting.sharedBy && (
               <>
-                <span aria-hidden>·</span>
-                <span>{t("sharedBy", { name: meeting.sharedBy })}</span>
+                <span aria-hidden className="max-md:hidden">
+                  ·
+                </span>
+                <span className="max-md:w-full">{t("sharedBy", { name: meeting.sharedBy })}</span>
               </>
             )}
           </span>

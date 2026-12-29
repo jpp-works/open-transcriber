@@ -1385,6 +1385,7 @@
     "hintPhone": "Open a task to change its Status.",
     "columnLabel": "Column",
     "hintUser": "You can only move and change your own tasks.",
+    "hintUserPhone": "You can only change your own tasks. Open one to change its Status.",
     "panel": {
       "newTitle": "New task",
       "editTitle": "Task",
@@ -1460,6 +1461,7 @@
     "skip": "Skip",
     "progress": "{current} of {total}",
     "phone": {
+      "agenda-active": "Once you send the assistant, see here which meetings it is in: waiting room, recording or processing. Admit it in the meeting to start recording.",
       "tasks-board": "Tasks that come out of meetings, with owner and due date. Open a task to change its Status."
     },
     "steps": {

@@ -68,6 +68,7 @@ export function AssistantsArea({
   // On a phone the fields open from a button.
   const [formOpen, setFormOpen] = useState(false);
   const linkRef = useRef<HTMLInputElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const previous = useRef(new Map(initial.map((m) => [m.id, m.status])));
 
   const refresh = useCallback(async () => {
@@ -137,6 +138,8 @@ export function AssistantsArea({
       setLink("");
       setProjectId("");
       setFormOpen(false);
+      // The fields close with the focus inside: it goes back to the button (only there on a phone).
+      if (toggleRef.current?.offsetParent) toggleRef.current.focus();
       showToast(
         "success",
         t("toasts.sent.title"),
@@ -158,6 +161,7 @@ export function AssistantsArea({
         </div>
         <div data-tour="agenda-send" className="w-full max-w-[680px] max-md:max-w-none">
           <Button
+            ref={toggleRef}
             type="button"
             variant={formOpen ? "outline" : "default"}
             aria-expanded={formOpen}

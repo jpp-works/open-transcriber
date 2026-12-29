@@ -71,12 +71,17 @@ export function SummaryToolbar({
 
   if (editing) {
     return (
-      <div className="flex items-center gap-2 py-2 max-md:w-full max-md:flex-wrap max-md:justify-end max-md:border-t">
+      <div className="flex items-center gap-2 py-2 max-md:w-full max-md:flex-wrap max-md:justify-end max-md:gap-1 max-md:border-t">
         <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-medium text-primary max-md:w-full">
           <PenLine aria-hidden className="size-3.5" strokeWidth={1.5} />
           {t("summaryHeader.editing")}
         </span>
-        <Button type="button" variant="ghost" className="h-8 px-3" onClick={onCancel}>
+        <Button
+          type="button"
+          variant="ghost"
+          className="h-8 px-3 max-md:h-9 max-md:px-2"
+          onClick={onCancel}
+        >
           {t("summaryHeader.cancel")}
         </Button>
         <SubmitButton

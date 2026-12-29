@@ -775,7 +775,7 @@ function EventCard({
 
 /**
  * The week on a phone: Monday to Friday to tap and the list of the chosen day. Opens on today; in
- * another week (or at the weekend), on Monday.
+ * another week (or at the weekend), on Monday. Coming back to a week, the day chosen there stays.
  */
 function DayList({
   days,

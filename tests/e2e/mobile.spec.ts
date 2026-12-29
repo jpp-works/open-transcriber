@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { E2E_DOMAINS } from "./constants";
+import { E2E_DOMAINS, TUTORIAL_DOMAIN } from "./constants";
 import { measure, signIn } from "./helpers";
 
 // The app on a phone (narrower than 768 px): menu at the bottom, one column and touch-sized
@@ -85,6 +85,32 @@ test.describe("menu and notices", () => {
       .toBeLessThanOrEqual((await nav(page).boundingBox())!.y);
   });
 
+  test("a wide company logo shrinks instead of covering the bell and the profile", async ({
+    page,
+  }) => {
+    await signIn(page, `rui.almeida@${E2E_DOMAINS.mobile}`);
+    await page.goto("/pt/gestao?separador=definicoes");
+    await page.getByRole("switch", { name: "Mostrar o logótipo da empresa" }).tap();
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "logo.svg",
+      mimeType: "image/svg+xml",
+      buffer: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="60"><rect width="400" height="60" fill="#2f6b4f"/></svg>',
+      ),
+    });
+    await page.getByRole("button", { name: "Guardar definições" }).tap();
+    const logo = page.getByRole("banner").getByRole("img");
+    await expect(logo).toBeVisible();
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      const box = (await logo.boundingBox())!;
+      const bell = (await page.getByRole("button", { name: /^Notificações/ }).boundingBox())!;
+      expect(box.width).toBeGreaterThan(20);
+      expect(box.x + box.width).toBeLessThanOrEqual(bell.x);
+      expect(await page.evaluate(() => window.innerWidth)).toBe(width);
+    }
+  });
+
   test("fields have 16 px text, so the iPhone does not zoom in when they are tapped", async ({
     page,
   }) => {
@@ -156,6 +182,7 @@ test.describe("calendar", () => {
     await expect(toasts(page).filter({ hasText: "Assistente enviado" })).toBeVisible();
     // Once sent, the fields close and the assistant is in the panel.
     await expect(link).toBeHidden();
+    await expect(page.getByRole("button", { name: "Enviar assistente por link" })).toBeFocused();
     await expect(
       page.getByTestId("active-assistant").filter({ hasText: "Reunião Zoom" }),
     ).toBeVisible();
@@ -188,10 +215,14 @@ test.describe("calendar", () => {
     await expect(retro).toHaveAttribute("data-state", "scheduled");
   });
 
-  test("without active assistants the panel takes up no space", async ({ page }) => {
+  test("without active assistants the panel takes up no space, and an empty day says so", async ({
+    page,
+  }) => {
     await signIn(page, `joana.faria@${E2E_DOMAINS.mobile}`);
     await expect(title(page)).toHaveText("Agenda");
     await expect(page.getByRole("region", { name: "Assistentes ativos" })).toBeHidden();
+    await nextWeek(page);
+    await expect(page.getByText("Sem reuniões neste dia.")).toBeVisible();
   });
 });
 
@@ -348,11 +379,31 @@ test.describe("tutorial and widths", () => {
         timeout: 15_000,
       });
       await expect(balloon).toBeInViewport({ ratio: 1 });
+      const footer = balloon.locator(".driver-popover-footer");
+      expect(await footer.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
       if ((await balloon.innerText()).includes("Quadro de tarefas"))
         await expect(balloon).toContainText("Abre uma tarefa para mudar o Estado.");
       await balloon.getByRole("button", { name: step === 12 ? "Concluir" : "Seguinte" }).tap();
     }
     await expect(balloon).toHaveCount(0);
+  });
+
+  test("without assistants or meetings, the tutorial still points at something on screen", async ({
+    page,
+  }) => {
+    await signIn(page, `tiago.moreira@${TUTORIAL_DOMAIN}`);
+    const balloon = page.locator(".driver-popover");
+    const next = balloon.getByRole("button", { name: "Seguinte" });
+    await expect(balloon).toContainText("Enviar o assistente");
+    await next.tap();
+    await expect(balloon).toContainText("Quando envias o assistente, vês aqui");
+    await next.tap();
+    await expect(balloon).toContainText("A tua semana");
+    await next.tap();
+    // No meetings: the History tab, now at the bottom.
+    await expect(balloon).toContainText("Resumo e versões");
+    await expect(balloon).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('[data-tour="nav-history"].driver-active-element')).toBeInViewport();
   });
 
   const SCREENS = {

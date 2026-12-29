@@ -1385,6 +1385,7 @@
     "hintPhone": "Abre uma tarefa para mudar o Estado.",
     "columnLabel": "Coluna",
     "hintUser": "Só podes mover e alterar as tuas tarefas.",
+    "hintUserPhone": "Só podes alterar as tuas tarefas. Abre uma para mudar o Estado.",
     "panel": {
       "newTitle": "Nova tarefa",
       "editTitle": "Tarefa",
@@ -1460,6 +1461,7 @@
     "skip": "Saltar",
     "progress": "{current} de {total}",
     "phone": {
+      "agenda-active": "Quando envias o assistente, vês aqui em que reuniões está: em sala de espera, a gravar ou a processar. Aceita-o na reunião para começar a gravar.",
       "tasks-board": "As tarefas que saem das reuniões, com responsável e prazo. Abre uma tarefa para mudar o Estado."
     },
     "steps": {

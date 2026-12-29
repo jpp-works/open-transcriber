@@ -197,7 +197,7 @@ function PanelForm({
               {error("text") && <span className="text-xs text-destructive">{error("text")}</span>}
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 max-[23rem]:grid-cols-1">
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="board-task-owner">{t("panel.owner")}</Label>
                 {anyone && !readOnly ? (
@@ -260,7 +260,7 @@ function PanelForm({
               </span>
             )}
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 max-[23rem]:grid-cols-1">
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="board-task-due">{t("panel.due")}</Label>
                 <Input

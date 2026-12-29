@@ -65,7 +65,7 @@ export function VersionsSheet({
           <SheetTitle>{t("title")}</SheetTitle>
           <SheetDescription>{t("subtitle")}</SheetDescription>
         </SheetHeader>
-        <ol className="flex-1 overflow-y-auto px-6 pt-2 pb-6">
+        <ol className="flex-1 overflow-y-auto px-6 pt-2 pb-6 max-md:px-4">
           {[...versions].reverse().map((v, i) => {
             const isCurrent = v.number === current;
             const isViewing = (viewing ?? current) === v.number;
@@ -136,7 +136,9 @@ export function VersionsSheet({
             );
           })}
         </ol>
-        <p className="border-t px-6 py-4 text-xs text-muted-foreground">{t("footer")}</p>
+        <p className="border-t px-6 py-4 text-xs text-muted-foreground max-md:px-4 max-md:pb-[calc(16px+env(safe-area-inset-bottom))]">
+          {t("footer")}
+        </p>
       </SheetContent>
       <RestoreConfirm
         meetingId={meetingId}

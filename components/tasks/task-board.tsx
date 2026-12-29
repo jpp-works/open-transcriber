@@ -315,7 +315,10 @@ export function TaskBoard({
 
       <p className="text-[13px] text-muted-foreground">
         {role === "USER" ? (
-          t("hintUser")
+          <>
+            <span className="max-md:hidden">{t("hintUser")}</span>
+            <span className="md:hidden">{t("hintUserPhone")}</span>
+          </>
         ) : (
           <>
             <span className="max-md:hidden">{t("hintEdit")}</span>
@@ -414,7 +417,7 @@ function TaskCard({
           </span>
         </span>
       </button>
-      <div className="mx-3 flex items-center justify-between gap-2 border-t py-2.5">
+      <div className="mx-3 flex items-center justify-between gap-2 border-t py-2.5 max-lg:flex-wrap max-lg:whitespace-nowrap">
         <span className="inline-flex items-center gap-2">
           <span title={task.owner.name}>
             <Avatar

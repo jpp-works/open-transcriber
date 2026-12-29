@@ -366,8 +366,15 @@
   .transcriber-tour .driver-popover-navigation-btns {
     gap: 4px;
   }
+  /* On the smallest screens the buttons go to a second row instead of leaving the balloon. */
+  .transcriber-tour .driver-popover-footer {
+    flex-wrap: wrap;
+  }
   .transcriber-tour .driver-popover-footer button {
     padding: 0 10px;
+  }
+  .transcriber-tour .driver-popover-footer .transcriber-tour-skip {
+    padding: 0 4px;
   }
 }
 /* "Skip" closes it: without Driver.js's ×. */

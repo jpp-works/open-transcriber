@@ -53,7 +53,7 @@ export function ShareDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         closeLabel={t("close")}
-        className="top-24 max-h-[calc(100dvh-7rem)] max-w-[520px] translate-y-0 gap-0 overflow-y-auto rounded-lg p-0 sm:max-w-[520px] max-md:top-4 max-md:max-h-[calc(100dvh-2rem)]"
+        className="top-24 max-w-[520px] translate-y-0 gap-0 rounded-lg p-0 sm:max-w-[520px] max-lg:max-h-[calc(100dvh-7rem)] max-lg:overflow-y-auto max-md:top-4 max-md:max-h-[calc(100dvh-2rem)]"
       >
         {/* Each opening starts empty. */}
         {open && (
@@ -165,7 +165,7 @@ function ShareForm({
       <div className="flex flex-col gap-4 px-6 pb-4 max-md:px-4">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="share-who">{t("shareDialog.addPeople")}</Label>
-          <div className="flex gap-2">
+          <div className="flex gap-2 max-[23rem]:flex-col">
             <Input
               id="share-who"
               value={who}
@@ -183,7 +183,7 @@ function ShareForm({
                   add();
                 }
               }}
-              className="h-10 flex-1"
+              className="h-10 flex-1 max-[23rem]:flex-none"
             />
             <datalist id="share-colleagues">
               {colleagues.map((c) => (
