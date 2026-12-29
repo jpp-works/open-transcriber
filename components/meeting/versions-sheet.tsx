@@ -136,7 +136,7 @@ export function VersionsSheet({
             );
           })}
         </ol>
-        <p className="border-t px-6 py-4 text-xs text-muted-foreground max-md:px-4 max-md:pb-[calc(16px+env(safe-area-inset-bottom))]">
+        <p className="border-t px-6 pt-4 pb-[calc(16px+env(safe-area-inset-bottom))] text-xs text-muted-foreground max-md:px-4">
           {t("footer")}
         </p>
       </SheetContent>

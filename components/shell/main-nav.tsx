@@ -40,7 +40,7 @@ export function MainNav({ items }: { items: NavItem[] }) {
     <nav
       aria-label={t("navLabel")}
       data-tab-bar
-      className="flex min-w-0 items-center gap-1.5 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:grid max-md:auto-cols-fr max-md:grid-flow-col max-md:gap-0 max-md:border-t max-md:bg-card max-md:px-2 max-md:pt-1.5 max-md:pb-[calc(6px+env(safe-area-inset-bottom))]"
+      className="flex min-w-0 items-center gap-1.5 md:max-lg:shrink-0 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:grid max-md:auto-cols-fr max-md:grid-flow-col max-md:gap-0 max-md:border-t max-md:bg-card max-md:px-2 max-md:pt-1.5 max-md:pb-[calc(6px+env(safe-area-inset-bottom))]"
     >
       {items.map((item) => {
         // Inside a meeting, the screen it was opened from stays marked; without an origin, the

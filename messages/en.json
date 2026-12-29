@@ -1461,7 +1461,7 @@
     "skip": "Skip",
     "progress": "{current} of {total}",
     "phone": {
-      "agenda-active": "Once you send the assistant, see here which meetings it is in: waiting room, recording or processing. Admit it in the meeting to start recording.",
+      "agenda-active": "Once you send the assistant, the meetings it is in appear below this button: waiting room, recording or processing. Admit it in the meeting to start recording.",
       "tasks-board": "Tasks that come out of meetings, with owner and due date. Open a task to change its Status."
     },
     "steps": {

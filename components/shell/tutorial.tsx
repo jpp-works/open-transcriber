@@ -175,9 +175,12 @@ export function Tutorial({
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const overlay = getComputedStyle(document.documentElement).getPropertyValue("--overlay");
-      // On a phone, tasks are not dragged and the assistants panel may not be there yet.
+      // On a phone, tasks are not dragged, and with no assistants yet it is the button that is
+      // highlighted, not their panel.
       const description =
-        (step.key === "tasks-board" || step.key === "agenda-active") && onPhone()
+        onPhone() &&
+        (step.key === "tasks-board" ||
+          (step.key === "agenda-active" && !element.matches(step.selector)))
           ? t(`phone.${step.key}`)
           : t(`steps.${step.key}.description`);
       const isLast = at === steps.length - 1;

@@ -54,7 +54,7 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex h-full w-[460px] max-w-full flex-col border-l bg-card text-sm text-card-foreground shadow-float outline-hidden",
+          "fixed inset-y-0 right-0 z-50 flex h-full w-[460px] max-w-full flex-col border-l bg-card pr-[env(safe-area-inset-right)] text-sm text-card-foreground shadow-float outline-hidden",
           "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-right-6 data-[state=open]:duration-(--duration-slow) data-[state=open]:ease-out",
           "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-right-6 data-[state=closed]:duration-180 data-[state=closed]:ease-in",
           className,
@@ -65,7 +65,7 @@ function SheetContent({
         <SheetPrimitive.Close
           data-slot="sheet-close"
           aria-label={closeLabel}
-          className="absolute top-[23px] right-5 inline-flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-(--duration-fast) hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30"
+          className="absolute top-[23px] right-[calc(20px+env(safe-area-inset-right))] inline-flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-(--duration-fast) hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30"
         >
           <XIcon aria-hidden className="size-[18px]" strokeWidth={1.5} />
         </SheetPrimitive.Close>
@@ -99,7 +99,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sheet-footer"
       className={cn(
-        "flex items-center justify-end gap-2 border-t px-6 py-4 max-md:px-4 max-md:pb-[calc(16px+env(safe-area-inset-bottom))]",
+        "flex items-center justify-end gap-2 border-t px-6 pt-4 pb-[calc(16px+env(safe-area-inset-bottom))] max-md:px-4",
         className,
       )}
       {...props}

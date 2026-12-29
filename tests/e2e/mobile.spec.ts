@@ -101,12 +101,19 @@ test.describe("menu and notices", () => {
     await page.getByRole("button", { name: "Guardar definições" }).tap();
     const logo = page.getByRole("banner").getByRole("img");
     await expect(logo).toBeVisible();
-    for (const width of [390, 320]) {
+    for (const width of [390, 320, 768, 810]) {
       await page.setViewportSize({ width, height: 844 });
       const box = (await logo.boundingBox())!;
       const bell = (await page.getByRole("button", { name: /^Notificações/ }).boundingBox())!;
       expect(box.width).toBeGreaterThan(20);
       expect(box.x + box.width).toBeLessThanOrEqual(bell.x);
+      // On a tablet the tabs are in the bar too, between the logo and the bell.
+      if (width >= 768) {
+        const tabs = (await nav(page).boundingBox())!;
+        expect(box.x + box.width).toBeLessThanOrEqual(tabs.x);
+        const last = (await nav(page).getByRole("link").last().boundingBox())!;
+        expect(last.x + last.width).toBeLessThanOrEqual(bell.x);
+      }
       expect(await page.evaluate(() => window.innerWidth)).toBe(width);
     }
   });
@@ -115,10 +122,17 @@ test.describe("menu and notices", () => {
     page,
   }) => {
     await openDemo(page);
+    const fields = page.locator("input:visible, textarea:visible");
+    const check = async () => {
+      await expect(fields.first()).toBeVisible();
+      for (const field of await fields.all()) await expect(field).toHaveCSS("font-size", "16px");
+    };
     await page.goto("/pt/historico");
-    for (const field of await page.locator("input:visible, textarea:visible").all()) {
-      await expect(field).toHaveCSS("font-size", "16px");
-    }
+    await check();
+    await page.goto("/pt/tarefas");
+    await page.getByRole("button", { name: "Nova tarefa" }).tap();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await check();
   });
 });
 
@@ -166,6 +180,28 @@ test.describe("calendar", () => {
     const next = page.url();
     await page.getByRole("link", { name: "Hoje" }).tap();
     await expect(page).not.toHaveURL(next);
+    // At the weekend today is not in the list, and Monday is the one chosen.
+    const now = days(page).and(page.locator("[aria-current=date]"));
+    const chosen = (await now.count()) ? now : days(page).first();
+    await expect(chosen).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("picking a day in the month opens that week on that day, and the month fits on a small screen", async ({
+    page,
+  }) => {
+    await openDemo(page);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.getByRole("button", { name: "Escolher data" }).tap();
+    const month = page.getByRole("dialog", { name: "Escolher data" });
+    await expect(month).toBeInViewport({ ratio: 1 });
+    await month.getByRole("button", { name: "Mês seguinte" }).tap();
+    // The Wednesday of the third row is always in the month on screen.
+    const wednesday = month.getByRole("link").nth(2 * 7 + 2);
+    const number = (await wednesday.innerText()).trim();
+    await wednesday.tap();
+    await expect(page).toHaveURL(/semana=/);
+    await expect(days(page).nth(2)).toHaveAttribute("aria-pressed", "true");
+    await expect(days(page).nth(2)).toContainText(number);
   });
 
   test("sending the assistant by link with a project", async ({ page }) => {
@@ -396,7 +432,9 @@ test.describe("tutorial and widths", () => {
     const next = balloon.getByRole("button", { name: "Seguinte" });
     await expect(balloon).toContainText("Enviar o assistente");
     await next.tap();
-    await expect(balloon).toContainText("Quando envias o assistente, vês aqui");
+    await expect(balloon).toContainText(
+      "Quando envias o assistente, aparece por baixo deste botão",
+    );
     await next.tap();
     await expect(balloon).toContainText("A tua semana");
     await next.tap();

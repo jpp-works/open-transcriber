@@ -65,7 +65,7 @@ export async function MemberTopBar() {
       <TopBar
         start={
           <>
-            <div className="flex items-center gap-4 max-md:min-w-0 max-md:gap-3">
+            <div className="flex items-center gap-4 max-lg:min-w-0 max-md:gap-3">
               <AppLogo name={app("name")} />
               {companyLogo && <CompanyMark name={ctx.companyName} src={companyLogo} />}
             </div>

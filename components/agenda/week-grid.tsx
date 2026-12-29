@@ -142,7 +142,7 @@ export function WeekToolbar({ monday, today }: { monday: IsoDate; today: IsoDate
         <PopoverContent
           align="start"
           collisionPadding={12}
-          className="w-[296px] p-3"
+          className="w-[296px] p-3 max-md:max-h-(--radix-popover-content-available-height) max-md:overflow-y-auto"
           aria-label={t("pickDate")}
         >
           <MonthPicker

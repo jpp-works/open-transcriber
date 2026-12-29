@@ -432,7 +432,7 @@ function TaskCard({
         </span>
         <span
           className={cn(
-            "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs",
+            "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs max-lg:ml-auto",
             state === "overdue"
               ? "bg-destructive/10 font-medium text-destructive"
               : state === "today" || state === "tomorrow"

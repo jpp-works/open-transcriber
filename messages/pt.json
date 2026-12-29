@@ -1461,7 +1461,7 @@
     "skip": "Saltar",
     "progress": "{current} de {total}",
     "phone": {
-      "agenda-active": "Quando envias o assistente, vês aqui em que reuniões está: em sala de espera, a gravar ou a processar. Aceita-o na reunião para começar a gravar.",
+      "agenda-active": "Quando envias o assistente, aparece por baixo deste botão em que reuniões está: em sala de espera, a gravar ou a processar. Aceita-o na reunião para começar a gravar.",
       "tasks-board": "As tarefas que saem das reuniões, com responsável e prazo. Abre uma tarefa para mudar o Estado."
     },
     "steps": {
