@@ -4,7 +4,7 @@ A web app that sends an assistant to your online meetings, writes down what was 
 
 Started as a personal project and has since been developed for a consulting firm.
 
-**[Try the demo](https://jpp-works.github.io/open-transcriber/)**: it opens without signing up, with sample data and a simulated assistant. It runs entirely in your browser: nothing you type leaves the page, and reloading starts over. It is made for computers, not phones.
+**[Try the demo](https://jpp-works.github.io/open-transcriber/)**: it opens without signing up, with sample data and a simulated assistant. It runs entirely in your browser: nothing you type leaves the page, and reloading starts over.
 
 ![A meeting: summary, decisions with speaker and minute, tasks and participants](components/landing/meeting-en.webp)
 
