@@ -111,6 +111,9 @@ next-env.d.ts
 /*.jpeg
 /*.webp
 
+# private working folder, a separate repository that never goes to GitHub
+/private/
+
 # local notes and tool settings
 PONTE.md
 CLAUDE.local.md

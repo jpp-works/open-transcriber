@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generated Prisma client.
     "generated/**",
+    // Private working folder (not in this repository).
+    "private/**",
   ]),
 ]);
 
