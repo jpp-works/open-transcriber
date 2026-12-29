@@ -31,6 +31,8 @@ export const E2E_DOMAINS = {
   minutesTemplate: "ata.example.test",
   /** Content-Security-Policy: going through the app without violations (csp.spec.ts). */
   csp: "csp.example.test",
+  /** The app on a phone (mobile.spec.ts). */
+  mobile: "telemovel.example.test",
 } as const;
 
 /** Where the demo requests go in the test app (DEMO_REQUEST_TO). */

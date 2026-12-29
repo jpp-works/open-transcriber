@@ -18,10 +18,10 @@ It lives in the `demo` branch, apart from `main`: the hosted app is published fr
 ```bash
 pnpm demo:build    # sample database (demo/generated) and site (demo/dist)
 pnpm demo:preview  # opens the built site at http://localhost:4600
-pnpm test:demo     # demo tests in Chromium (builds first)
+pnpm test:demo     # demo tests in Chromium, on a computer and on a phone (builds first)
 ```
 
-With `DEMO_BROWSERS=all`, the main journey also runs in Firefox and WebKit (this is what CI does).
+With `DEMO_BROWSERS=all`, the main journey also runs in Firefox and WebKit, and the phone tests in WebKit (this is what CI does).
 
 ## How it works
 

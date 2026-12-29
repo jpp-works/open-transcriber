@@ -23,14 +23,14 @@ const PARAM: Record<ManagementTab, string> = {
 };
 
 // Admin tabs: a group in secondary with the active one in card. They are links: each tab loads only
-// its own data and has its own URL.
+// its own data and has its own URL. On a phone they take as many lines as needed: none is hidden.
 export async function ManagementTabs({ active }: { active: ManagementTab }) {
   const t = await getTranslations("Management");
   return (
     <nav
       aria-label={t("tabsLabel")}
       data-tour="management"
-      className="inline-flex flex-wrap gap-1 rounded-full bg-secondary p-1"
+      className="inline-flex flex-wrap gap-1 rounded-full bg-secondary p-1 max-md:w-full max-md:rounded-lg"
     >
       {MANAGEMENT_TABS.map((tab) => (
         <Link
@@ -38,7 +38,7 @@ export async function ManagementTabs({ active }: { active: ManagementTab }) {
           href={{ pathname: "/management", query: { separador: PARAM[tab] } }}
           aria-current={tab === active ? "page" : undefined}
           className={cn(
-            "inline-flex h-[34px] items-center rounded-full px-3.5 text-sm outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
+            "inline-flex h-[34px] items-center rounded-full px-3.5 text-sm max-md:h-10 max-md:px-2.5 outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
             tab === active ? "bg-card font-semibold" : "font-medium hover:bg-card/60",
           )}
         >

@@ -219,10 +219,10 @@ export function MeetingView({
         {nav(`nav.${SCREEN_LABEL[back.pathname]}`)}
       </Link>
 
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 max-md:flex-col">
         <Header meeting={meeting} timeZone={timeZone} />
         <div
-          className="flex shrink-0 gap-2"
+          className="flex shrink-0 gap-2 max-md:w-full"
           data-tour={meeting.canShare && ready ? "meeting-share" : undefined}
         >
           {meeting.canShare && ready && current && (
@@ -235,7 +235,7 @@ export function MeetingView({
           {meeting.canShare && ready && (
             <Button
               type="button"
-              className="h-10 shrink-0 gap-2 px-4"
+              className="h-10 shrink-0 gap-2 px-4 max-md:h-11 max-md:flex-1"
               onClick={() => setShareOpen(true)}
             >
               <Share2 aria-hidden className="size-4" strokeWidth={1.5} />
@@ -245,8 +245,9 @@ export function MeetingView({
         </div>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-6">
-        <div className="flex min-w-0 flex-col gap-6">
+      {/* Narrower than 1024 px, who took part and who it was shared with go to the end. */}
+      <div className="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-6 max-lg:grid-cols-1 max-md:gap-4">
+        <div className="flex min-w-0 flex-col gap-6 max-md:gap-4">
           {(!ready || tabs.length > 0) && (
             <section className="rounded-lg border bg-card shadow-card">
               {ready ? (
@@ -269,7 +270,7 @@ export function MeetingView({
                           {rewriting && (
                             <p
                               role="status"
-                              className="mx-6 mt-6 flex items-center gap-2 rounded-md bg-status-tint px-3 py-2.5 text-[13px] text-primary"
+                              className="mx-6 mt-6 flex items-center gap-2 rounded-md bg-status-tint max-md:mx-4 max-md:mt-4 px-3 py-2.5 text-[13px] text-primary"
                             >
                               <RefreshCw
                                 aria-hidden
@@ -388,7 +389,9 @@ function Header({ meeting, timeZone }: { meeting: MeetingViewData; timeZone: str
     <div className="flex min-w-0 flex-col gap-2.5">
       <ZoneKicker zone="meeting" className="mb-0" />
       <div className="flex flex-wrap items-center gap-2.5">
-        <h1 className="text-display">{meeting.title}</h1>
+        <h1 className="text-display break-words max-md:text-[26px] max-md:leading-8">
+          {meeting.title}
+        </h1>
         <span
           className={cn(
             "inline-flex h-6 items-center gap-1.5 rounded-full border bg-card px-2.5 text-xs font-medium",
@@ -570,12 +573,12 @@ function Tabs({
   return (
     <div
       data-tour="meeting-summary"
-      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-6"
+      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-6 max-md:gap-y-0 max-md:px-4"
     >
       <div
         role="tablist"
         aria-label={t("contentLabel")}
-        className="flex gap-6"
+        className="flex gap-6 max-md:gap-5"
         onKeyDown={onKeyDown}
       >
         {tabs.map((id) => (
@@ -593,7 +596,7 @@ function Tabs({
             tabIndex={tab === id ? 0 : -1}
             onClick={() => onTab(id)}
             className={cn(
-              "-mb-px h-[52px] border-b-2 px-0.5 text-sm outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
+              "-mb-px h-[52px] border-b-2 px-0.5 text-sm max-md:whitespace-nowrap outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
               tab === id
                 ? "border-primary font-semibold text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",
@@ -831,7 +834,7 @@ function TranscriptPanel({
   }
 
   return (
-    <div className="flex flex-col gap-2 px-6 pt-5 pb-6">
+    <div className="flex flex-col gap-2 px-6 pt-5 pb-6 max-md:px-4 max-md:pt-4">
       <div className="mb-2 flex h-10 items-center gap-2 rounded-md border border-input px-3 text-muted-foreground focus-within:ring-3 focus-within:ring-ring/30">
         <Search aria-hidden className="size-4" strokeWidth={1.5} />
         <input
@@ -916,7 +919,7 @@ function TasksCard({
       aria-labelledby="tasks-h"
       className="overflow-hidden rounded-lg border bg-card shadow-card"
     >
-      <div className="flex h-[53px] items-center justify-between gap-3 px-6">
+      <div className="flex h-[53px] items-center justify-between gap-3 px-6 max-md:px-4">
         <div className="flex items-center gap-2">
           <h2 id="tasks-h" className="text-sm font-semibold">
             {t("title")}
@@ -938,7 +941,7 @@ function TasksCard({
         )}
       </div>
       {meeting.tasks.length === 0 && (
-        <p className="border-t px-6 py-4 text-sm text-muted-foreground">{t("empty")}</p>
+        <p className="border-t px-6 py-4 text-sm max-md:px-4 text-muted-foreground">{t("empty")}</p>
       )}
       <ul>
         {meeting.tasks.map((task) => (
@@ -1001,7 +1004,8 @@ function TaskRow({
   return (
     <li
       data-testid="meeting-task"
-      className="grid grid-cols-[18px_minmax(0,1fr)_24px_88px] items-center gap-3 border-t px-6 py-3"
+      // On a phone the due date goes under the text.
+      className="grid grid-cols-[18px_minmax(0,1fr)_24px_88px] items-center gap-3 border-t px-6 py-3 max-md:grid-cols-[18px_minmax(0,1fr)_24px] max-md:items-start max-md:gap-y-1 max-md:px-4"
     >
       <Checkbox
         checked={done}
@@ -1045,7 +1049,7 @@ function TaskRow({
       </span>
       <span
         className={cn(
-          "text-right text-xs text-muted-foreground",
+          "text-right text-xs text-muted-foreground max-md:col-start-2 max-md:text-left",
           !done && (state === "today" || state === "tomorrow") && "font-medium text-warning",
           !done && state === "overdue" && "font-medium text-destructive",
         )}
