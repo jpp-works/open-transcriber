@@ -71,8 +71,8 @@ export function SummaryToolbar({
 
   if (editing) {
     return (
-      <div className="flex items-center gap-2 py-2 max-md:w-full max-md:border-t">
-        <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-medium text-primary max-md:mr-auto">
+      <div className="flex items-center gap-2 py-2 max-md:w-full max-md:flex-wrap max-md:justify-end max-md:border-t">
+        <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-medium text-primary max-md:w-full">
           <PenLine aria-hidden className="size-3.5" strokeWidth={1.5} />
           {t("summaryHeader.editing")}
         </span>

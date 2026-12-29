@@ -77,6 +77,7 @@ export function NotificationsBell({
         )}
       </PopoverTrigger>
       <PopoverContent
+        collisionPadding={16}
         className="w-[360px] max-w-(--radix-popover-content-available-width) gap-0.5"
         aria-labelledby="notifications-title"
         // Right below the top bar (64 px).

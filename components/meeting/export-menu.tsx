@@ -88,6 +88,7 @@ export function ExportMenu({
       </PopoverTrigger>
       <PopoverContent
         align="end"
+        collisionPadding={16}
         className="flex w-[260px] flex-col gap-0.5 p-1.5"
         aria-label={t("button")}
       >

@@ -236,6 +236,14 @@ test.describe("meeting", () => {
     await expect(dialog).toHaveCount(0);
   });
 
+  test("editing the summary fits even at 320 px", async ({ page }) => {
+    await openMeeting(page);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.getByRole("button", { name: "Editar", exact: true }).tap();
+    await expect(page.getByRole("button", { name: "Guardar alterações" })).toBeVisible();
+    await expectFits(page);
+  });
+
   test("the minute of a decision opens the transcript at that point", async ({ page }) => {
     await openMeeting(page);
     await page.getByRole("button", { name: /00:05:02/ }).tap();
@@ -327,8 +335,11 @@ test.describe("admin", () => {
 });
 
 test.describe("tutorial and widths", () => {
-  test("the tutorial goes through every step inside the screen", async ({ page }) => {
+  test("the tutorial goes through every step inside the screen, even a small one", async ({
+    page,
+  }) => {
     test.setTimeout(90_000);
+    await page.setViewportSize({ width: 320, height: 568 });
     await page.goto("/pt/demo");
     await page.waitForURL(/\/pt\/agenda/, { timeout: 60_000 });
     const balloon = page.locator(".driver-popover");

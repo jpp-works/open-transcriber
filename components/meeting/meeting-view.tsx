@@ -578,7 +578,7 @@ function Tabs({
       <div
         role="tablist"
         aria-label={t("contentLabel")}
-        className="flex gap-6"
+        className="flex gap-6 max-md:gap-5"
         onKeyDown={onKeyDown}
       >
         {tabs.map((id) => (
@@ -596,7 +596,7 @@ function Tabs({
             tabIndex={tab === id ? 0 : -1}
             onClick={() => onTab(id)}
             className={cn(
-              "-mb-px h-[52px] border-b-2 px-0.5 text-sm outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
+              "-mb-px h-[52px] border-b-2 px-0.5 text-sm max-md:whitespace-nowrap outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
               tab === id
                 ? "border-primary font-semibold text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",

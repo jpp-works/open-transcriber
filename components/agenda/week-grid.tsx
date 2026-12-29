@@ -139,7 +139,12 @@ export function WeekToolbar({ monday, today }: { monday: IsoDate; today: IsoDate
           {label}
           <ChevronDown aria-hidden className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-[296px] p-3" aria-label={t("pickDate")}>
+        <PopoverContent
+          align="start"
+          collisionPadding={12}
+          className="w-[296px] p-3"
+          aria-label={t("pickDate")}
+        >
           <MonthPicker
             monday={monday}
             today={today}

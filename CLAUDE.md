@@ -25,7 +25,7 @@ The owner is João, who does not write code. Talk to him in European Portuguese.
 
 - Only the design tokens in `app/globals.css`: no loose colours, radii or shadows.
 - No interface text in the code: everything in `messages/pt.json` and `messages/en.json`.
-- Desktop only, from 1280 px. The landing page also works on phones.
+- Works on computers and phones. Below 768 px: menu at the bottom and one column. From 768 to 1023 px: the computer layout, with side-by-side areas stacked. Changes for phones must not change anything from 1024 px up.
 - Visible focus, keyboard, `Esc` closes panels, labels on every field, `prefers-reduced-motion` respected.
 
 ## Working
