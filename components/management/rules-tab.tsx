@@ -75,11 +75,11 @@ export function RulesTab({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-6">
+      <div className="flex items-start justify-between gap-6 max-md:flex-col max-md:gap-3">
         <p className="max-w-[620px] text-muted-foreground">{t("help")}</p>
         <Button
           type="button"
-          className="h-10 gap-2 px-4"
+          className="h-10 gap-2 px-4 max-md:h-12 max-md:w-full max-md:text-[15px]"
           onClick={() => {
             setEditing("new");
             setOpen(true);
@@ -165,7 +165,7 @@ function RuleCard({
   return (
     <section
       aria-label={when}
-      className="flex items-center justify-between gap-6 rounded-lg border bg-card shadow-card px-5 py-4"
+      className="flex items-center justify-between gap-6 rounded-lg border bg-card px-5 py-4 shadow-card max-md:flex-col max-md:items-stretch max-md:gap-3 max-md:px-4"
     >
       <div
         className={cn(
@@ -188,14 +188,24 @@ function RuleCard({
         </div>
         <span className="text-[13px] text-muted-foreground">{t("includes", { parts })}</span>
       </div>
-      <div className={cn("flex flex-none items-center gap-3", !enabled && "opacity-60")}>
+      <div
+        className={cn(
+          "flex flex-none items-center gap-3 max-md:justify-between",
+          !enabled && "opacity-60",
+        )}
+      >
         <Switch
           checked={enabled}
           disabled={pending}
           onCheckedChange={toggle}
           aria-label={`${t("toggle")}: ${when}`}
         />
-        <Button type="button" variant="outline" className="h-8 px-3" onClick={onEdit}>
+        <Button
+          type="button"
+          variant="outline"
+          className="h-8 px-3 max-md:h-10 max-md:px-4"
+          onClick={onEdit}
+        >
           {t("edit")}
         </Button>
       </div>

@@ -139,7 +139,7 @@ export function SettingsTab({
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 items-start gap-4">
+      <div className="grid grid-cols-2 items-start gap-4 max-lg:grid-cols-1">
         <section
           aria-labelledby="settings-company"
           className="flex flex-col gap-4 rounded-lg border bg-card shadow-card p-5"
@@ -253,7 +253,7 @@ export function SettingsTab({
         </section>
       </div>
 
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex items-center justify-end gap-3 max-md:flex-wrap">
         {dirty && !pending && (
           <span className="text-[13px] text-muted-foreground">{t("unsaved")}</span>
         )}
