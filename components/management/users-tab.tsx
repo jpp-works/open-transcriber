@@ -126,7 +126,11 @@ export function UsersTab({
               <th role="columnheader" scope="col" className="p-3 text-left font-medium">
                 {t("users.columns.access")}
               </th>
-              <th role="columnheader" scope="col" className="p-3 text-right font-medium">
+              <th
+                role="columnheader"
+                scope="col"
+                className="p-3 text-right font-medium lg:min-w-26"
+              >
                 {t("users.columns.meetings")}
               </th>
               <th role="columnheader" scope="col" className="p-3 text-left font-medium">

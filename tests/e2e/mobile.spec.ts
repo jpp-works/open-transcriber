@@ -141,6 +141,9 @@ test.describe("menu and notices", () => {
         // First line: the notice and the tutorial. Second: the three people.
         expect(Math.abs((await middle(notice)) - (await middle(tutorial)))).toBeLessThan(4);
         const line = await middle(people.first());
+        const viewAs = banner.getByText(pt ? "Ver como" : "View as", { exact: true });
+        await expect(viewAs).toBeVisible();
+        expect(Math.abs((await middle(viewAs)) - line)).toBeLessThan(4);
         expect(line - (await middle(notice))).toBeGreaterThan(16);
         for (const person of await people.all()) {
           expect(Math.abs((await middle(person)) - line)).toBeLessThan(1);

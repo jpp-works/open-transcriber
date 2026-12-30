@@ -51,7 +51,7 @@ export function DemoBanner({ role }: { role: DemoRole }) {
         className="inline-flex items-center gap-2 max-md:order-1 max-md:col-span-2"
         data-tour="view-as"
       >
-        <span className="text-muted-foreground max-[23rem]:hidden" aria-hidden>
+        <span className="text-muted-foreground max-[22.4rem]:hidden" aria-hidden>
           {t("viewAs")}
         </span>
         <SegmentedControl
