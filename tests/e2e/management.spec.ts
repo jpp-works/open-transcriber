@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { E2E_DOMAINS } from "./constants";
 import { countEmails, fillSignIn, signIn, waitForEmail } from "./helpers";
 
@@ -54,12 +54,23 @@ test.describe("users", () => {
     await expect(rows(page)).toHaveCount(1);
   });
 
-  test("the Edit button is whole and inside the table, from 1024 px up", async ({ page }) => {
+  test("the table is aligned and the Edit button is whole, on tablets and computers", async ({
+    page,
+  }) => {
     await signIn(page, at("rui.almeida"));
     await page.goto("/pt/gestao");
     await expect(row(page, "Marta Silva")).toContainText("Project manager");
-    for (const width of [1024, 1152, 1280]) {
+    for (const width of [768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
+      // The "Name" heading starts where the rows do.
+      const start = (cell: Locator) =>
+        cell.evaluate(
+          (el) => el.getBoundingClientRect().x + parseFloat(getComputedStyle(el).paddingLeft),
+        );
+      expect(await start(page.getByRole("columnheader", { name: "Nome" }))).toBeCloseTo(
+        await start(row(page, "Marta Silva").getByRole("rowheader")),
+        0,
+      );
       const card = (await page.getByRole("table").locator("..").boundingBox())!;
       const edit = (await page.getByRole("button", { name: "Editar Marta Silva" }).boundingBox())!;
       expect(edit.x + edit.width).toBeLessThan(card.x + card.width);

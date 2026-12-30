@@ -116,11 +116,7 @@ export function UsersTab({
         <table role="table" className="w-full border-collapse text-sm max-md:block">
           <thead role="rowgroup" className="max-md:sr-only">
             <tr role="row" className="text-xs text-muted-foreground">
-              <th
-                role="columnheader"
-                scope="col"
-                className="py-4 pr-3 pl-2.5 text-left font-medium"
-              >
+              <th role="columnheader" scope="col" className="py-4 pr-3 pl-5 text-left font-medium">
                 {t("users.columns.name")}
               </th>
               <th role="columnheader" scope="col" className="p-3 text-left font-medium">
