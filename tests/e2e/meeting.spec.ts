@@ -288,7 +288,7 @@ test("share with a colleague and by email; the recipient reads only what was inc
   await expect(page.getByRole("tab", { name: "Transcrição" })).toHaveCount(0);
   await expect(
     page.getByText(
-      "Só quem esteve na reunião, o PM do projeto ou um admin pode partilhar e editar.",
+      "Só quem esteve na reunião, o project manager do projeto ou um admin pode partilhar e editar.",
     ),
   ).toBeVisible();
 });
@@ -357,7 +357,7 @@ test("with the summary ready, the project menu no longer mentions auto-sharing",
   await page.getByRole("button", { name: "Mudar o projeto" }).click();
   const menu = page.getByRole("menu");
   await expect(menu).toContainText(
-    "O PM do projeto que escolheres pode ver, editar e partilhar a reunião.",
+    "O project manager do projeto que escolheres pode ver, editar e partilhar a reunião.",
   );
   await expect(menu).not.toContainText("partilha automática");
 });

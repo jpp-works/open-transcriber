@@ -38,7 +38,7 @@ test("view as switches person and permissions, and the tour does not open again"
     dispatchEvent(new PopStateEvent("popstate"));
   });
   await expect(page).toHaveURL(/\/pt\/agenda$/);
-  await viewAs(page, "PM");
+  await viewAs(page, "Project manager");
   await viewAs(page, "Admin");
   await openTab(page, "Gestão");
 });

@@ -26,9 +26,7 @@ test("opens as admin with example data; View as switches person; leaving goes ba
   page,
 }) => {
   await openDemo(page);
-  await expect(banner(page)).toContainText(
-    "Dados de exemplo. Nada do que fazes é guardado nem enviado.",
-  );
+  await expect(banner(page)).toContainText("Dados de exemplo. Nada é guardado nem enviado.");
   // "Sign in" in place of the avatar.
   await expect(page.getByRole("button", { name: "Entrar" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Perfil", exact: true })).toHaveCount(0);

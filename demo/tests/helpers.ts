@@ -21,9 +21,9 @@ export async function openTab(page: Page, name: Tab) {
   await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
 }
 
-export type Role = "Utilizador" | "PM" | "Admin";
+export type Role = "Utilizador" | "Project manager" | "Admin";
 
-/** "Ver como": switches to Joana (user), Marta (PM) or Rui (admin). */
+/** "Ver como": switches to Joana (user), Marta (project manager) or Rui (admin). */
 export async function viewAs(page: Page, role: Role) {
   const button = banner(page).getByRole("button", { name: role, exact: true });
   await button.click();

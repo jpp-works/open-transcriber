@@ -19,6 +19,8 @@ const eslintConfig = defineConfig([
     // Demo: made at build time.
     "demo/generated/**",
     "demo/dist/**",
+    // Private working folder (not in this repository).
+    "private/**",
   ]),
 ]);
 

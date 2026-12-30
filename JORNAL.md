@@ -52,3 +52,15 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 - O que mudou e porquê: a demo pública tinha sido feita antes da versão de telemóvel e não cabia no ecrã. Recebeu a versão atual da app. O botão «Recomeçar», que no telemóvel desaparecia, está agora na barra de cima. Há testes de telemóvel próprios da demo, em Chrome e no motor do Safari. O README deixa de dizer que a demo é só para computador.
 - PR: https://github.com/jpp-works/open-transcriber/pull/8 (demo) e https://github.com/jpp-works/open-transcriber/pull/9 (README) · juntados em 2026-12-29.
 - Pendente: confirmar num iPhone a sério os botões «Seguinte» e «Saltar» da visita guiada, o teclado aberto e o telemóvel deitado.
+
+### 2026-12-29 · 🔴 Risco · Uma só pasta para trabalhar no projeto
+
+- O que mudou e porquê: o João quer ter numa só pasta tudo o que é preciso para trabalhar. O git, o lint, os tipos, os testes e a imagem das cópias passam a ignorar a pasta `private/`, que fica só no computador. O `CLAUDE.md` diz onde está e avisa que o `git clean` pode apagar ficheiros que não estão no git. A app não muda.
+- PR: https://github.com/jpp-works/open-transcriber/pull/10 · juntado em 2026-12-29.
+- Pendente: um teste do telemóvel (`mobile.spec.ts`) falhou uma vez por um arredondamento de 0,00002 px e passou na corrida seguinte; não foi mudado.
+
+### 2026-12-30 · 🟡 Normal · «Project manager» por extenso e faixa da demo mais curta
+
+- O que mudou e porquê: as três aplicações passam a ter um aspeto comum e esta é o modelo. A sigla «PM» passou a «Project manager» em todos os textos, em português e inglês. A faixa da demo tem um texto mais curto e, no telemóvel, duas linhas: o aviso com «Ver tutorial» e, por baixo, «Ver como» com as três opções. Com o nome mais comprido, o botão «Editar» ficava cortado na tabela de utilizadores a 1024 px e a etiqueta partia na ficha da pessoa; estão corrigidos. O título «Nome» da mesma tabela ficou alinhado com as linhas.
+- PR: https://github.com/jpp-works/open-transcriber/pull/11 (app) e https://github.com/jpp-works/open-transcriber/pull/12 (demo) · juntados em 2026-12-30.
+- Pendente: confirmar num telemóvel a sério. O teste do painel «Editar» em `mobile.spec.ts` ainda falha de vez em quando por um arredondamento de 0,00002 px; não foi mudado.

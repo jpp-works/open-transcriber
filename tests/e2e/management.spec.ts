@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { E2E_DOMAINS } from "./constants";
 import { countEmails, fillSignIn, signIn, waitForEmail } from "./helpers";
 
@@ -40,7 +40,7 @@ test.describe("users", () => {
     await expect(row(page, "Inês Carvalho")).toContainText("Convite enviado");
 
     await page.getByRole("combobox", { name: "Acesso" }).click();
-    await page.getByRole("option", { name: "PM" }).click();
+    await page.getByRole("option", { name: "Project manager" }).click();
     await expect(rows(page)).toHaveCount(2);
     await page.getByRole("combobox", { name: "Acesso" }).click();
     await page.getByRole("option", { name: "Todos os acessos" }).click();
@@ -52,6 +52,29 @@ test.describe("users", () => {
     await page.getByRole("option", { name: "Todos" }).click();
     await page.getByPlaceholder("Procurar por nome ou email").fill("sofia");
     await expect(rows(page)).toHaveCount(1);
+  });
+
+  test("the table is aligned and the Edit button is whole, on tablets and computers", async ({
+    page,
+  }) => {
+    await signIn(page, at("rui.almeida"));
+    await page.goto("/pt/gestao");
+    await expect(row(page, "Marta Silva")).toContainText("Project manager");
+    for (const width of [768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      // The "Name" heading starts where the rows do.
+      const start = (cell: Locator) =>
+        cell.evaluate(
+          (el) => el.getBoundingClientRect().x + parseFloat(getComputedStyle(el).paddingLeft),
+        );
+      expect(await start(page.getByRole("columnheader", { name: "Nome" }))).toBeCloseTo(
+        await start(row(page, "Marta Silva").getByRole("rowheader")),
+        0,
+      );
+      const card = (await page.getByRole("table").locator("..").boundingBox())!;
+      const edit = (await page.getByRole("button", { name: "Editar Marta Silva" }).boundingBox())!;
+      expect(edit.x + edit.width).toBeLessThan(card.x + card.width);
+    }
   });
 
   test("new user: emailed invitation; signs in, sets the password and becomes active", async ({
@@ -109,7 +132,9 @@ test.describe("users", () => {
     await sheet.getByRole("combobox", { name: "Acesso" }).click();
     await page.getByRole("option", { name: "Utilizador" }).click();
     await sheet.getByRole("button", { name: "Guardar" }).click();
-    await expect(sheet.getByRole("alert")).toContainText("Esta pessoa ainda é PM de projetos");
+    await expect(sheet.getByRole("alert")).toContainText(
+      "Esta pessoa ainda é project manager de projetos",
+    );
   });
 
   test("deactivating asks for confirmation; the person can no longer sign in", async ({
@@ -164,7 +189,7 @@ test.describe("projects", () => {
 
     // The project without a PM shows the notice.
     await list.getByRole("button", { name: /Migração do ERP/ }).click();
-    await expect(details).toContainText("Indique pelo menos um PM");
+    await expect(details).toContainText("Indique pelo menos um project manager");
 
     await page.getByRole("button", { name: "Novo projeto" }).click();
     const sheet = page.getByRole("dialog", { name: "Novo projeto" });
@@ -204,7 +229,7 @@ test.describe("projects", () => {
     // Switching project recreates the panel: wait for the chosen one before opening the lists.
     await expect(details.getByRole("heading", { name: "Ponte do Norte" })).toBeVisible();
 
-    await details.getByRole("combobox", { name: "Adicionar PM" }).click();
+    await details.getByRole("combobox", { name: "Adicionar project manager" }).click();
     // Only those with PM or admin access.
     await expect(page.getByRole("option")).toHaveText([
       "Rui Almeida",
@@ -220,9 +245,9 @@ test.describe("projects", () => {
 
     // Discard goes back to what is stored.
     await page.getByRole("button", { name: "Descartar" }).click();
-    await expect(details).toContainText("Indique pelo menos um PM");
+    await expect(details).toContainText("Indique pelo menos um project manager");
 
-    await details.getByRole("combobox", { name: "Adicionar PM" }).click();
+    await details.getByRole("combobox", { name: "Adicionar project manager" }).click();
     await page.getByRole("option", { name: "Sofia Rocha" }).click();
     await team.getByRole("combobox", { name: "Adicionar pessoa" }).click();
     await page.getByRole("option", { name: "Joana Faria" }).click();
