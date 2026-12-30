@@ -62,5 +62,5 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 ### 2026-12-30 · 🟡 Normal · «Project manager» por extenso e faixa da demo mais curta
 
 - O que mudou e porquê: as três aplicações passam a ter um aspeto comum e esta é o modelo. A sigla «PM» passou a «Project manager» em todos os textos, em português e inglês. A faixa da demo tem um texto mais curto e, no telemóvel, duas linhas: o aviso com «Ver tutorial» e, por baixo, «Ver como» com as três opções. Com o nome mais comprido, o botão «Editar» ficava cortado na tabela de utilizadores a 1024 px e a etiqueta partia na ficha da pessoa; estão corrigidos. O título «Nome» da mesma tabela ficou alinhado com as linhas.
-- PR: ramos `feature/common-look` (app) e `feature/common-look-demo` (demo) · à espera do PR.
+- PR: https://github.com/jpp-works/open-transcriber/pull/11 (app) e https://github.com/jpp-works/open-transcriber/pull/12 (demo) · juntados em 2026-12-30.
 - Pendente: confirmar num telemóvel a sério. O teste do painel «Editar» em `mobile.spec.ts` ainda falha de vez em quando por um arredondamento de 0,00002 px; não foi mudado.
