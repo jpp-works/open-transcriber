@@ -481,12 +481,12 @@
     },
     "access": {
       "USER": "Utilizador",
-      "PM": "PM",
+      "PM": "Project manager",
       "ADMIN": "Admin"
     },
     "accessHint": {
       "USER": "Envia o assistente e vê as reuniões partilhadas com ele.",
-      "PM": "Vê todas as reuniões dos projetos onde é PM.",
+      "PM": "Vê todas as reuniões dos projetos onde é project manager.",
       "ADMIN": "Vê e gere tudo, incluindo este ecrã."
     },
     "users": {
@@ -516,7 +516,7 @@
       "edit": "Editar",
       "editLabel": "Editar {name}",
       "empty": "Nenhum utilizador corresponde à pesquisa.",
-      "accessHelp": "Utilizador envia o assistente e vê as reuniões partilhadas com ele. PM vê todas as reuniões dos projetos onde é indicado como PM, no separador Projetos. Admin vê e gere tudo.",
+      "accessHelp": "Utilizador envia o assistente e vê as reuniões partilhadas com ele. Project manager vê todas as reuniões dos projetos onde é indicado como project manager, no separador Projetos. Admin vê e gere tudo.",
       "sheet": {
         "newTitle": "Novo utilizador",
         "editTitle": "Editar utilizador",
@@ -528,8 +528,8 @@
         "jobTitlePlaceholder": "Ex.: Engenheira de estruturas",
         "access": "Acesso",
         "projects": "Projetos com acesso",
-        "pmTag": "PM",
-        "pmHint": "PM deste projeto: altera-se no separador Projetos.",
+        "pmTag": "Project manager",
+        "pmHint": "Project manager deste projeto: altera-se no separador Projetos.",
         "noProjects": "Ainda não há projetos.",
         "active": "Acesso ativo",
         "activeHelp": "Desligado, a pessoa deixa de entrar. As reuniões ficam guardadas.",
@@ -578,7 +578,7 @@
         "emailInvalid": "Indique um email válido.",
         "jobTitleTooLong": "A função tem no máximo 120 caracteres.",
         "emailTaken": "Já existe um utilizador com este email.",
-        "stillPm": "Esta pessoa ainda é PM de projetos. Indique outro PM nesses projetos antes de lhe retirar o acesso de PM.",
+        "stillPm": "Esta pessoa ainda é project manager de projetos. Indique outro project manager nesses projetos antes de lhe retirar o acesso de project manager.",
         "lastAdmin": "Tem de haver sempre pelo menos um admin ativo.",
         "self": "Não pode desativar a sua própria conta.",
         "notFound": "Esta pessoa já não pode ser editada.",
@@ -600,9 +600,9 @@
       "meetings": "Reuniões no projeto",
       "context": "Contexto do projeto",
       "edit": "Editar",
-      "pms": "PM",
-      "noPm": "Indique pelo menos um PM para alguém ver todas as reuniões do projeto.",
-      "addPm": "Adicionar PM",
+      "pms": "Project managers",
+      "noPm": "Indique pelo menos um project manager para alguém ver todas as reuniões do projeto.",
+      "addPm": "Adicionar project manager",
       "removeLabel": "Remover {name}",
       "team": "Equipa com acesso",
       "teamHelp": "Vê as reuniões do projeto e recebe as partilhas automáticas.",
@@ -635,8 +635,8 @@
         "nameRequired": "Indique o nome do projeto.",
         "clientTooLong": "O cliente tem no máximo 120 caracteres.",
         "codeTaken": "Já existe um projeto com este código.",
-        "pmNotAllowed": "Só pessoas com acesso PM ou admin podem ser PM.",
-        "pmAndMember": "A mesma pessoa não pode ser PM e da equipa do projeto.",
+        "pmNotAllowed": "Só pessoas com acesso de project manager ou admin podem ser project managers.",
+        "pmAndMember": "A mesma pessoa não pode ser project manager e da equipa do projeto.",
         "notFound": "Este projeto já não está disponível.",
         "invalidInput": "Verifique os valores indicados.",
         "generic": "Não foi possível guardar. Tente outra vez.",
@@ -829,7 +829,7 @@
       "label": "Projeto",
       "none": "Sem projeto",
       "help": "Sem projeto, o resumo não usa o contexto do projeto.",
-      "manager": "Quem é PM deste projeto pode ver, editar e partilhar a reunião.",
+      "manager": "Quem é project manager deste projeto pode ver, editar e partilhar a reunião.",
       "sharing": "Quando o resumo ficar pronto, a partilha automática deste projeto pode enviar a reunião {to, select, colleagues {a colegas} externals {por email a participantes de fora da empresa} other {a colegas e, por email, a participantes de fora da empresa}}.",
       "transcript": "Pode incluir a transcrição completa."
     },
@@ -985,7 +985,7 @@
     "summaryFailed": {
       "title": "Não foi possível gerar o resumo",
       "canRetry": "A transcrição está guardada. Tenta gerar o resumo de novo.",
-      "cannotRetry": "A transcrição está guardada. Quem esteve na reunião, o PM do projeto ou um admin pode gerar o resumo de novo.",
+      "cannotRetry": "A transcrição está guardada. Quem esteve na reunião, o project manager do projeto ou um admin pode gerar o resumo de novo.",
       "retry": "Gerar de novo",
       "retrying": "A gerar…"
     },
@@ -1046,8 +1046,8 @@
       "notes": "Observações",
       "notesPlaceholder": "Contexto, links ou o que for preciso para fazer a tarefa.",
       "ownerHint": "O responsável recebe uma notificação. Só colegas da plataforma.",
-      "selfHint": "Como Utilizador, só podes criar tarefas para ti. Um PM ou um admin pode atribuí-las a outras pessoas.",
-      "locked": "Só o responsável, o PM do projeto ou um admin pode alterar esta tarefa.",
+      "selfHint": "Como Utilizador, só podes criar tarefas para ti. Um project manager ou um admin pode atribuí-las a outras pessoas.",
+      "locked": "Só o responsável, o project manager do projeto ou um admin pode alterar esta tarefa.",
       "create": "Criar tarefa",
       "save": "Guardar",
       "saving": "A guardar…",
@@ -1137,7 +1137,7 @@
       "onPlatform": "Na plataforma",
       "byEmail": "Resumo por email",
       "empty": "Ainda não foi partilhada.",
-      "outsiderNote": "Só quem esteve na reunião, o PM do projeto ou um admin pode partilhar e editar."
+      "outsiderNote": "Só quem esteve na reunião, o project manager do projeto ou um admin pode partilhar e editar."
     },
     "shareDialog": {
       "title": "Partilhar reunião",
@@ -1163,7 +1163,7 @@
       "choose": "Escolher",
       "change": "Mudar o projeto",
       "remove": "Sem projeto",
-      "manager": "O PM do projeto que escolheres pode ver, editar e partilhar a reunião.",
+      "manager": "O project manager do projeto que escolheres pode ver, editar e partilhar a reunião.",
       "sharing": "Quando o resumo ficar pronto, a partilha automática desse projeto pode enviar a reunião a colegas e para fora da empresa, e pode incluir a transcrição."
     },
     "summaryToasts": {
@@ -1401,7 +1401,7 @@
       "noProject": "Sem projeto",
       "ownerHint": "O responsável recebe uma notificação. Só colegas da plataforma.",
       "selfHint": "Como Utilizador, só podes criar tarefas para ti.",
-      "readOnly": "Só o responsável, o PM do projeto ou um admin pode alterar esta tarefa.",
+      "readOnly": "Só o responsável, o project manager do projeto ou um admin pode alterar esta tarefa.",
       "byLine": "Criada por {name} · {date}",
       "byAI": "Sugerida pelo resumo · {date}",
       "create": "Criar tarefa",
@@ -1425,7 +1425,7 @@
       "moved": "Movida para {column}",
       "locked": {
         "title": "Não podes mover esta tarefa",
-        "description": "Só o responsável, o PM do projeto ou um admin a pode mover."
+        "description": "Só o responsável, o project manager do projeto ou um admin a pode mover."
       }
     },
     "mentioned": "Mencionado: {name}"
@@ -1434,11 +1434,12 @@
     "banner": {
       "label": "Demonstração",
       "tag": "Demonstração",
-      "text": "Dados de exemplo. Nada do que fazes é guardado nem enviado.",
+      "text": "Dados de exemplo. Nada é guardado nem enviado.",
+      "shortText": "Dados de exemplo. Nada é guardado.",
       "viewAs": "Ver como",
       "roles": {
         "USER": "Utilizador",
-        "PM": "PM",
+        "PM": "Project manager",
         "ADMIN": "Admin"
       },
       "exit": "Sair da demonstração",
@@ -1515,7 +1516,7 @@
       },
       "view-as": {
         "title": "Ver como",
-        "description": "Vê a app como Utilizador, PM ou Admin. Cada um vê reuniões e separadores diferentes."
+        "description": "Vê a app como Utilizador, Project manager ou Admin. Cada um vê reuniões e separadores diferentes."
       }
     }
   },

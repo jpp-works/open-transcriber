@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { E2E_DOMAINS, TUTORIAL_DOMAIN } from "./constants";
 import { measure, signIn } from "./helpers";
 
@@ -117,6 +117,45 @@ test.describe("menu and notices", () => {
       expect(await page.evaluate(() => window.innerWidth)).toBe(width);
     }
   });
+
+  for (const locale of ["pt", "en"] as const) {
+    test(`the demo banner has two lines, with the three people side by side (${locale})`, async ({
+      page,
+    }) => {
+      await openDemo(page, locale);
+      const pt = locale === "pt";
+      const banner = page.getByRole("region", { name: pt ? "Demonstração" : "Demo", exact: true });
+      const notice = banner.getByText(
+        pt ? "Dados de exemplo. Nada é guardado." : "Sample data. Nothing is saved.",
+        { exact: true },
+      );
+      const tutorial = banner.getByRole("button", { name: pt ? "Ver tutorial" : "View tutorial" });
+      const people = banner.getByRole("group").getByRole("button");
+      await expect(people).toHaveText([pt ? "Utilizador" : "User", "Project manager", "Admin"]);
+      for (const width of [360, 393]) {
+        await page.setViewportSize({ width, height: 844 });
+        const middle = async (item: Locator) => {
+          const box = (await item.boundingBox())!;
+          return box.y + box.height / 2;
+        };
+        // First line: the notice and the tutorial. Second: the three people.
+        expect(Math.abs((await middle(notice)) - (await middle(tutorial)))).toBeLessThan(4);
+        const line = await middle(people.first());
+        const viewAs = banner.getByText(pt ? "Ver como" : "View as", { exact: true });
+        await expect(viewAs).toBeVisible();
+        expect(Math.abs((await middle(viewAs)) - line)).toBeLessThan(4);
+        expect(line - (await middle(notice))).toBeGreaterThan(16);
+        for (const person of await people.all()) {
+          expect(Math.abs((await middle(person)) - line)).toBeLessThan(1);
+          await expect(person).toBeInViewport({ ratio: 1 });
+          // The name fits on a single line inside its button.
+          expect(await person.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+          expect((await person.boundingBox())!.height).toBeLessThan(32);
+        }
+        await expectFits(page);
+      }
+    });
+  }
 
   test("fields have 16 px text, so the iPhone does not zoom in when they are tapped", async ({
     page,

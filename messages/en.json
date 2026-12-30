@@ -481,12 +481,12 @@
     },
     "access": {
       "USER": "User",
-      "PM": "PM",
+      "PM": "Project manager",
       "ADMIN": "Admin"
     },
     "accessHint": {
       "USER": "Sends the assistant and sees meetings shared with them.",
-      "PM": "Sees every meeting in the projects where they are PM.",
+      "PM": "Sees every meeting in the projects where they are a project manager.",
       "ADMIN": "Sees and manages everything, including this screen."
     },
     "users": {
@@ -516,7 +516,7 @@
       "edit": "Edit",
       "editLabel": "Edit {name}",
       "empty": "No users match your search.",
-      "accessHelp": "Users send the assistant and see meetings shared with them. PMs see every meeting in the projects where they are PM, in the Projects tab. Admins see and manage everything.",
+      "accessHelp": "Users send the assistant and see meetings shared with them. Project managers see every meeting in the projects where they are a project manager, in the Projects tab. Admins see and manage everything.",
       "sheet": {
         "newTitle": "New user",
         "editTitle": "Edit user",
@@ -528,8 +528,8 @@
         "jobTitlePlaceholder": "E.g. Structural engineer",
         "access": "Access",
         "projects": "Projects with access",
-        "pmTag": "PM",
-        "pmHint": "PM of this project: change it in the Projects tab.",
+        "pmTag": "Project manager",
+        "pmHint": "Project manager of this project: change it in the Projects tab.",
         "noProjects": "No projects yet.",
         "active": "Access active",
         "activeHelp": "When off, the person can no longer sign in. Meetings are kept.",
@@ -578,7 +578,7 @@
         "emailInvalid": "Enter a valid email.",
         "jobTitleTooLong": "The role can have up to 120 characters.",
         "emailTaken": "A user with this email already exists.",
-        "stillPm": "This person is still PM of projects. Assign another PM to those projects before removing their PM access.",
+        "stillPm": "This person is still a project manager on some projects. Assign another project manager to those projects before removing their project manager access.",
         "lastAdmin": "There must always be at least one active admin.",
         "self": "You can't deactivate your own account.",
         "notFound": "This person can no longer be edited.",
@@ -601,8 +601,8 @@
       "context": "Project context",
       "edit": "Edit",
       "pms": "Project managers",
-      "noPm": "Add at least one PM so someone sees all the project meetings.",
-      "addPm": "Add PM",
+      "noPm": "Add at least one project manager so someone sees all the project meetings.",
+      "addPm": "Add project manager",
       "removeLabel": "Remove {name}",
       "team": "Team with access",
       "teamHelp": "Sees the project meetings and gets auto-shares.",
@@ -635,8 +635,8 @@
         "nameRequired": "Enter the project name.",
         "clientTooLong": "The client can have up to 120 characters.",
         "codeTaken": "There is already a project with this code.",
-        "pmNotAllowed": "Only people with PM or admin access can be PM.",
-        "pmAndMember": "The same person can't be both PM and team member of the project.",
+        "pmNotAllowed": "Only people with project manager or admin access can be project managers.",
+        "pmAndMember": "The same person can't be both a project manager and a team member of the project.",
         "notFound": "This project is no longer available.",
         "invalidInput": "Check the values entered.",
         "generic": "Couldn't save. Please try again.",
@@ -829,7 +829,7 @@
       "label": "Project",
       "none": "No project",
       "help": "Without a project, the summary doesn't use the project's context.",
-      "manager": "This project's PM can view, edit and share the meeting.",
+      "manager": "The project manager of this project can view, edit and share the meeting.",
       "sharing": "Once the summary is ready, this project's automatic sharing may send the meeting {to, select, colleagues {to colleagues} externals {by email to participants outside the company} other {to colleagues and, by email, to participants outside the company}}.",
       "transcript": "It may include the full transcript."
     },
@@ -985,7 +985,7 @@
     "summaryFailed": {
       "title": "Couldn't generate the summary",
       "canRetry": "The transcript is saved. Try generating the summary again.",
-      "cannotRetry": "The transcript is saved. Anyone who attended the meeting, the project PM or an admin can generate the summary again.",
+      "cannotRetry": "The transcript is saved. Anyone who attended the meeting, the project manager or an admin can generate the summary again.",
       "retry": "Regenerate",
       "retrying": "Generating…"
     },
@@ -1046,8 +1046,8 @@
       "notes": "Details",
       "notesPlaceholder": "Context, links or anything needed to do the task.",
       "ownerHint": "The owner gets a notification. Platform colleagues only.",
-      "selfHint": "As a User, you can only create tasks for yourself. A PM or an admin can assign them to other people.",
-      "locked": "Only the owner, the project PM or an admin can change this task.",
+      "selfHint": "As a User, you can only create tasks for yourself. A project manager or an admin can assign them to other people.",
+      "locked": "Only the owner, the project manager or an admin can change this task.",
       "create": "Create task",
       "save": "Save",
       "saving": "Saving…",
@@ -1137,7 +1137,7 @@
       "onPlatform": "On the platform",
       "byEmail": "Summary by email",
       "empty": "Not shared yet.",
-      "outsiderNote": "Only people who were in the meeting, the project PM or an admin can share and edit."
+      "outsiderNote": "Only people who were in the meeting, the project manager or an admin can share and edit."
     },
     "shareDialog": {
       "title": "Share meeting",
@@ -1163,7 +1163,7 @@
       "choose": "Choose",
       "change": "Change project",
       "remove": "No project",
-      "manager": "The PM of the project you choose can view, edit and share the meeting.",
+      "manager": "The project manager of the project you choose can view, edit and share the meeting.",
       "sharing": "Once the summary is ready, that project's automatic sharing may send the meeting to colleagues and outside the company, and may include the transcript."
     },
     "summaryToasts": {
@@ -1401,7 +1401,7 @@
       "noProject": "No project",
       "ownerHint": "The owner gets a notification. Platform colleagues only.",
       "selfHint": "As a User, you can only create tasks for yourself.",
-      "readOnly": "Only the owner, the project PM or an admin can change this task.",
+      "readOnly": "Only the owner, the project manager or an admin can change this task.",
       "byLine": "Created by {name} · {date}",
       "byAI": "Suggested by the summary · {date}",
       "create": "Create task",
@@ -1425,7 +1425,7 @@
       "moved": "Moved to {column}",
       "locked": {
         "title": "You cannot move this task",
-        "description": "Only the owner, the project PM or an admin can move it."
+        "description": "Only the owner, the project manager or an admin can move it."
       }
     },
     "mentioned": "Mentioned: {name}"
@@ -1434,11 +1434,12 @@
     "banner": {
       "label": "Demo",
       "tag": "Demo",
-      "text": "Sample data. Nothing you do is saved or sent.",
+      "text": "Sample data. Nothing is saved or sent.",
+      "shortText": "Sample data. Nothing is saved.",
       "viewAs": "View as",
       "roles": {
         "USER": "User",
-        "PM": "PM",
+        "PM": "Project manager",
         "ADMIN": "Admin"
       },
       "exit": "Exit demo",
@@ -1515,7 +1516,7 @@
       },
       "view-as": {
         "title": "View as",
-        "description": "See the app as a User, PM or Admin. Each one sees different meetings and tabs."
+        "description": "See the app as a User, Project manager or Admin. Each one sees different meetings and tabs."
       }
     }
   },

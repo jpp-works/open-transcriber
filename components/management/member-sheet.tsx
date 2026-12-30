@@ -39,6 +39,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { useRouter } from "@/i18n/navigation";
 import { memberSchema, type MemberInput } from "@/lib/schemas/members";
+import { cn } from "@/lib/utils";
 import { resendInviteAction, saveMemberAction, type MemberError } from "@/server/actions/members";
 import type { MemberRow, ProjectRow } from "@/server/data/management";
 import { MemberAliases } from "./member-aliases";
@@ -254,14 +255,18 @@ function MemberForm({
                             )
                           }
                         />
-                        <Label htmlFor={id} className="gap-2.5 font-normal">
+                        {/* The tag goes to the next line when it does not fit next to the name. */}
+                        <Label
+                          htmlFor={id}
+                          className={cn("gap-2.5 font-normal", asPm && "flex-wrap gap-y-1")}
+                        >
                           <span className="font-mono text-xs text-muted-foreground">{p.code}</span>
                           {p.name}
                           {asPm && (
                             <span
                               id={`${id}-pm`}
                               title={t("users.sheet.pmHint")}
-                              className="rounded-full bg-status-tint px-2 text-xs font-semibold text-primary"
+                              className="rounded-full bg-status-tint px-2 text-xs font-semibold whitespace-nowrap text-primary"
                             >
                               {t("users.sheet.pmTag")}
                               <span className="sr-only"> · {t("users.sheet.pmHint")}</span>
