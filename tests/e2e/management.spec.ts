@@ -54,6 +54,18 @@ test.describe("users", () => {
     await expect(rows(page)).toHaveCount(1);
   });
 
+  test("the Edit button is whole and inside the table, from 1024 px up", async ({ page }) => {
+    await signIn(page, at("rui.almeida"));
+    await page.goto("/pt/gestao");
+    await expect(row(page, "Marta Silva")).toContainText("Project manager");
+    for (const width of [1024, 1152, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const card = (await page.getByRole("table").locator("..").boundingBox())!;
+      const edit = (await page.getByRole("button", { name: "Editar Marta Silva" }).boundingBox())!;
+      expect(edit.x + edit.width).toBeLessThan(card.x + card.width);
+    }
+  });
+
   test("new user: emailed invitation; signs in, sets the password and becomes active", async ({
     page,
     browser,
