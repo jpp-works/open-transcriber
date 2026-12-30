@@ -40,7 +40,7 @@ test.describe("users", () => {
     await expect(row(page, "Inês Carvalho")).toContainText("Convite enviado");
 
     await page.getByRole("combobox", { name: "Acesso" }).click();
-    await page.getByRole("option", { name: "PM" }).click();
+    await page.getByRole("option", { name: "Project manager" }).click();
     await expect(rows(page)).toHaveCount(2);
     await page.getByRole("combobox", { name: "Acesso" }).click();
     await page.getByRole("option", { name: "Todos os acessos" }).click();
@@ -109,7 +109,9 @@ test.describe("users", () => {
     await sheet.getByRole("combobox", { name: "Acesso" }).click();
     await page.getByRole("option", { name: "Utilizador" }).click();
     await sheet.getByRole("button", { name: "Guardar" }).click();
-    await expect(sheet.getByRole("alert")).toContainText("Esta pessoa ainda é PM de projetos");
+    await expect(sheet.getByRole("alert")).toContainText(
+      "Esta pessoa ainda é project manager de projetos",
+    );
   });
 
   test("deactivating asks for confirmation; the person can no longer sign in", async ({
@@ -164,7 +166,7 @@ test.describe("projects", () => {
 
     // The project without a PM shows the notice.
     await list.getByRole("button", { name: /Migração do ERP/ }).click();
-    await expect(details).toContainText("Indique pelo menos um PM");
+    await expect(details).toContainText("Indique pelo menos um project manager");
 
     await page.getByRole("button", { name: "Novo projeto" }).click();
     const sheet = page.getByRole("dialog", { name: "Novo projeto" });
@@ -204,7 +206,7 @@ test.describe("projects", () => {
     // Switching project recreates the panel: wait for the chosen one before opening the lists.
     await expect(details.getByRole("heading", { name: "Ponte do Norte" })).toBeVisible();
 
-    await details.getByRole("combobox", { name: "Adicionar PM" }).click();
+    await details.getByRole("combobox", { name: "Adicionar project manager" }).click();
     // Only those with PM or admin access.
     await expect(page.getByRole("option")).toHaveText([
       "Rui Almeida",
@@ -220,9 +222,9 @@ test.describe("projects", () => {
 
     // Discard goes back to what is stored.
     await page.getByRole("button", { name: "Descartar" }).click();
-    await expect(details).toContainText("Indique pelo menos um PM");
+    await expect(details).toContainText("Indique pelo menos um project manager");
 
-    await details.getByRole("combobox", { name: "Adicionar PM" }).click();
+    await details.getByRole("combobox", { name: "Adicionar project manager" }).click();
     await page.getByRole("option", { name: "Sofia Rocha" }).click();
     await team.getByRole("combobox", { name: "Adicionar pessoa" }).click();
     await page.getByRole("option", { name: "Joana Faria" }).click();

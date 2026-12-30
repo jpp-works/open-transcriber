@@ -148,7 +148,7 @@ test("when choosing the project, says who gets to see the meeting and what auto-
   browser,
 }) => {
   test.setTimeout(60_000);
-  const MANAGER = "Quem é PM deste projeto pode ver, editar e partilhar a reunião.";
+  const MANAGER = "Quem é project manager deste projeto pode ver, editar e partilhar a reunião.";
   const SHARING =
     "Quando o resumo ficar pronto, a partilha automática deste projeto pode enviar a reunião a " +
     "colegas e, por email, a participantes de fora da empresa. Pode incluir a transcrição completa.";
@@ -194,7 +194,7 @@ test("when choosing the project, says who gets to see the meeting and what auto-
   await popover.getByRole("link", { name: "Abrir a reunião" }).click();
   await page.getByRole("button", { name: "Mudar o projeto" }).click();
   await expect(page.getByRole("menu")).toContainText(
-    "O PM do projeto que escolheres pode ver, editar e partilhar a reunião. " +
+    "O project manager do projeto que escolheres pode ver, editar e partilhar a reunião. " +
       "Quando o resumo ficar pronto, a partilha automática desse projeto pode enviar a reunião a " +
       "colegas e para fora da empresa, e pode incluir a transcrição.",
   );

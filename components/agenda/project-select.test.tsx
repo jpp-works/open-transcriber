@@ -33,7 +33,7 @@ describe("notice when choosing the project", () => {
   it("PM only, colleagues only, external only, or both", () => {
     const start = "Quando o resumo ficar pronto, a partilha automática deste projeto pode enviar";
     expect(text({ manager: true })).toBe(
-      "Quem é PM deste projeto pode ver, editar e partilhar a reunião.",
+      "Quem é project manager deste projeto pode ver, editar e partilhar a reunião.",
     );
     expect(text({ colleagues: true })).toBe(`${start} a reunião a colegas.`);
     expect(text({ externals: true })).toBe(
@@ -60,8 +60,8 @@ describe("notice when choosing the project", () => {
     expect(
       text({ manager: true, colleagues: true, externals: true, transcript: true }, "en"),
     ).toContain(
-      "This project's PM can view, edit and share the meeting. Once the summary is ready, this " +
-        "project's automatic sharing may send the meeting to colleagues and, by email, to " +
+      "The project manager of this project can view, edit and share the meeting. Once the summary " +
+        "is ready, this project's automatic sharing may send the meeting to colleagues and, by email, to " +
         "participants outside the company.",
     );
   });
