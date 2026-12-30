@@ -7,6 +7,7 @@
 docs
 generated
 playwright-report
+private
 test-results
 **/*key*.txt
 !backups/public-key.txt

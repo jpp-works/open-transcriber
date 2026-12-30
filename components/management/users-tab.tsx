@@ -126,7 +126,11 @@ export function UsersTab({
               <th role="columnheader" scope="col" className="p-3 text-left font-medium">
                 {t("users.columns.access")}
               </th>
-              <th role="columnheader" scope="col" className="p-3 text-right font-medium">
+              <th
+                role="columnheader"
+                scope="col"
+                className="p-3 text-right font-medium lg:min-w-26"
+              >
                 {t("users.columns.meetings")}
               </th>
               <th role="columnheader" scope="col" className="p-3 text-left font-medium">
@@ -147,9 +151,9 @@ export function UsersTab({
               >
                 <th
                   role="rowheader"
-                  // On a tablet the column takes the width left over and the email is cut.
+                  // Narrower than 1280 px the column takes the width left over and the email is cut.
                   scope="row"
-                  className="py-2.5 pr-3 pl-5 text-left font-normal md:max-lg:w-full md:max-lg:max-w-0 max-md:min-w-0 max-md:flex-[1_0_100%] max-md:p-0"
+                  className="py-2.5 pr-3 pl-5 text-left font-normal md:max-xl:w-full md:max-xl:max-w-0 max-md:min-w-0 max-md:flex-[1_0_100%] max-md:p-0"
                 >
                   <div className="flex items-center gap-3">
                     <span
