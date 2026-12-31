@@ -6,7 +6,7 @@ Started as a personal project and has since been developed for a consulting firm
 
 **[Try the demo](https://jpp-works.github.io/open-transcriber/)**: it opens without signing up, with sample data and a simulated assistant. It runs entirely in your browser: nothing you type leaves the page, and reloading starts over.
 
-![A meeting: summary, decisions with speaker and minute, tasks and participants](components/landing/meeting-en.webp)
+https://github.com/user-attachments/assets/e0a54c96-5ffc-4327-82af-90469428301d
 
 > **How this project is kept.** [transcriber.works](https://transcriber.works) runs from this repository. Ideas and bugs are welcome in the [issues](https://github.com/jpp-works/open-transcriber/issues), but there is no promise of replies, deadlines or security updates. Read [Before real use](#before-real-use).
 
@@ -21,6 +21,10 @@ The interface comes in Portuguese and English. The sample meetings are in Portug
 - **History and tasks:** search by exact word in every transcript, and a board with everyone's tasks.
 - **Sharing:** with colleagues or by email, by hand or with automatic rules. Exports to PDF, Word and Markdown.
 - **Several companies** in the same installation, with separate data, and four roles: user, project manager, administrator and developer (who runs the platform).
+
+A meeting, with the summary, the decisions and the tasks:
+
+![A meeting: summary, decisions with speaker and minute, tasks and participants](components/landing/meeting-en.webp)
 
 The week, with the meetings and the assistant at work:
 
