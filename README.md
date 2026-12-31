@@ -6,7 +6,7 @@ Started as a personal project and has since been developed for a consulting firm
 
 **[Try the demo](https://jpp-works.github.io/open-transcriber/)**: it opens without signing up, with sample data and a simulated assistant. It runs entirely in your browser: nothing you type leaves the page, and reloading starts over.
 
-<!-- video: drop transcriber.mp4 here, in place of this line -->
+https://github.com/user-attachments/assets/e0a54c96-5ffc-4327-82af-90469428301d
 
 > **How this project is kept.** [transcriber.works](https://transcriber.works) runs from this repository. Ideas and bugs are welcome in the [issues](https://github.com/jpp-works/open-transcriber/issues), but there is no promise of replies, deadlines or security updates. Read [Before real use](#before-real-use).
 
