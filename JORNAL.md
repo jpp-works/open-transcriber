@@ -56,5 +56,5 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 ### 2026-12-30 · 🟢 Ajuste · Vídeo de apresentação no topo do README
 
 - O que mudou e porquê: o README abre com um vídeo de 28 segundos, em inglês e com dados inventados, para se perceber logo para que serve a aplicação. A imagem da reunião desceu para junto da imagem da semana. A app não muda.
-- PR: por abrir.
+- PR: https://github.com/jpp-works/open-transcriber/pull/13 · aberto em 2026-12-31.
 - Pendente: nada.
